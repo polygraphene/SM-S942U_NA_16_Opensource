@@ -1,0 +1,35 @@
+&sw_i2c0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "ok";
+	dhall_haechitech: digital_hall_haechitech@10 {
+		status = "okay";
+		compatible = "haechitech";
+		reg = <0x10>;
+		dvdd-supply = <&NC>;
+		
+		/* common variables */
+		haechitech,measurement_number = <5>;
+		haechitech,drdy_en = <0>;
+		haechitech,err_en = <1>;
+		haechitech,sdr = <1>;
+		haechitech,smr = <1>;
+		
+		/* project variables */
+		haechitech,sw_en = <0 1 0>;
+		haechitech,pol = <0 0 0 >;
+		haechitech,threshold_x = <0 0>;
+		haechitech,threshold_y = <0 0>;
+		haechitech,threshold_z = <0 0>;
+	};
+};
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/input/sec_input_2025/digital_hall/haechitech/dts/input-qc-digital-hall-haechitech.m1q.dtsi */
+&dhall_haechitech {
+	/delete-property/ dvdd-supply;
+	haechitech,sw_en = <0 1 1>;	//<sw_x_en sw_y_en sw_z_en>
+	haechitech,pol = <0 0 1>;	//<pol_x pol_y pol_z>
+	haechitech,threshold_y = <420 280>;
+	haechitech,threshold_z = <(-350) (-510)>;
+	haechitech,not_cal_device;
+};

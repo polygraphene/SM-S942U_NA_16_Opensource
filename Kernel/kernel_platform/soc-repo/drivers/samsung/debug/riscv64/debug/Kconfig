@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_RISCV64_DEBUG
+	tristate "SEC Common debugging feature for RISCV64 based devices"
+	depends on RISCV && 64BIT
+	help
+	  TODO: help is not ready.

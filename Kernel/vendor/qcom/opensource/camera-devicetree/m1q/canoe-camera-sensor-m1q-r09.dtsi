@@ -1,0 +1,52 @@
+#include "canoe-camera-sensor-m1q-r08.dtsi"
+
+/* VDD_UWCAM_0P9 */
+&s2mpb02_b2 {
+	regulator-min-microvolt = <900000>;
+	regulator-max-microvolt = <900000>;
+};
+
+/* VDD_VTCAM_0P82 */
+&pmh0101_l12 {
+	regulator-min-microvolt = <820000>;
+	regulator-max-microvolt = <820000>;
+};
+
+&sensor_front {
+	cam_vdig-supply = <&pmh0101_l12>;		/* VDD_VTCAM_0P82 */
+	rgltr-min-voltage = <820000 1200000 2800000 3500000>;
+	rgltr-max-voltage = <820000 1200000 2800000 3500000>;
+};
+
+&sensor_front_full {
+	cam_vdig-supply = <&pmh0101_l12>;		/* VDD_VTCAM_0P82 */
+	rgltr-min-voltage = <820000 1200000 2800000 3500000>;
+	rgltr-max-voltage = <820000 1200000 2800000 3500000>;
+};
+
+&sensor_rear_uw {
+	cam_vdig-supply = <&s2mpb02_b2>;		/* VDD_UWCAM_0P9 */
+};
+
+&sensor_rear_wide {
+	/delete-property/ cam_v_custom2-supply;
+
+	regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1", "cam_v_custom3";
+	rgltr-cntrl-support;
+	rgltr-min-voltage = <825000 1200000 2800000 1800000 3500000>;
+	rgltr-max-voltage = <825000 1200000 2800000 1800000 3500000>;
+	rgltr-load-current = <200000 200000 5000 5000 700000>;
+};
+
+&eeprom_rear_wide {
+	/delete-property/ cam_v_custom1-supply;
+
+	regulator-names = "cam_vio";
+	rgltr-min-voltage = <1200000>;
+	rgltr-max-voltage = <1200000>;
+	rgltr-load-current = <5000>;
+};
+
+&ois_rear_wide {
+	cam_vio-supply = <&s2mpb02_l1>;		/* VDD_WIDECAM_IO_1P2 */
+};

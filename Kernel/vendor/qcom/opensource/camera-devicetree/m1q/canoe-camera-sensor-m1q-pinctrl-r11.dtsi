@@ -1,0 +1,22 @@
+#include "canoe-camera-sensor-m1q-pinctrl-r08.dtsi"
+
+&pmh0110_g_gpios {
+	vtcam_ldo_en_active: vtcam_ldo_en_active {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	vtcam_ldo_en_suspend: vtcam_ldo_en_suspend {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+};
+

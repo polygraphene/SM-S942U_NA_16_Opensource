@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# DMV configuration
+#
+config DM_VERITY_DEBUG
+    tristate "DMV debug"
+    default n
+
+config DM_ALTA_BIGDATA
+    tristate "DMV alta big data"
+    default n
+    select DM_VERITY_DEBUG

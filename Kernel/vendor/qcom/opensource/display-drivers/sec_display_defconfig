@@ -1,0 +1,13 @@
+# dummy : this file is replaced if displayport is supported
+
+CONFIG_SECDP=y # nocheck: It is intended for displayport, ignore it.
+CONFIG_SECDP_LOGGER=y # nocheck: It is intended for displayport, ignore it.
+CONFIG_SECDP_BIGDATA=y # nocheck: It is intended for displayport, ignore it.
+CONFIG_SECDP_SWITCH=y # nocheck: It is intended for displayport, ignore it.
+CONFIG_SECDP_DBG=y # nocheck: It is intended for displayport, ignore it.
+CONFIG_SECDP_FACTORY_DPSWITCH_TEST=y # nocheck: It is intended for displayport, ignore it.
+
+CONFIG_PANEL_M1_S6E3FAE_AMS627LW01_VHM_FHD=y
+CONFIG_PANEL_M1_S6E3FAE_AMS627LW01_FHD=y
+CONFIG_DISPLAY_SAMSUNG=y
+CONFIG_LCD_CLASS_DEVICE=y

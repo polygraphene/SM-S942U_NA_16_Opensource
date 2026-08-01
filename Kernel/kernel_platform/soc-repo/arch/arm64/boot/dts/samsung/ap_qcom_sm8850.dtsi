@@ -1,0 +1,39 @@
+/* Copyright (c) 2024, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "../../../qcom/canoe-mtp.dtsi"
+
+/* ============= CONFIG_DISPLAY_SAMSUNG Start ============ */
+#include "/home/dpi/qb5_8815/workspace/P4_1716/android/vendor/qcom/opensource/display-devicetree/display/canoe-sde.dtsi"
+#include "/home/dpi/qb5_8815/workspace/P4_1716/android/vendor/qcom/opensource/display-devicetree/display/canoe-sde-display.dtsi"
+
+&display_panel_avdd {
+    /delete-property/ gpio;
+    /delete-property/ pinctrl-names;
+    /delete-property/ pinctrl-0;
+};
+
+&display_panel_vdd {
+    /delete-property/ gpio;
+    /delete-property/ pinctrl-names;
+    /delete-property/ pinctrl-0;
+};
+
+/* for Q7M 00 TE connected inaccurate way
+ * Each model who has sub panel should add these prop on panel dtsi file
+ */
+&sde_dsi1 {
+    /delete-property/ qcom,platform-te-gpio;
+    /delete-property/ qcom,panel-te-source;
+};
+
+/* ============= CONFIG_DISPLAY_SAMSUNG End ============ */

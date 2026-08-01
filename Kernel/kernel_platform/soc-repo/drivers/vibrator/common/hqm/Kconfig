@@ -1,0 +1,7 @@
+config SEC_VIB_HQM
+	tristate "sec vib hqm"
+	default n
+	help
+	  If you say yes here you will get support for the
+	  vibrator bigdata module. It is required to
+	  capture data for motor fails.

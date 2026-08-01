@@ -1,0 +1,116 @@
+/* Copyright (c) 2016-2020, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/* SEC displayport setting */
+#if 0
+&${dp_aux_sel_parent} {
+	dp_aux_sel_active: dp_aux_sel_active {
+		GPIO_CONFIG_PUD_DRV(${dp_aux_sel_gpio}, FUNC_OUTPUT_LOW, PULL_NONE, DRV_LV1);
+	};
+
+	dp_aux_sel_suspend: dp_aux_sel_suspend {
+		GPIO_CONFIG_PUD_DRV(${dp_aux_sel_gpio}, FUNC_OUTPUT_LOW, PULL_DOWN, DRV_LV1);
+	};
+};
+
+&${dp_aux_en_parent} {
+	dp_aux_en_active: dp_aux_en_active {
+		GPIO_CONFIG_PUD_DRV(${dp_aux_en_gpio}, FUNC_OUTPUT_LOW, PULL_NONE, DRV_LV1);
+	};
+
+	dp_aux_en_suspend: dp_aux_en_suspend {
+		GPIO_CONFIG_PUD_DRV(${dp_aux_en_gpio}, FUNC_OUTPUT_HIGH, PULL_NONE, DRV_LV1);
+	};
+};
+#endif
+
+&sde_dp {
+	/*vdda-1p2-supply = <&L6B>;*/
+	/*vdda-0p9-supply = <&L1B>;*/
+	aux-pullup-supply = <&pmh0101_l5>;
+
+	pinctrl-names = "mdss_dp_active", "mdss_dp_sleep";
+#if 0
+	pinctrl-0 = <&dp_aux_sel_active &dp_aux_en_active>;
+	pinctrl-1 = <&dp_aux_sel_suspend &dp_aux_en_suspend>;
+
+	qcom,aux-en-gpio = <SEC_GPIO_REF(${dp_aux_en_gpio}) 0>;
+	qcom,aux-sel-gpio = <SEC_GPIO_REF(${dp_aux_sel_gpio}) 0>;
+#endif
+	qcom,usbplug-cc-gpio = <SEC_GPIO_REF(AP,tlmm,60) 0>;
+
+#if 0
+	secdp,cc-dir-inv;
+#endif
+#if 0
+	secdp,aux-sel-inv;
+#endif
+	secdp,redrv = "";
+	secdp,dex-dft-res = "";
+#if 1
+	secdp,prefer-res;
+#endif
+	secdp,mrr-fps-nolimit;
+#if 0
+	secdp,rf-tx-backoff;
+#endif
+#if 0
+	secdp,mst-support;
+#endif
+#if 0
+	/* since sm8750 */
+	secdp,rbr-hbr-preshoot0 = <>;
+	secdp,rbr-hbr-preshoot1 = <>;
+	secdp,hbr2-3-preshoot0 = <>;
+	secdp,hbr2-3-preshoot1 = <>;
+#endif
+#if 1
+	/* since sm8650 */
+	secdp,hbr-rbr-voltage-swing = <0x0a 0x13 0x1d 0xff 0x12 0x1d 0x1f 0xff 0x1f 0x1f 0xff 0xff 0xff 0xff 0xff 0xff>;
+	secdp,hbr-rbr-pre-emphasis  = <0x00 0x0e 0x17 0xff 0x00 0x0d 0x15 0xff 0x07 0x10 0xff 0xff 0xff 0xff 0xff 0xff>;
+	secdp,hbr2-3-voltage-swing  = <0x0a 0x13 0x1d 0xff 0x12 0x1d 0x1f 0xff 0x1f 0x1f 0xff 0xff 0xff 0xff 0xff 0xff>;
+	secdp,hbr2-3-pre-emphasis   = <0x00 0x0e 0x17 0xff 0x00 0x0d 0x15 0xff 0x00 0x0c 0xff 0xff 0xff 0xff 0xff 0xff>;
+#endif
+
+#if 0
+	/* till sm8550 */
+	secdp,vm-pre-emphasis-0   = [];
+	secdp,vm-pre-emphasis-1   = [];
+	secdp,vm-pre-emphasis-2   = [];
+	secdp,vm-pre-emphasis-3   = [];
+
+	secdp,vm-voltage-swing-0  = [];
+	secdp,vm-voltage-swing-1  = [];
+	secdp,vm-voltage-swing-2  = [];
+	secdp,vm-voltage-swing-3  = [];
+
+	secdp,pre-emp-hbr2-hbr3-0 = [];
+	secdp,pre-emp-hbr2-hbr3-1 = [];
+	secdp,pre-emp-hbr2-hbr3-2 = [];
+	secdp,pre-emp-hbr2-hbr3-3 = [];
+
+	secdp,swing-hbr2-hbr3-0   = [];
+	secdp,swing-hbr2-hbr3-1   = [];
+	secdp,swing-hbr2-hbr3-2   = [];
+	secdp,swing-hbr2-hbr3-3   = [];
+
+	secdp,pre-emp-hbr-rbr-0   = [];
+	secdp,pre-emp-hbr-rbr-1   = [];
+	secdp,pre-emp-hbr-rbr-2   = [];
+	secdp,pre-emp-hbr-rbr-3   = [];
+
+	secdp,swing-hbr-rbr-0     = [];
+	secdp,swing-hbr-rbr-1     = [];
+	secdp,swing-hbr-rbr-2     = [];
+	secdp,swing-hbr-rbr-3     = [];
+#endif
+};

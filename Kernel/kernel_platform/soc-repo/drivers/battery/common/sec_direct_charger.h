@@ -1,0 +1,133 @@
+/*
+ * sec_direct_charger.h
+ * Samsung Mobile Charger Header
+ *
+ * Copyright (C) 2018 Samsung Electronics, Inc.
+ *
+ *
+ * This software is licensed under the terms of the GNU General Public
+ * License version 2, as published by the Free Software Foundation, and
+ * may be copied, distributed, and modified under those terms.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ */
+#ifndef __SEC_DIRECT_CHARGER_H
+#define __SEC_DIRECT_CHARGER_H __FILE__
+
+#include "sec_battery.h"
+#include "sb_pass_through.h"
+
+#define SEC_DIRECT_CHG_MIN_IOUT			2000
+#define SEC_DIRECT_CHG_MIN_VBAT			3500
+#define SEC_DIRECT_CHG_MAX_VBAT			4200
+#define FPDO_DC_MIN_VBAT			3500
+#define FPDO_DC_MAX_VBAT			5000
+#if IS_ENABLED(CONFIG_SEC_ABC)
+#define ABC_DC_CNT	5
+#endif
+#define MAX_DC_ICS	2
+
+enum {
+	DC_NORMAL_MODE = 0,
+	DC_BYPASS_MODE,
+};
+
+enum {
+	WC_DC_OFF = 0,
+	WC_DC_ON,
+};
+
+#define is_direct_chg_mode_on(direct_chg_mode) ( \
+	direct_chg_mode == SEC_DIRECT_CHG_MODE_DIRECT_PRESET || \
+	direct_chg_mode == SEC_DIRECT_CHG_MODE_DIRECT_ON) || \
+	direct_chg_mode == SEC_DIRECT_CHG_MODE_DIRECT_ON_ADJUST
+
+struct sec_direct_charger_platform_data {
+	char *battery_name;
+	char *main_charger_name;
+	char *direct_charger_name;
+	char *direct_sub_charger_name;
+
+	int dchg_min_current;
+	int dchg_min_vbat;
+	int dchg_temp_low_threshold;
+	int dchg_temp_high_threshold;
+	int dchg_end_soc;
+	int dchg_dc_in_swelling;
+	int swelling_high_rechg_voltage;
+	int fpdo_dc_min_vbat;
+	int fpdo_dc_max_vbat;
+#if IS_ENABLED(CONFIG_DUAL_BATTERY) || IS_ENABLED(CONFIG_TRIPLE_BATTERY)
+	int fpdo_dc_max_main_vbat;
+	int fpdo_dc_max_sub_vbat;
+#if IS_ENABLED(CONFIG_TRIPLE_BATTERY)
+	int fpdo_dc_max_3rd_vbat;
+#endif
+	int fpdo_dc_power;
+	int sc_iin_ratio;
+	int main_ratio;
+#endif
+	bool chgen_over_swell_rechg_vol;
+	bool dc_sc_dual_charging;
+	int ovlo_workaround_delay;
+	int dc_ibus_ucp_soc;
+	int abc_dc_current;
+	int dc_ext_input_cfg;
+
+	bool check_rp_current_for_dc;
+};
+
+struct sec_direct_charger_info {
+	struct device *dev;
+	struct sec_direct_charger_platform_data *pdata;
+	struct power_supply*	psy_chg;
+	struct mutex charger_mutex;
+	struct wakeup_source *set_chg_src_ws;
+
+	struct sb_pt	*pt;
+
+	sec_direct_chg_mode_t direct_chg_mode;
+	unsigned int charger_mode;
+	unsigned int charger_mode_main;
+	unsigned int charger_mode_direct;
+	unsigned int dc_retry_cnt;
+
+	int cable_type;
+	int input_current;
+	int charging_current;
+	int topoff_current;
+	int float_voltage;
+	bool dc_err;
+	bool ta_alert_wa;
+	int ta_alert_mode;
+	bool is_charging;
+	int batt_status;
+	int capacity;
+	bool direct_chg_done;
+	bool wc_tx_enable;
+	bool now_isApdo;
+	bool store_mode;
+	int vbat_min_src;
+	bool dc_rcp;
+	bool dc_ibus_ucp;
+
+	int bat_temp;
+
+	sec_direct_chg_src_t charging_source;
+	int fpdo_pos;
+	int dc_input_current;
+	int dc_charging_current;
+	int test_mode_source;
+#if IS_ENABLED(CONFIG_SEC_ABC)
+	int abc_dc_current_cnt;
+#endif
+	bool dc_err_test;
+	bool force_swc;
+	bool is_wc_dc;
+	bool wc_chg_limit;
+};
+#endif /* __SEC_DIRECT_CHARGER_H */

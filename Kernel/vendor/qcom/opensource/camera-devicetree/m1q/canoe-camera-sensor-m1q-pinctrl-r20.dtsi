@@ -1,0 +1,17 @@
+#include "canoe-camera-sensor-m1q-pinctrl-r17.dtsi"
+
+&cam_sensor_rst_wide_active {
+	power-source = <1>; /* 1.8 V */
+};
+
+&cam_sensor_rst_wide_suspend {
+	power-source = <1>; /* 1.8 V */
+};
+
+&cam_sensor_rst_tele_active {
+	power-source = <1>; /* 1.8 V */
+};
+
+&cam_sensor_rst_tele_suspend {
+	power-source = <1>; /* 1.8 V */
+};

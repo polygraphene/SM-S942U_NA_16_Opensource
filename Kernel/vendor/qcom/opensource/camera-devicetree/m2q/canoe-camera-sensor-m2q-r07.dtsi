@@ -1,0 +1,87 @@
+#include "canoe-camera-sensor-m2q-r03.dtsi"
+
+&s2mpb02_l3 {
+	regulator-min-microvolt = <1200000>;
+	regulator-max-microvolt = <1200000>;
+};
+
+&s2mpb02_l13 {
+	regulator-min-microvolt = <2000000>;
+	regulator-max-microvolt = <2000000>;
+};
+
+&cam_res_mgr {
+	gpios-shared = <603 802 606 526>;  				 /* gpio_91(base 512) pmh0110_i_gpio_5(base 718) gpio_94(base 512) gpio_14 (base 512)*/
+};
+
+&sensor_rear_wide {
+	cam_v_custom3-supply = <&s2mpb02_l3>;	/* VDD_WIDECAM_IO_1P2 */
+	cam_v_custom4-supply = <&s2mpb02_l13>;	/* VDD_WIDECAM_IO_2P0 */
+
+	regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1", "cam_v_custom2", "cam_v_custom3", "cam_v_custom4";
+	rgltr-min-voltage = <925000 1800000 2200000 1000000 2704000 1200000 2000000>;
+	rgltr-max-voltage = <925000 1800000 2200000 1000000 2704000 1200000 2000000>;
+	rgltr-load-current = <200000 200000 5000 5000 700000 5000 5000>;
+
+	gpios = <&tlmm 89 0>, <&pmh0110_i_gpios 6 0>, <&tlmm 14 0>;
+	gpio-custom1 = <2>;
+	gpio-req-tbl-num = <0 1 2>;
+	gpio-req-tbl-flags = <1 0 0>;
+	gpio-req-tbl-label = "CAMIF_MCLK0", "CAM_RESET3", "WIDE_LS_EN";
+};
+
+&eeprom_rear_wide {
+	cam_v_custom1-supply = <&s2mpb02_l3>;	/* VDD_WIDECAM_IO_1P2 */
+	cam_v_custom2-supply = <&s2mpb02_l13>;	/* VDD_WIDECAM_IO_2P0 */
+
+	regulator-names = "cam_vio", "cam_v_custom1", "cam_v_custom2";
+	rgltr-min-voltage = <1800000 1200000 2000000>;
+	rgltr-max-voltage = <1800000 1200000 2000000>;
+	rgltr-load-current = <5000 5000 5000>;
+
+	gpios = <&tlmm 14 0>;
+	gpio-custom1 = <0>;
+	gpio-req-tbl-num = <0>;
+	gpio-req-tbl-flags = <0>;
+	gpio-req-tbl-label = "WIDE_LS_EN";
+};
+
+&actuator_rear_wide {
+	cam_v_custom1-supply = <&s2mpb02_l3>;	/* VDD_WIDECAM_IO_1P2 */
+	cam_v_custom2-supply = <&s2mpb02_l13>;	/* VDD_WIDECAM_IO_2P0 */
+
+	regulator-names = "cam_vaf", "cam_vio", "cam_v_custom1", "cam_v_custom2";
+	rgltr-min-voltage = <3300000 1800000 1200000 2000000>;
+	rgltr-max-voltage = <3300000 1800000 1200000 2000000>;
+	rgltr-load-current = <10000 10000 5000 5000>;
+
+	gpios = <&tlmm 14 0>;
+	gpio-custom1 = <0>;
+	gpio-req-tbl-num = <0>;
+	gpio-req-tbl-flags = <0>;
+	gpio-req-tbl-label = "WIDE_LS_EN";
+
+	qcom,cam-power-seq-type = "cam_vio", "cam_v_custom1", "cam_v_custom2", "cam_gpio_custom1", "cam_vaf";
+	qcom,cam-power-seq-cfg-val = <1 1 1 1 1>;
+	qcom,cam-power-seq-delay = <1 1 1 1 12>;
+};
+
+&ois_rear_wide {
+	cam_v_custom1-supply = <&s2mpb02_l3>;	/* VDD_WIDECAM_IO_1P2 */
+	cam_v_custom2-supply = <&s2mpb02_l13>;	/* VDD_WIDECAM_IO_2P0 */
+
+	regulator-names = "cam_vaf", "cam_vio", "cam_v_custom1", "cam_v_custom2";
+	rgltr-min-voltage = <3300000 1800000 1200000 2000000>;
+	rgltr-max-voltage = <3300000 1800000 1200000 2000000>;
+	rgltr-load-current = <10000 10000 5000 5000>;
+
+	gpios = <&tlmm 14 0>;
+	gpio-custom1 = <0>;
+	gpio-req-tbl-num = <0>;
+	gpio-req-tbl-flags = <0>;
+	gpio-req-tbl-label = "WIDE_LS_EN";
+
+	qcom,cam-power-seq-type = "cam_vio", "cam_v_custom1", "cam_v_custom2", "cam_gpio_custom1", "cam_vaf";
+	qcom,cam-power-seq-cfg-val = <1 1 1 1 1>;
+	qcom,cam-power-seq-delay = <1 1 1 1 12>;
+};

@@ -1,0 +1,164 @@
+&pmh0110_i_gpios {
+	cam_sensor_rst_front_active: cam_sensor_rst_front_active {
+		pins = "gpio5";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	cam_sensor_rst_front_suspend: cam_sensor_rst_front_suspend {
+		pins = "gpio5";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+
+	cam_sensor_rst_wide_active: cam_sensor_rst_wide_active {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	cam_sensor_rst_wide_suspend: cam_sensor_rst_wide_suspend {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+
+	cam_sensor_rst_uw_active: cam_sensor_rst_uw_active {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	cam_sensor_rst_uw_suspend: cam_sensor_rst_uw_suspend {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+};
+
+&pmh0110_g_gpios {
+	uwcam_ldo_en_active: uwcam_ldo_en_active {
+		pins = "gpio13";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	uwcam_ldo_en_suspend: uwcam_ldo_en_suspend {
+		pins = "gpio13";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+};
+
+&cam_sensor_mclk5_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&cam_sensor_mclk5_suspend {
+	config {
+		drive-strength = <2>;
+		output-low;
+	};
+};
+
+&tlmm {
+	flash_led_active: flash_led_active {
+		mux {
+			pins = "gpio105";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio105";
+			bias-disable;
+			drive-strength = <2>;
+		};
+	};
+
+	flash_led_suspend: flash_led_suspend {
+		mux {
+			pins = "gpio105";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio105";
+			bias-disable;
+			drive-strength = <2>;
+			output-low;
+		};
+	};
+};
+
+
+&cam_sensor_mclk1_active {
+	/* MCLK1 */
+	mux {
+		pins = "gpio90";
+		function = "cam_mclk";
+	};
+
+	config {
+		pins = "gpio90";
+		bias-disable; /* No PULL */
+		drive-strength = <2>; /* 2 MA */
+	};
+};
+
+&cam_sensor_mclk1_suspend {
+	/* MCLK1 */
+	mux {
+		pins = "gpio90";
+		function = "cam_mclk";
+	};
+
+	config {
+		pins = "gpio90";
+		bias-pull-down; /* PULL DOWN */
+		drive-strength = <2>; /* 2 MA */
+	};
+};
+
+&qupv3_se8_i2c_sda_active {
+	config {
+		qcom,remote;
+	};
+};
+
+&qupv3_se8_i2c_scl_active {
+	config {
+		qcom,remote;
+	};
+};
+
+&qupv3_se8_i2c_sleep {
+	config {
+		qcom,remote;
+	};
+};

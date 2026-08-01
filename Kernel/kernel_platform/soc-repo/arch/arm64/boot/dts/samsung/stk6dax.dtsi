@@ -1,0 +1,34 @@
+#if !defined(CONFIG_SEC_FACTORY_INTERPOSER)
+&qupv3_se12_i2c {
+	status = "okay";
+	qcom,clk-freq-out = <1000000>;
+
+	stk@29 {
+		status = "okay";
+		compatible = "stk,stk6dax";
+
+#if 0
+		reg = <0x29 0x0 0x10>;
+		als_rear,i3c = <1>;
+#else
+		reg = <0x29>;
+#endif
+
+#if 1
+		pinctrl-names = "default", "sleep", "active";
+#endif
+
+		stk,als_scale = <1000>;
+		//stk,als_is_dri;
+
+		gpio_en = <&pmh0110_g_gpios 7 0>;
+
+#if 1
+		vdd_1p8-supply	= < &pmh0101_l4 >;
+#endif
+#if 0
+		vbus_1p8-supply	= < &${flicker_ldo_vbus} >;
+#endif
+	};
+};
+#endif

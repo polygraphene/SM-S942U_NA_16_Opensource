@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+&tlmm {
+	tfa98xx_gpio_default: tfa98xx_gpio_default {
+		mux {
+			pins = "gpio133";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio133";
+			drive-strength = <2>; /* 2 MA */
+			bias-disable; /* No PULL */
+		};
+	};
+
+	/delete-node/ tdm0_clk_active;
+	tdm0_clk_active: tdm0_clk_active {
+		mux {
+			pins = "gpio122";
+			function = "i2s0_sck";
+		};
+
+		config {
+			pins = "gpio122";
+			drive-strength = <4>;   /* 4 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+
+	/delete-node/ tdm0_ws_active;
+	tdm0_ws_active: tdm0_ws_active {
+		mux {
+			pins = "gpio125";
+			function = "i2s0_ws";
+		};
+
+		config {
+			pins = "gpio125";
+			drive-strength = <4>;   /* 4 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+
+	/delete-node/ tdm0_sd0_active;
+	tdm0_sd0_active: tdm0_sd0_active {
+		mux {
+			pins = "gpio123";
+			function = "i2s0_data0";
+		};
+
+		config {
+			pins = "gpio123";
+			drive-strength = <4>;   /* 4 mA */
+			bias-disable;           /* NO PULL */
+		};
+	};
+
+	/delete-node/ tdm0_sd1_active;
+	tdm0_sd1_active: tdm0_sd1_active {
+		mux {
+			pins = "gpio124";
+			function = "i2s0_data1";
+		};
+
+		config {
+			pins = "gpio124";
+			drive-strength = <4>;   /* 4 mA */
+			bias-disable;           /* NO PULL */
+		};
+	};
+
+	amp_i2c_sda_active: amp_i2c_sda_active {
+		mux {
+			pins = "gpio78";
+			function = "i2chub0_se1_l0";
+		};
+
+		config {
+			pins = "gpio78";
+			drive-strength = <2>;
+			bias-disable;           /* NO PULL */
+		};
+	};
+
+	amp_i2c_scl_active: amp_i2c_scl_active {
+		mux {
+			pins = "gpio79";
+			function = "i2chub0_se1_l1";
+		};
+
+		config {
+			pins = "gpio79";
+			drive-strength = <2>;
+			bias-disable;           /* NO PULL */
+		};
+	};
+};
+
+&lpi_dmic0_clk_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&lpi_dmic0_data_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&lpi_dmic1_clk_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&lpi_dmic1_data_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&lpi_dmic2_clk_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&lpi_dmic2_data_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+

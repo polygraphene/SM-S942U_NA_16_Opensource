@@ -1,0 +1,48 @@
+#include "canoe-camera-sensor-m3q-pinctrl-common.dtsi"
+
+&pmh0110_g_gpios {
+	frontcam_ldo_en_active: frontcam_ldo_en_active {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	frontcam_ldo_en_suspend: frontcam_ldo_en_suspend {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+};
+
+&flash_led_torch_active {
+	pins = "gpio4";
+	power-source = <1>; /* 1.2 V */
+};
+
+&flash_led_torch_suspend {
+	pins = "gpio4";
+	power-source = <1>; /* 1.2 V */
+};
+
+&cam_sensor_rst_uw_active {
+	pins = "gpio6";
+	power-source = <1>; /* 1.8 V */
+};
+
+&cam_sensor_rst_uw_suspend {
+	pins = "gpio6";
+};
+
+&cam_sensor_mclk0_1p8_active {
+	pins = "gpio2";
+};
+
+&cam_sensor_mclk0_1p8_suspend {
+	pins = "gpio2";
+};

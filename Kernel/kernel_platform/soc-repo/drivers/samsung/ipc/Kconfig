@@ -1,0 +1,7 @@
+config SEC_IPC_TIANTONG
+    tristate "Tiantong interface driver"
+    help
+      This option enables the device driver for the Sylincom S702 modem,
+      used for the TIANTONG satellite network. The configuration required for
+      S702 power management and the definition of sleep_clk must be added to
+      the device tree.

@@ -1,0 +1,10 @@
+#include "canoe-camera-sensor-m2q-pinctrl-r03.dtsi"
+
+&cam_sensor_mclk0_1p8_active {
+	pins = "gpio2";
+};
+
+&cam_sensor_mclk0_1p8_suspend {
+	pins = "gpio2";
+};
+

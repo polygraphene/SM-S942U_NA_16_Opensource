@@ -1,0 +1,35 @@
+#if 0 && 0
+&pmh0110_f_l1 {
+    regulator-min-microvolt = <0>;
+    regulator-max-microvolt = <0>;
+    
+     
+};
+#endif
+
+#if 1200000 && 1200000
+&pmh0110_f_l2 {
+    regulator-min-microvolt = <1200000>;
+    regulator-max-microvolt = <1200000>;
+    regulator-always-on;regulator-boot-on;
+     
+};
+#endif
+
+#if 0 && 0
+&pmh0110_f_l3 {
+    regulator-min-microvolt = <0>;
+    regulator-max-microvolt = <0>;
+    
+     
+};
+#endif
+
+#if 0 && 0
+&pmh0110_f_l4 {
+    regulator-min-microvolt = <0>;
+    regulator-max-microvolt = <0>;
+    
+     
+};
+#endif

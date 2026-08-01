@@ -1,0 +1,74 @@
+#include "canoe-camera-sensor-m3q-common.dtsi"
+
+&s2mpb02_l15 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
+&cam_res_mgr {
+	gpios-shared = <603 802 790 606>;  				 /* gpio_91(base 512) pmh0110_i_gpio_5(base 798) pmh0110_g_gpios_7(base 784) gpio_94(base 512) */
+	gpios-shared-pinctrl = <603 802 790 606>;
+	shared-pctrl-gpio-names = "cam_sensor_mclk2", "cam_sensor_rst_front", "frontcam_ldo_en", "flicker_mclk5";
+
+	pinctrl-names = "cam_sensor_mclk2_active", "cam_sensor_mclk2_suspend", "cam_sensor_rst_front_active", "cam_sensor_rst_front_suspend", "frontcam_ldo_en_active", "frontcam_ldo_en_suspend", "flicker_mclk5_active", "flicker_mclk5_suspend";
+	pinctrl-0 = <&cam_sensor_mclk2_active>;
+	pinctrl-1 = <&cam_sensor_mclk2_suspend>;
+	pinctrl-2 = <&cam_sensor_rst_front_active>;
+	pinctrl-3 = <&cam_sensor_rst_front_suspend>;
+	pinctrl-4 = <&frontcam_ldo_en_active>;
+	pinctrl-5 = <&frontcam_ldo_en_suspend>;
+	pinctrl-6 = <&cam_sensor_mclk5_active>;
+	pinctrl-7 = <&cam_sensor_mclk5_suspend>;
+};
+
+&sensor_front {
+	cam_vio-supply = <&s2mpb02_l2>;			/* VDD_VT_TELE3X_IO_1P2 */
+	cam_v_custom1-supply = <&s2mpb02_l15>;	/* VDD_VT_IO_1P8 */
+	/delete-property/ cam_vana-supply;
+
+	regulator-names = "cam_vio", "cam_v_custom1", "cam_vdig", "cam_v_custom2";
+	rgltr-cntrl-support;
+	rgltr-min-voltage = <1200000 1800000 920000 2704000>;
+	rgltr-max-voltage = <1200000 1800000 920000 2704000>;
+	rgltr-load-current = <5000 5000 5000 700000>;
+
+	gpios = <&tlmm 91 0>, <&pmh0110_i_gpios 5 0>, <&pmh0110_g_gpios 7 0>;
+	gpio-custom1 = <2>;
+	gpio-req-tbl-num = <0 1 2>;
+	gpio-req-tbl-flags = <1 0 0>;
+	gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET0", "FRONT_LDO_EN";
+};
+
+&sensor_front_full {
+	cam_vio-supply = <&s2mpb02_l2>;			/* VDD_VT_TELE3X_IO_1P2 */
+	cam_v_custom1-supply = <&s2mpb02_l15>;	/* VDD_VT_IO_1P8 */
+	/delete-property/ cam_vana-supply;
+
+	regulator-names = "cam_vio", "cam_v_custom1", "cam_vdig", "cam_v_custom2";
+	rgltr-cntrl-support;
+	rgltr-min-voltage = <1200000 1800000 920000 2704000>;
+	rgltr-max-voltage = <1200000 1800000 920000 2704000>;
+	rgltr-load-current = <5000 5000 5000 700000>;
+
+	gpios = <&tlmm 91 0>, <&pmh0110_i_gpios 5 0>, <&pmh0110_g_gpios 7 0>;
+	gpio-custom1 = <2>;
+	gpio-req-tbl-num = <0 1 2>;
+	gpio-req-tbl-flags = <1 0 0>;
+	gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET0", "FRONT_LDO_EN";
+};
+
+&sensor_rear_uw {
+	gpios = <&pmh0101_gpios 6 0>, <&tlmm 94 0>;
+};
+
+&sensor_rear_tele {
+	cam_vio-supply = <&s2mpb02_l2>;		/* VDD_VT_TELE3X_IO_1P2 */
+};
+
+&actuator_rear_tele {
+	cam_vio-supply = <&s2mpb02_l2>;		/* VDD_VT_TELE3X_IO_1P2 */
+};
+
+&eeprom_rear_tele {
+	cam_vio-supply = <&s2mpb02_l2>;		/* VDD_VT_TELE3X_IO_1P2 */
+};

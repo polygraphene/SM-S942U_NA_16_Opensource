@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# TOUCH driver configuration
+#
+
+config TOUCHSCREEN_STM_FST3CA60Y_SPI
+    tristate "STM FST3CA60Y SPI Touchscreen"
+    depends on SPI
+    help
+      Say Y here if you want support for STM SPI touchscreen controllers.
+      If unsure, say N.

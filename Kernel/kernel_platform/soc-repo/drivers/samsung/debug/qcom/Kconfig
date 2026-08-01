@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/dbg_partition/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/debug/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/hw_param/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/logger/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/mock/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/reboot_cmd/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/reboot_reason/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/rst_exinfo/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/smem/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/soc_id/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/summary/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/upload_cause/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/user_reset/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/wdt_core/Kconfig"

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="org.codeaurora.snapcamextension">
+    <uses-sdk
+        android:minSdkVersion="30"
+        android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.qualcomm.permission.qti.FASTRPCPRIVILEGE"/>
+    <application
+        android:icon="@mipmap/ic_snapext"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_snapext"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SnapCamExtension">
+        <activity
+            android:name=".MainActivity"
+            android:icon="@mipmap/ic_snapext"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

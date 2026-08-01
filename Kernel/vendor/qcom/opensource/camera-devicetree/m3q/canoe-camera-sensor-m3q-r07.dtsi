@@ -1,0 +1,18 @@
+#include "canoe-camera-sensor-m3q-r05.dtsi"
+
+&sensor_rear_tele_x5 {
+	cam_vio-supply = <&s2mpb02_l1>;			/* VDD_TELE5X_IO_1P2 */
+};
+
+&eeprom_rear_tele_x5 {
+	cam_vio-supply = <&s2mpb02_l1>;			/* VDD_TELE5X_IO_1P2 */
+};
+
+&actuator_rear_tele_x5 {
+	cam_vio-supply = <&s2mpb02_l1>;			/* VDD_TELE5X_IO_1P2 */
+};
+
+&ois_rear_tele_x5 {
+	cam_vio-supply = <&s2mpb02_l1>;			/* VDD_TELE5X_IO_1P2 */
+};
+

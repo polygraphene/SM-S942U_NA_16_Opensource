@@ -1,0 +1,153 @@
+&tlmm {
+	fst3ca60y_tsp_int_active: fst3ca60y_tsp_int_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,158, FUNC_INPUT_WAKEUP, PULL_NONE, DRV_LV1);
+	};
+
+	fst3ca60y_tsp_int_sleep: fst3ca60y_tsp_int_sleep {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,158, FUNC_INPUT, PULL_DOWN, DRV_LV1);
+	};
+};
+
+&qupv3_se19_spi {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "ok";
+	qcom,la-vm;
+	spi-max-frequency = <10000000>;
+
+	fst3ca60y_spi: touchscreen@0 {
+		status = "okay";
+		compatible = "stm,fst3ca60y_spi";
+		reg = <0>;
+		pinctrl-names = "on_state", "off_state";
+		pinctrl-0 = <&fst3ca60y_tsp_int_active>;
+		pinctrl-1 = <&fst3ca60y_tsp_int_sleep>;
+#if LEGO_IS_USE(s2mpb02_l6, ...)
+		tsp_io_ldo-supply = <&s2mpb02_l6>;
+#endif
+		tsp_avdd_ldo-supply = <&pmh0101_l16>;
+		sec,irq_gpio = <SEC_GPIO_REF(AP,tlmm,158) 0>;
+		sec,gpio_spi_cs = <SEC_GPIO_REF(AP,tlmm,51) 0>;
+
+		/* This part is for firmware */
+		sec,project_name = "m1q";
+		sec,bringup = <0>;
+		sec,ss_touch_num = <1>;
+	};
+};
+
+&soc {
+	ss_touch {
+		compatible = "samsung,ss_touch";
+		ss_touch,numbers = <2>;
+	};
+};
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/input/sec_input_2025/touchscreen/stm/fst3ca60y_spi/dts/input-qc-tsp-stm.m1q.dtsi */
+&tlmm {
+	spi_miso_tsp_active: spi_miso_tsp_active {
+		mux {
+			pins = "gpio48";
+			function = "qup4_se0_l0";
+		};
+
+		config {
+			pins = "gpio48";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	spi_mosi_tsp_active: spi_mosi_tsp_active {
+		mux {
+			pins = "gpio49";
+			function = "qup4_se0_l1";
+		};
+
+		config {
+			pins = "gpio49";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+	spi_clk_tsp_active: spi_clk_tsp_active {
+		mux {
+			pins = "gpio50";
+			function = "qup4_se0_l2";
+		};
+
+		config {
+			pins = "gpio50";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	spi_tsp_sleep: spi_tsp_sleep {
+		mux {
+			pins = "gpio48", "gpio49", "gpio50";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio48", "gpio49", "gpio50";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+
+	spi_cs_tsp_active: spi_cs_tsp_active {
+		mux {
+			pins = "gpio51";
+			function = "qup4_se0_l3";
+		};
+
+		config {
+			pins = "gpio51";
+			drive-strength = <6>;
+			bias-pull-up;
+		};
+	};
+};
+
+&qupv3_se19_spi {
+	pinctrl-0 = <&spi_mosi_tsp_active &spi_miso_tsp_active &spi_clk_tsp_active &spi_cs_tsp_active>;
+	pinctrl-1 = <&spi_tsp_sleep>;
+};
+
+&qupv3_se19_i2c {
+	status = "disabled";
+};
+
+&fst3ca60y_spi {
+	sec,tclm_level = <2>;
+	sec,afe_base = <0x0009>;
+	sec,area-size = <133 266 341>; /* indicator: 24dp navigator:48dp edge:60px dpi=320 */
+	sec,max_coords = <4096 4096>; /* x y */
+
+	support_fod;
+	enable_settings_aot;
+	support_dex_mode;
+	support_mis_calibration_test;
+	support_ear_detect_mode;
+	support_input_monitor;
+	sec,dump_ic_ver = <1>;
+	support_open_short_test;
+	support_vbus_notifier;
+	work_queue_probe_enabled;
+	sec,support_rawdata;
+
+	sec,firmware_name = "tsp_stm/fst3ca60y_m1.bin";
+	sec,enable_sysinput_enabled;
+	//sec,regulator_boot_on;
+
+	trusted-touch-mode = "vm_mode";
+	touch-environment = "pvm";
+	trusted-touch-type = "primary";
+	trusted-touch-spi-irq = <647>;
+	trusted-touch-io-bases = <0x1a80000>;
+	trusted-touch-io-sizes = <0x1000>;
+	trusted-touch-vm-gpio-list = <&tlmm 48 0 &tlmm 49 0 &tlmm 50 0
+					&tlmm 51 0 &tlmm 158 0x2008>;
+};
+

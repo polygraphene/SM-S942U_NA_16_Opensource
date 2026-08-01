@@ -1,0 +1,17 @@
+config SEC_PM
+	bool "Samsung PowerManagement Feature"
+	default n
+	help
+	  Samsung PowerManagement Feature.
+
+config SEC_PM_LOG
+	tristate "Samsung Power/Thermal Log driver"
+	help
+	  Logging power and thermal state.
+
+config SEC_PM_REGULATOR
+	tristate "Enable Samsung Mobile Regulator control driver"
+	default n
+	depends on SEC_PM && REGULATOR
+	help
+	  This option enables Samsung Mobile Power regulator control and debugging support.

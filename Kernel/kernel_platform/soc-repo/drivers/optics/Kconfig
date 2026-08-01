@@ -1,0 +1,23 @@
+config SENSORS_FLICKER_SELF_TEST
+	tristate "Flicker EOL test use flash"
+	help
+		make Test environment using led flash.
+
+config SENSORS_STK6DAX
+	tristate "STK STK68A10 ALS, Flicker sensor"
+	depends on I2C
+	help
+	  If you say yes here, you get support for the STK STK68A10.
+	  This driver can also be built as a module.
+	  If so, the module will be called flicker_sensor.
+
+config FLICKER_CLOCK_HELPER
+	bool "Flicker sensor Clock helper module"
+	help
+	  Enable external clock for flicker sensor
+
+config FLICKER_ANTI_ALIASING
+	bool "Flicker Anti-Aliasing"
+	help
+	  This module calculate frequency with multi samplerate of flicker sensor
+	  It needs multiple samplerate settings in flicker sensor

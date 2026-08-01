@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "../canoe-audio-mtp.dtsi"
+#include "../canoe-sec-miracle-audio-pinctrl-common.dtsi"
+#include "../canoe-sec-miracle-audio-common.dtsi"
+ / {
+	model = "Samsung M2Q PROJECT (board-id,05)";
+	compatible = "qcom,canoe-mtp", "qcom,canoe", "qcom,canoep-mtp", "qcom,canoep",
+			   "qcom,mtp";
+	compatible = "qcom,canoe-qrd", "qcom,canoe", "qcom,canoep-cdp", "qcom,canoep",
+			   "qcom,qrd";
+	qcom,msm-id = <660 0x10000>, <660 0x20000>, <661 0x10000>, <661 0x20000>,
+		      <0x1000294 0x10000>, <0x1000294 0x20000>,
+		      <0x1000295 0x10000>, <0x1000295 0x20000>;
+	qcom,board-id = <8 5>, <8 6>, <8 7>, <8 8>, <8 9>, <8 10>,
+		      <8 11>, <8 12>, <8 13>, <8 14>, <8 15>,
+		      <8 16>;
+};
+
+&tx_macro {
+	/* pmic level shifter */
+	pinctrl-names = "default";
+	pinctrl-0 = <&dmic_clk_1p2_default
+			&dmic_clk_1p8_default
+			&dmic_data_1p2_default
+			&dmic_data_1p8_default>;
+};
+
+&pmh0110_d_gpios {
+	dmic_clk_1p2_default: dmic_clk_1p2_default {
+		pins = "gpio11";
+		function = "paired";
+		input-enable;
+		output-disable;
+		qcom,drive-strength = <1>;
+		power-source = <1>; /* 1.2v */
+	};
+
+	dmic_clk_1p8_default: dmic_clk_1p8_default {
+		pins = "gpio12";
+		function = "paired";
+		input-disable;
+		output-enable;
+		qcom,drive-strength = <1>;
+		power-source = <0>; /* 1.8v */
+	};
+
+	dmic_data_1p2_default: dmic_data_1p2_default {
+		pins = "gpio13";
+		function = "paired";
+		output-enable;
+		input-disable;
+		qcom,drive-strength = <1>;
+		power-source = <1>; /* 1.2v */
+	};
+
+	dmic_data_1p8_default: dmic_data_1p8_default {
+		pins = "gpio14";
+		function = "paired";
+		output-disable;
+		input-enable;
+		qcom,drive-strength = <1>;
+		power-source = <0>; /* 1.8v */
+	};
+};

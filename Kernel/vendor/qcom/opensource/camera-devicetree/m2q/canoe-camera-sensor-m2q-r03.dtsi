@@ -1,0 +1,579 @@
+#include <dt-bindings/msm-camera.h>
+
+//VDD_WIDECAM_PHY_1P0
+&s2mpb02_l1 {
+	regulator-min-microvolt = <1000000>;
+	regulator-max-microvolt = <1000000>;
+};
+
+//VDD_VTCAM_IO_1P2
+&s2mpb02_l2 {
+	regulator-min-microvolt = <1200000>;
+	regulator-max-microvolt = <1200000>;
+};
+
+//VDD_UWCAM_PHY_0P9
+&s2mpb02_l5 {
+	regulator-min-microvolt = <900000>;
+	regulator-max-microvolt = <900000>;
+};
+
+//VDD_FLICKER_1P8
+&s2mpb02_l6 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+//VDD_WIDECAM_IO_1P8
+&s2mpb02_l7 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+//VDD_CAM_OIS_1P8
+&s2mpb02_l8 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+//VDD_UW_IO_1P8
+&s2mpb02_l9 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+//VDD_WIDECAM_A2P2
+&s2mpb02_l11 {
+	regulator-min-microvolt = <2200000>;
+	regulator-max-microvolt = <2200000>;
+};
+//VDD_UWCAM_A2P2
+&s2mpb02_l12 {
+	regulator-min-microvolt = <2200000>;
+	regulator-max-microvolt = <2200000>;
+};
+//VDD_WIDECAM_AF_3P3
+&s2mpb02_l14 {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+};
+//VDD_VTCAM_A2P8
+&s2mpb02_l15 {
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+};
+//VDD_VTCAM_AF_2P8
+&s2mpb02_l16 {
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+};
+//VDD_UW_AF_3P3
+&s2mpb02_l17 {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+};
+//VDD_WIDECAM_OIS_3P3
+&s2mpb02_l18 {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+};
+//VDD_UWCAM_0P9
+&s2mpb02_b1 {
+	regulator-min-microvolt = <900000>;
+	regulator-max-microvolt = <900000>;
+};
+//VDD_WIDECAM_0P92
+&s2mpb02_b2 {
+	regulator-min-microvolt = <925000>;
+	regulator-max-microvolt = <925000>;
+};
+
+&s2mpb02_bb {
+	regulator-min-microvolt = <3500000>;
+	regulator-max-microvolt = <3500000>;
+};
+
+//VDD_VTCAM_0P82
+&pmh0110_f_l1 {
+	regulator-min-microvolt = <820000>;
+	regulator-max-microvolt = <820000>;
+};
+
+&s2mpb02_pmic{
+	torch {
+		status = "ok";
+
+		s2mpb02_leds1: s2mpb02-leds1 {
+			ledname = "leds-sec1";
+			id = <0>;
+			brightness = <0xA>;
+			timeout = <0x7>;
+			default-trigger = "flash_trigger";
+		};
+
+		s2mpb02_leds2: s2mpb02-leds2 {
+			ledname = "torch-sec1";
+			id = <1>;
+			brightness = <0x9>;
+			timeout = <0xF>;
+			default-trigger = "torch_trigger";
+		};
+	};
+};
+
+&soc {
+/*
+	led_flash_rear_wide: qcom,camera-flash0 {
+		status = "ok";
+
+		cell-index = <0>;
+		compatible = "qcom,camera-flash";
+		flash-source = <&s2mpb02_leds1>;
+		torch-source = <&s2mpb02_leds2>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&flash_led_active>;
+		pinctrl-1 = <&flash_led_suspend>;
+	};
+
+	led_flash_rear_uw: qcom,camera-flash2 {
+		status = "ok";
+
+		cell-index = <2>;
+		compatible = "qcom,camera-flash";
+		flash-source = <&s2mpb02_leds1>;
+		torch-source = <&s2mpb02_leds2>;
+	};
+*/
+	cam_res_mgr: qcom,cam-res-mgr {
+		compatible = "qcom,cam-res-mgr";
+		status = "ok";
+
+		gpios-shared = <603 802 606>;  				 /* gpio_91(base 512) pmh0110_i_gpio_5(base 718) gpio_94(base 512) */
+		gpios-shared-pinctrl = <603 802 606>;
+		shared-pctrl-gpio-names = "cam_sensor_mclk2", "cam_sensor_rst_front", "flicker_mclk5";
+
+		pinctrl-names = "cam_sensor_mclk2_active", "cam_sensor_mclk2_suspend", "cam_sensor_rst_front_active", "cam_sensor_rst_front_suspend", "flicker_mclk5_active", "flicker_mclk5_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_active>;
+		pinctrl-1 = <&cam_sensor_mclk2_suspend>;
+		pinctrl-2 = <&cam_sensor_rst_front_active>;
+		pinctrl-3 = <&cam_sensor_rst_front_suspend>;
+		pinctrl-4 = <&cam_sensor_mclk5_active>;
+		pinctrl-5 = <&cam_sensor_mclk5_suspend>;
+	};
+};
+
+&cam_cci0 {
+	sensor_front: qcom,cam-sensor1 {
+		status = "ok";
+
+		cell-index = <1>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <2>;
+
+		sensor-position-roll = <270>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <0>;
+
+		actuator-src = <&actuator_front>;
+		eeprom-src = <&eeprom_front>;
+
+		cam_vdig-supply = <&pmh0110_f_l1>;		/* VREG_L1F_0P82 */
+		cam_vio-supply = <&s2mpb02_l2>;			/* VDD_VTCAM_IO_1P2 */
+		cam_vana-supply = <&s2mpb02_l15>;		/* VDD_VTCAM_A2P8 */
+		cam_v_custom1-supply = <&s2mpb02_bb>;
+		pwm-property;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+
+		regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <820000 1200000 2800000 3500000>;
+		rgltr-max-voltage = <820000 1200000 2800000 3500000>;
+		rgltr-load-current = <200000 200000 5000 700000>;
+
+		gpio-no-mux = <0>;
+
+		gpios = <&tlmm 91 0>, <&pmh0110_i_gpios 5 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET0";
+
+		sensor-mode = <0>;
+		cci-master = <CCI_MASTER_0>;
+
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "turbo";
+		clock-rates = <19200000>;
+
+		cam,isp = <0>;                  // 0 : INT , 1 : EXT , 2 : SOC
+		cam,cal_memory = <2>;           // 0 : N , 1 : FROM , 2 : EEPROM , 3 : OTP
+		cam,read_version = <0>;         // 0 : SYSFS , 1 : CAMON
+		cam,core_voltage = <0>;         // 0 : N , 1 : Y
+		cam,upgrade = <0>;              // 0 : N , 1 : SYSFS , 2 : CAMON
+		cam,fw_write = <0>;             // 0 : N , 1 : OS , 2 : SD , 3 : ALL
+		cam,fw_dump = <0>;              // 0 : N , 1 : Y
+		cam,companion_chip = <0>;       // 0 : N , 1 : Y
+		cam,ois = <0>;                  // 0 : N , 1 : Y
+		cam,dual_open = <0>;            // 0 : N , 1 : Y
+		cam,valid = <1>;                // 0 : N , 1 : Y
+	};
+
+	sensor_front_full: qcom,cam-sensor12 {
+		status = "ok";
+
+		cell-index = <12>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <2>;
+
+		sensor-position-roll = <270>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <0>;
+
+		actuator-src = <&actuator_front>;
+		eeprom-src = <&eeprom_front>;
+
+		cam_vdig-supply = <&pmh0110_f_l1>;		/* VREG_L1F_0P82 */
+		cam_vio-supply = <&s2mpb02_l2>;			/* VDD_VTCAM_IO_1P2 */
+		cam_vana-supply = <&s2mpb02_l15>;		/* VDD_VTCAM_A2P8 */
+		cam_v_custom1-supply = <&s2mpb02_bb>;
+		pwm-property;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+
+		regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <820000 1200000 2800000 3500000>;
+		rgltr-max-voltage = <820000 1200000 2800000 3500000>;
+		rgltr-load-current = <200000 200000 5000 700000>;
+
+		gpio-no-mux = <0>;
+
+		gpios = <&tlmm 91 0>, <&pmh0110_i_gpios 5 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET0";
+
+		sensor-mode = <0>;
+		cci-master = <CCI_MASTER_0>;
+
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "turbo";
+		clock-rates = <19200000>;
+
+		cam,isp = <0>;                  // 0 : INT , 1 : EXT , 2 : SOC
+		cam,cal_memory = <2>;           // 0 : N , 1 : FROM , 2 : EEPROM , 3 : OTP
+		cam,read_version = <0>;         // 0 : SYSFS , 1 : CAMON
+		cam,core_voltage = <0>;         // 0 : N , 1 : Y
+		cam,upgrade = <0>;              // 0 : N , 1 : SYSFS , 2 : CAMON
+		cam,fw_write = <0>;             // 0 : N , 1 : OS , 2 : SD , 3 : ALL
+		cam,fw_dump = <0>;              // 0 : N , 1 : Y
+		cam,companion_chip = <0>;       // 0 : N , 1 : Y
+		cam,ois = <0>;                  // 0 : N , 1 : Y
+		cam,dual_open = <0>;            // 0 : N , 1 : Y
+		cam,valid = <1>;                // 0 : N , 1 : Y
+	};
+
+	eeprom_front: qcom,eeprom1 {
+		status = "ok";
+
+		cell-index = <1>;
+		reg = <0x1>;
+		compatible = "qcom,eeprom";
+		i2c-freq-mode = <1>;
+		cam_vio-supply = <&s2mpb02_l2>;			/* VDD_VTCAM_IO_1P2 */
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <120000>;
+		gpio-no-mux = <0>;
+		cci-master = <CCI_MASTER_0>;
+	};
+
+	sensor_rear_wide: qcom,cam-sensor0 {
+		status = "ok";
+
+		cell-index = <0>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <1>;
+
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+
+		actuator-src = <&actuator_rear_wide>;
+		eeprom-src = <&eeprom_rear_wide>;
+		ois-src = <&ois_rear_wide>;
+		/* led-flash-src = <&led_flash_rear_wide>; */
+
+		cam_vdig-supply = <&s2mpb02_b2>;		/* VDD_WIDECAM_0P92 */
+		cam_vio-supply = <&s2mpb02_l7>;			/* VDD_WIDECAM_IO_1P8 */
+		cam_vana-supply = <&s2mpb02_l11>;		/* VDD_WIDECAM_A2P2 */
+		cam_v_custom1-supply = <&s2mpb02_l1>;	/* VDD_WIDECAM_PHY_1P0 */
+		cam_v_custom2-supply = <&pmh0101_bob2>;	/* VREG_BOB2_2P7 */
+
+		pwm-property;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+
+		regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1", "cam_v_custom2";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <925000 1800000 2200000 1000000 2704000>;
+		rgltr-max-voltage = <925000 1800000 2200000 1000000 2704000>;
+		rgltr-load-current = <200000 200000 5000 5000 700000>;
+
+		gpio-no-mux = <0>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_test_mclk0_active &cam_sensor_rst_wide_active>;
+		pinctrl-1 = <&cam_sensor_test_mclk0_suspend &cam_sensor_rst_wide_suspend>;
+
+		gpios = <&tlmm 89 0>, <&pmh0110_i_gpios 6 0>, <&tlmm 94 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1 2>;
+		gpio-req-tbl-flags = <1 0 1>;
+		gpio-req-tbl-label = "CAMIF_MCLK0", "CAM_RESET3", "CAMIF_MCLK5";
+
+		cci-master = <CCI_MASTER_1>;
+
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK0_CLK>, <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK5_CLK>;
+		clock-names = "cam_clk", "flicker_mclk5";
+		clock-cntl-level = "turbo";
+		clock-rates = <19200000 19200000>;
+
+		cam,isp = <0>;                  // 0 : INT , 1 : EXT , 2 : SOC
+		cam,cal_memory = <2>;           // 0 : N , 1 : FROM , 2 : EEPROM , 3 : OTP
+		cam,read_version = <1>;         // 0 : SYSFS , 1 : CAMON
+		cam,core_voltage = <1>;         // 0 : N , 1 : Y
+		cam,upgrade = <2>;              // 0 : N , 1 : SYSFS , 2 : CAMON
+		cam,fw_write = <3>;             // 0 : N , 1 : OS , 2 : SD , 3 : ALL
+		cam,fw_dump = <1>;              // 0 : N , 1 : Y
+		cam,companion_chip = <0>;       // 0 : N , 1 : Y
+		cam,ois = <1>;                  // 0 : N , 1 : Y
+		cam,dual_open = <0>;            // 0 : N , 1 : Y
+		cam,valid = <1>;                // 0 : N , 1 : Y
+	};
+
+	eeprom_rear_wide: qcom,eeprom0 {
+		status = "ok";
+
+		cell-index = <0>;
+		reg = <0x50>;
+		compatible = "qcom,eeprom";
+		i2c-freq-mode = <1>;
+		cam_vio-supply = <&s2mpb02_l7>;			/* VDD_WIDECAM_IO_1P8 */
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000>;
+		rgltr-max-voltage = <1800000>;
+		rgltr-load-current = <5000>;
+		gpio-no-mux = <0>;
+		cci-master = <CCI_MASTER_1>;
+	};
+
+};
+
+&cam_cci1 {
+	sensor_rear_uw: qcom,cam-sensor2 {
+		status = "ok";
+
+		cell-index = <2>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <3>;
+
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+
+		actuator-src = <&actuator_rear_uw>;
+		eeprom-src = <&eeprom_rear_uw>;
+		/* led-flash-src = <&led_flash_rear_uw>; */
+
+		cam_vdig-supply = <&s2mpb02_b1>;		/* VDD_UWCAM_0P9 */
+		cam_vana-supply = <&s2mpb02_l12>;	/* VDD_UWCAM_A2P2 */
+		cam_vio-supply = <&s2mpb02_l9>;			/* VDD_UW_IO_1P8 */
+		cam_v_custom1-supply = <&s2mpb02_l5>;	/* VDD_UWCAM_PHY_0P9 */
+		cam_v_custom2-supply = <&pmh0101_bob2>;	/* VREG_BOB2_2P7 */
+		cam_v_custom3-supply = <&LS3B_E0>;	/* PMH0101 GPIO 15 and 16 bi-directional level-shifter */
+		cam_v_custom4-supply = <&LS4B_E0>;	/* PMH0101 GPIO 17 and 18 bi-directional level-shifter */
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+
+		regulator-names = "cam_vdig", "cam_vana", "cam_vio", "cam_v_custom1", "cam_v_custom2", "cam_v_custom3", "cam_v_custom4";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <900000 2200000 1800000 900000 2704000 100 100>;
+		rgltr-max-voltage = <900000 2200000 1800000 900000 2704000 100 100>;
+		rgltr-load-current = <5000 5000 5000 5000 700000 5000 5000>;
+
+		gpio-no-mux = <0>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_1p8_active
+					&cam_sensor_rst_uw_active
+					&pmh0101_bidir_lvl_shifter3_active
+					&pmh0101_bidir_lvl_shifter4_active>;
+		pinctrl-1 = <&cam_sensor_mclk0_1p8_suspend
+					&cam_sensor_rst_uw_suspend
+					&pmh0101_bidir_lvl_shifter3_active
+					&pmh0101_bidir_lvl_shifter4_active>;
+
+		gpios = <&pmh0101_gpios 4 0>, <&tlmm 94 0>;
+		gpio-reset = <0>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <0 1>;
+		gpio-req-tbl-label = "CAM_RESET2", "CAMIF_MCLK5";
+
+		cci-master = <CCI_MASTER_0>;
+
+		clocks = <&rpmhcc RPMH_DIV_CLK1>, <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK5_CLK>;
+		clock-names = "cam_clk", "flicker_mclk5";
+		clock-cntl-level = "turbo";
+		clock-rates = <19200000 19200000>;
+
+		cam,isp = <0>;                  // 0 : INT , 1 : EXT , 2 : SOC
+		cam,cal_memory = <2>;           // 0 : N , 1 : FROM , 2 : EEPROM , 3 : OTP
+		cam,read_version = <0>;         // 0 : SYSFS , 1 : CAMON
+		cam,core_voltage = <0>;         // 0 : N , 1 : Y
+		cam,upgrade = <0>;              // 0 : N , 1 : SYSFS , 2 : CAMON
+		cam,fw_write = <0>;             // 0 : N , 1 : OS , 2 : SD , 3 : ALL
+		cam,fw_dump = <0>;              // 0 : N , 1 : Y
+		cam,companion_chip = <0>;       // 0 : N , 1 : Y
+		cam,ois = <0>;                  // 0 : N , 1 : Y
+		cam,dual_open = <0>;            // 0 : N , 1 : Y
+		cam,valid = <1>;                // 0 : N , 1 : Y
+	};
+
+	eeprom_rear_uw: qcom,eeprom2 {
+		status = "ok";
+
+		cell-index = <2>;
+		reg = <0x2>;
+		compatible = "qcom,eeprom";
+		i2c-freq-mode = <1>;
+		cam_vio-supply = <&s2mpb02_l9>;			/* VDD_UW_IO_1P8 */
+		cam_v_custom1-supply = <&LS3B_E0>;	/* PMH0101 GPIO 15 and 16 bi-directional level-shifter */
+		cam_v_custom2-supply = <&LS4B_E0>;	/* PMH0101 GPIO 17 and 18 bi-directional level-shifter */
+		regulator-names = "cam_vio", "cam_v_custom1", "cam_v_custom2";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 100 100>;
+		rgltr-max-voltage = <1800000 100 100>;
+		rgltr-load-current = <5000 5000 5000>;
+		gpio-no-mux = <0>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&pmh0101_bidir_lvl_shifter3_active
+					&pmh0101_bidir_lvl_shifter4_active>;
+		pinctrl-1 = <&pmh0101_bidir_lvl_shifter3_active
+					&pmh0101_bidir_lvl_shifter4_active>;
+
+		cci-master = <CCI_MASTER_0>;
+	};
+
+	actuator_rear_wide: qcom,actuator0 {
+		status = "ok";
+
+		cell-index = <0>;
+		compatible = "qcom,actuator";
+		reg = <0xC>;
+		slave-addr = <0x18>;
+
+		cam_vaf-supply = <&s2mpb02_l14>;		/* VDD_WIDECAM_AF_3P3 */
+		cam_vio-supply = <&s2mpb02_l8>;		/* VDD_WIDECAM_OIS_1P8 */
+
+		regulator-names = "cam_vaf", "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <3300000 1800000>;
+		rgltr-max-voltage = <3300000 1800000>;
+		rgltr-load-current = <10000 10000>;
+
+		qcom,cam-power-seq-type = "cam_vio", "cam_vaf";
+		qcom,cam-power-seq-cfg-val = <1 1>;
+		qcom,cam-power-seq-delay = <1 12>;
+
+		cci-master = <CCI_MASTER_1>;
+	};
+
+};
+
+
+&qupv3_hub_i2c0 {
+	status = "ok";
+	qcom,clk-freq-out = <1000000>; 		/* 1MHz */
+	qcom,pm-ctrl-client;
+
+	actuator_rear_uw: qcom,actuator2 {
+		status = "ok";
+
+		cell-index = <2>;
+		compatible = "qcom,cam-i2c-actuator";
+		slave-addr = <0x6A>;
+		reg = <0x6A>;
+		cam_vaf-supply = <&s2mpb02_l17>;		/* VDD_UW_AF_3P3 */
+		cam_vio-supply = <&s2mpb02_l9>;			/* VDD_UW_IO_1P8*/
+		cam_v_custom1-supply = <&LS1B_E0>;	/* PMH0101 GPIO 11 and 12 bi-directional level-shifter */
+		cam_v_custom2-supply = <&LS2B_E0>;	/* PMH0101 GPIO 13 and 14 bi-directional level-shifter */
+
+		regulator-names = "cam_vaf", "cam_vio", "cam_v_custom1", "cam_v_custom2";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <3300000 1800000 100 100>;
+		rgltr-max-voltage = <3300000 1800000 100 100>;
+		rgltr-load-current = <5000 5000 5000 5000>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&pmh0101_bidir_lvl_shifter1_active
+					&pmh0101_bidir_lvl_shifter2_active>;
+		pinctrl-1 = <&pmh0101_bidir_lvl_shifter1_active
+					&pmh0101_bidir_lvl_shifter2_active>;
+
+		qcom,cam-power-seq-type = "cam_vaf", "cam_vio", "cam_v_custom1", "cam_v_custom2";
+		qcom,cam-power-seq-cfg-val = <1 1 1 1>;
+		qcom,cam-power-seq-delay = <1 1 1 12>;
+	};
+};
+&qupv3_se14_i2c {
+	status = "ok";
+	qcom,clk-freq-out = <1000000>; 		/* 1MHz */
+	qcom,pm-ctrl-client;
+
+	actuator_front: qcom,actuator1 {
+		status = "ok";
+
+		cell-index = <1>;
+		compatible = "qcom,cam-i2c-actuator";
+		reg = <0x18>;
+		slave-addr = <0x18>;
+
+		cam_vaf-supply = <&s2mpb02_l16>;		/* VDD_VTCAM_AF_2P8 */
+		cam_vio-supply = <&s2mpb02_l2>;			/* VDD_VTCAM_IO_1P2 */
+
+		regulator-names = "cam_vaf", "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <2800000 1200000>;
+		rgltr-max-voltage = <2800000 1200000>;
+		rgltr-load-current = <10000 10000>;
+	};
+};
+
+&qupv3_se8_i2c {
+	status = "ok";
+	qcom,clk-freq-out = <1000000>; 		/* 1MHz */
+
+	ois_rear_wide: qcom,ois@0E  {
+		status = "ok";
+
+		compatible = "qcom,cam-i2c-ois";
+		cell-index = <0>;
+		reg = <0x0E>;
+
+		cam_vaf-supply = <&s2mpb02_l18>;		/* VDD_WIDECAM_OIS_3P3 */
+		cam_vio-supply = <&s2mpb02_l8>;		/* VDD_CAM_OIS_1P8 */
+
+		regulator-names = "cam_vaf", "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <3300000 1800000>;
+		rgltr-max-voltage = <3300000 1800000>;
+		rgltr-load-current = <5000 5000>;
+
+		qcom,cam-power-seq-type = "cam_vaf", "cam_vio";
+		qcom,cam-power-seq-cfg-val = <1 1>;
+		qcom,cam-power-seq-delay = <1 14>;
+		gpio-no-mux = <0>;
+	};
+};
+

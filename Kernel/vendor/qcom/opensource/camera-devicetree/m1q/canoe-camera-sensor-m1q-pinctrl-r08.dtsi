@@ -1,0 +1,98 @@
+#include "canoe-camera-sensor-m1q-pinctrl-common.dtsi"
+
+&cam_sensor_rst_uw_active {
+	pins = "gpio6";
+	power-source = <1>;
+};
+
+&cam_sensor_rst_uw_suspend {
+	pins = "gpio6";
+	power-source = <1>;
+};
+
+&flash_led_torch_active {
+	pins = "gpio4";
+	power-source = <1>; /* 1.2 V */
+};
+
+&flash_led_torch_suspend {
+	pins = "gpio4";
+	power-source = <1>; /* 1.2 V */
+};
+
+&pmh0101_gpios {
+	pmh0101_bidir_lvl_shifter1_active: pmh0101-bidir-lvl-shifter1-state {
+		pins = "gpio11", "gpio12";
+		function = "normal";
+		bias-high-impedance;
+	};
+
+	pmh0101_bidir_lvl_shifter2_active: pmh0101-bidir-lvl-shifter2-state {
+		pins = "gpio13", "gpio14";
+		function = "normal";
+		bias-high-impedance;
+	};
+};
+
+&pmh0110_g_gpios {
+	uwcam_ldo_en_active: uwcam_ldo_en_active {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	uwcam_ldo_en_suspend: uwcam_ldo_en_suspend {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+};
+
+&qupv3_hub_i2c0_sda_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&qupv3_hub_i2c0_scl_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&qupv3_hub_i2c0_sleep {
+	config {
+		drive-strength = <6>;
+	};
+};
+
+&qupv3_se9_i2c_sda_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+		qcom,remote;
+	};
+};
+
+&qupv3_se9_i2c_scl_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+		qcom,remote;
+	};
+};
+
+&qupv3_se9_i2c_sleep {
+	config {
+		drive-strength = <6>;
+		qcom,remote;
+	};
+};

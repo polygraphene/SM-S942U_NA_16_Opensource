@@ -1,0 +1,25 @@
+&qupv3_se3_i2c {
+	status = "okay";
+
+	sm5461_charger: sm5461@63 {
+		compatible = "siliconmitus,sm5461";
+		reg = <0x63>;
+
+		sm5461,freq = <2>; /* 500kHz */
+		sm5461,r_ttl = <520000>;
+		sm5461,topoff = <380>;
+		sm5461,en_vbatreg = <1>;
+		sm5461,single_mode = <1>;
+	};
+};
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/battery/stable/miracle/charger/sm5461/dts/m1q/sm5461_charger.dtsi */
+&sm5461_charger {
+	sm5461,topoff = <250>;
+	sm5461,vbus_ctrl_mode = <2>;
+	sm5461,en_vbatreg = <0>;
+	sm5461,factory_precc_pps_v_step = <200>;
+	sm5461,freq_fpdo = <0x2>;
+	sm5461,fpdo_topoff = <1700000>;
+	sm5461,fpdo_vnow_regs = <4145000 4085000 5000000>;
+};

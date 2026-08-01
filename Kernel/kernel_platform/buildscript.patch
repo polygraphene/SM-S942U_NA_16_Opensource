@@ -1,0 +1,974 @@
+diff -urN a/galaxy_ogki_defconfig b/galaxy_ogki_defconfig
+--- a/galaxy_ogki_defconfig	2026-03-04 19:38:21.724058196 +0900
++++ b/galaxy_ogki_defconfig	2026-03-04 19:38:43.168608533 +0900
+@@ -29,3 +29,251 @@
+ CONFIG_PROC_AVC=y
+ # ] SEC_SELINUX_PORTING_COMMON
+ 
++CONFIG_UH=y
++CONFIG_RKP=y
++CONFIG_KDP=y
++
++
++CONFIG_FIVE=m
++
++
++
++
++CONFIG_PROCA=m
++
++
++
++
++CONFIG_PROCA_S_OS=y
++
++
++
++
++CONFIG_PROCA_CERTIFICATES_DB=y
++
++
++
++
++# CONFIG_FIVE_TEE_DRIVER is not set
++
++
++
++
++# CONFIG_FIVE_PA_FEATURE is not set
++
++
++
++
++# CONFIG_PROCA_DEBUG is not set
++
++
++
++
++# CONFIG_FIVE_DEBUG is not set
++
++
++
++
++
++
++
++
++
++
++
++
++CONFIG_FIVE_GKI_20=y
++
++
++
++
++CONFIG_PROCA_GKI_20=y
++
++
++
++
++CONFIG_GAF=y
++
++
++
++
++CONFIG_GAF_V6=y
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++CONFIG_SECURITY_DEFEX=y
++
++
++
++
++CONFIG_SECURITY_DEFEX_USER=y
++
++
++
++
++CONFIG_SECURITY_DEFEX_DTM=y
++
++
++
++
++CONFIG_SECURITY_DEFEX_DTM_ENFORCING=y
++
++
++
++
++CONFIG_SECURITY_DEFEX_IMR=y
++
++
++
++
++CONFIG_SECURITY_DEFEX_IMR_V2=y
++
++
++
++
++CONFIG_SMB_SERVER=y
++
++
++
++
++CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN=y
++
++
++
++
++CONFIG_SECURITY_DSMS=y
++
++
++
++
++CONFIG_SECURITY_KUMIHO=y
++
++
++
++
++CONFIG_SECURITY_SEATD=y
++
++
++CONFIG_NTFS3_FS=y
++CONFIG_NTFS3_LZX_XPRESS=y
++CONFIG_NLS=y
++CONFIG_EROFS_FS=y
++CONFIG_F2FS_FS=y
++CONFIG_F2FS_FS_SECURITY=y
++CONFIG_F2FS_FS_COMPRESSION=y
++CONFIG_F2FS_LFO=y
++CONFIG_F2FS_LFO_RESTRICT_PUNCH_HOLE=y
++CONFIG_EXT4_FS_POSIX_ACL=y
+diff -urN a/security/samsung/defex_lsm/Kconfig b/security/samsung/defex_lsm/Kconfig
+--- a/security/samsung/defex_lsm/Kconfig	2026-03-04 19:38:34.015373639 +0900
++++ b/security/samsung/defex_lsm/Kconfig	2026-03-04 19:38:42.861600654 +0900
+@@ -16,7 +16,7 @@
+ config SECURITY_DEFEX_GKI
+ 	bool "Defex GKI build"
+ 	depends on SECURITY_DEFEX
+-	default y
++	default n
+ 	help
+ 	  This lets defex know whether to prepare the separate build, compatible with GKI.
+ 	  Default value will be set to "y" if the build is GKI compatible.
+diff -urN a/security/samsung/defex_lsm/defex_rules.c b/security/samsung/defex_lsm/defex_rules.c
+--- a/security/samsung/defex_lsm/defex_rules.c	2026-03-04 19:38:34.023373844 +0900
++++ b/security/samsung/defex_lsm/defex_rules.c	2026-03-04 19:38:42.411589106 +0900
+@@ -9,7 +9,529 @@
+ 
+ #ifdef __NEVER_DEFINED__
+ 	/* Rules start after this line */
+-
++	{feature_ped_exception,"/system/bin/dumpstate"},	/* DEFAULT */
++	{feature_ped_exception,"/system/bin/run-as"},	/* DEFAULT */
++	{feature_safeplace_path,"/init"},
++	{feature_safeplace_path,"/sbin/adbd"},
++	{feature_safeplace_path,"/sbin/cbd"},
++	{feature_safeplace_path,"/sbin/dm_verity_hash"},
++	{feature_safeplace_path,"/sbin/dm_verity_signature_checker"},
++	{feature_safeplace_path,"/sbin/dm_verity_tz_cmd"},
++	{feature_safeplace_path,"/sbin/e2fsdroid_static"},
++	{feature_safeplace_path,"/sbin/mcDriverDaemon_static"},
++	{feature_safeplace_path,"/sbin/mke2fs_static"},
++	{feature_safeplace_path,"/sbin/mkfs.f2fs"},
++	{feature_safeplace_path,"/sbin/qseecomfsd"},
++	{feature_safeplace_path,"/sbin/recovery"},
++	{feature_safeplace_path,"/sbin/sload.f2fs"},
++	{feature_safeplace_path,"/sbin/sswap"},
++	{feature_safeplace_path,"/sbin/tzdaemon_recovery"},
++	{feature_safeplace_path,"/system/bin/adbd"},
++	{feature_safeplace_path,"/system/bin/apexd"},
++	{feature_safeplace_path,"/system/bin/app_process32"},
++	{feature_safeplace_path,"/system/bin/app_process64"},
++	{feature_safeplace_path,"/system/bin/art_apex_boot_integrity"},
++	{feature_safeplace_path,"/system/bin/at_distributor"},
++	{feature_safeplace_path,"/system/bin/atrace"},
++	{feature_safeplace_path,"/system/bin/awk"},
++	{feature_safeplace_path,"/system/bin/bc"},
++	{feature_safeplace_path,"/system/bin/blkid"},
++	{feature_safeplace_path,"/system/bin/bugreport"},
++	{feature_safeplace_path,"/system/bin/charger"},
++	{feature_safeplace_path,"/system/bin/clatd"},
++	{feature_safeplace_path,"/system/bin/cmd"},
++	{feature_safeplace_path,"/system/bin/connfwexe"},
++	{feature_safeplace_path,"/system/bin/corehelper.sh"},
++	{feature_safeplace_path,"/system/bin/crash_dump32"},
++	{feature_safeplace_path,"/system/bin/crash_dump64"},
++	{feature_safeplace_path,"/system/bin/ddexe"},
++	{feature_safeplace_path,"/system/bin/debuggerd"},
++	{feature_safeplace_path,"/system/bin/defrag_f2fs"},
++	{feature_safeplace_path,"/system/bin/diagexe"},
++	{feature_safeplace_path,"/system/bin/dnsmasq"},
++	{feature_safeplace_path,"/system/bin/dsms"},
++	{feature_safeplace_path,"/system/bin/dumpstate"},
++	{feature_safeplace_path,"/system/bin/dumpsys"},
++	{feature_safeplace_path,"/system/bin/e2fsck"},
++	{feature_safeplace_path,"/system/bin/e2fsdroid"},
++	{feature_safeplace_path,"/system/bin/e4defrag"},
++	{feature_safeplace_path,"/system/bin/fastbootd"},
++	{feature_safeplace_path,"/system/bin/fsck.exfat"},
++	{feature_safeplace_path,"/system/bin/fsck.f2fs"},
++	{feature_safeplace_path,"/system/bin/fsck.vfat"},
++	{feature_safeplace_path,"/system/bin/fsck_msdos"},
++	{feature_safeplace_path,"/system/bin/fsdbg"},
++	{feature_safeplace_path,"/system/bin/gatekeeperd"},
++	{feature_safeplace_path,"/system/bin/grep"},
++	{feature_safeplace_path,"/system/bin/gsid"},
++	{feature_safeplace_path,"/system/bin/healthd"},
++	{feature_safeplace_path,"/system/bin/hqcpsnbin"},
++	{feature_safeplace_path,"/system/bin/idledefrag"},
++	{feature_safeplace_path,"/system/bin/idmap2"},
++	{feature_safeplace_path,"/system/bin/init"},
++	{feature_safeplace_path,"/system/bin/installd"},
++	{feature_safeplace_path,"/system/bin/insthk"},
++	{feature_safeplace_path,"/system/bin/iod"},
++	{feature_safeplace_path,"/system/bin/ip"},
++	{feature_safeplace_path,"/system/bin/ip6tables"},
++	{feature_safeplace_path,"/system/bin/ip6tables-restore"},
++	{feature_safeplace_path,"/system/bin/iptables"},
++	{feature_safeplace_path,"/system/bin/iptables-restore"},
++	{feature_safeplace_path,"/system/bin/knox_changer"},
++	{feature_safeplace_path,"/system/bin/knox_changer_recovery"},
++	{feature_safeplace_path,"/system/bin/lmkd"},
++	{feature_safeplace_path,"/system/bin/logcat"},
++	{feature_safeplace_path,"/system/bin/lpm"},
++	{feature_safeplace_path,"/system/bin/lshal"},
++	{feature_safeplace_path,"/system/bin/make_f2fs"},
++	{feature_safeplace_path,"/system/bin/mdf_fota"},
++	{feature_safeplace_path,"/system/bin/migrate_legacy_obb_data.sh"},
++	{feature_safeplace_path,"/system/bin/minadbd"},
++	{feature_safeplace_path,"/system/bin/mke2fs"},
++	{feature_safeplace_path,"/system/bin/mkfs.exfat"},
++	{feature_safeplace_path,"/system/bin/mkfs.vfat"},
++	{feature_safeplace_path,"/system/bin/netd"},
++	{feature_safeplace_path,"/system/bin/netutils-wrapper-1.0"},
++	{feature_safeplace_path,"/system/bin/nst"},
++	{feature_safeplace_path,"/system/bin/patchoat"},
++	{feature_safeplace_path,"/system/bin/perfmond"},
++	{feature_safeplace_path,"/system/bin/perfprofd"},
++	{feature_safeplace_path,"/system/bin/prepare_param.sh"},
++	{feature_safeplace_path,"/system/bin/recovery"},
++	{feature_safeplace_path,"/system/bin/resetreason"},
++	{feature_safeplace_path,"/system/bin/resize2fs"},
++	{feature_safeplace_path,"/system/bin/sbm"},
++	{feature_safeplace_path,"/system/bin/scs"},
++	{feature_safeplace_path,"/system/bin/sdcard"},
++	{feature_safeplace_path,"/system/bin/sec_diag_uart_log"},
++	{feature_safeplace_path,"/system/bin/secdiscard"},
++	{feature_safeplace_path,"/system/bin/secilc"},
++	{feature_safeplace_path,"/system/bin/service"},
++	{feature_safeplace_path,"/system/bin/sgdisk"},
++	{feature_safeplace_path,"/system/bin/sh"},
++	{feature_safeplace_path,"/system/bin/sload_f2fs"},
++	{feature_safeplace_path,"/system/bin/smdexe"},
++	{feature_safeplace_path,"/system/bin/ss"},
++	{feature_safeplace_path,"/system/bin/storaged"},
++	{feature_safeplace_path,"/system/bin/tc"},
++	{feature_safeplace_path,"/system/bin/toolbox"},
++	{feature_safeplace_path,"/system/bin/toybox"},
++	{feature_safeplace_path,"/system/bin/tune2fs"},
++	{feature_safeplace_path,"/system/bin/uncrypt"},
++	{feature_safeplace_path,"/system/bin/usbd"},
++	{feature_safeplace_path,"/system/bin/vaultkeeperd"},
++	{feature_safeplace_path,"/system/bin/vdc"},
++	{feature_safeplace_path,"/system/bin/vold"},
++	{feature_safeplace_path,"/system/bin/vold_prepare_subdirs"},
++	{feature_safeplace_path,"/system/bin/wait_for_keymaster"},
++	{feature_safeplace_path,"/system/bin/watchdogd"},
++	{feature_safeplace_path,"/system/bin/webview_zygote32"},
++	{feature_safeplace_path,"/vendor/bin/adsprpcd"},
++	{feature_safeplace_path,"/vendor/bin/cbd"},
++	{feature_safeplace_path,"/vendor/bin/dsmsca"},
++	{feature_safeplace_path,"/vendor/bin/grep"},
++	{feature_safeplace_path,"/vendor/bin/hcgcd"},
++	{feature_safeplace_path,"/vendor/bin/hqread"},
++	{feature_safeplace_path,"/vendor/bin/hvdcp_opti"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.usb@1.1-service.wahoo"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.usb@1.3-service.coral"},
++	{feature_safeplace_path,"/vendor/bin/hw/macloader"},
++	{feature_safeplace_path,"/vendor/bin/hw/mfgloader"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.iop@2.0-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.perf@1.0-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.perf@2.0-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.perf@2.1-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.perf-hal-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/wpa_supplicant"},
++	{feature_safeplace_path,"/vendor/bin/init.class_main.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.insmod.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.mdm.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.class_core.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.early_boot.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.post_boot.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.sensors.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.usb.sh"},
++	{feature_safeplace_path,"/vendor/bin/iod"},
++	{feature_safeplace_path,"/vendor/bin/irsc_util"},
++	{feature_safeplace_path,"/vendor/bin/ks"},
++	{feature_safeplace_path,"/vendor/bin/mdm_helper"},
++	{feature_safeplace_path,"/vendor/bin/memlogd"},
++	{feature_safeplace_path,"/vendor/bin/qlm-service"},
++	{feature_safeplace_path,"/vendor/bin/qseecomd"},
++	{feature_safeplace_path,"/vendor/bin/rmt_storage"},
++	{feature_safeplace_path,"/vendor/bin/sh"},
++	{feature_safeplace_path,"/vendor/bin/shsusrd"},
++	{feature_safeplace_path,"/vendor/bin/tftp_server"},
++	{feature_safeplace_path,"/vendor/bin/thermal-engine"},
++	{feature_safeplace_path,"/vendor/bin/thermal-engine-v2"},
++	{feature_safeplace_path,"/vendor/bin/time_daemon"},
++	{feature_safeplace_path,"/vendor/bin/toolbox"},
++	{feature_safeplace_path,"/vendor/bin/toybox_vendor"},
++	{feature_safeplace_path,"/system/bin/bpfloader_kzt"},
++	{feature_safeplace_path,"/system/bin/fsck.exfat_sec"},
++	{feature_safeplace_path,"/system/bin/ksmbd.tools"},
++	{feature_safeplace_path,"/system/bin/mkfs.exfat_sec"},
++	{feature_safeplace_path,"/system/bin/rdxd"},
++	{feature_safeplace_path,"/system/bin/ztd"},
++	{feature_safeplace_path,"/product/bin/qvirtmgr"},
++	{feature_safeplace_path,"/product/bin/vendor.qti.qvirt-service"},
++	{feature_safeplace_path,"/product/bin/vendor.qti.qvirt-service_rs"},
++	{feature_safeplace_path,"/system/system_ext/bin/dpmd"},
++	{feature_safeplace_path,"/system_ext/bin/dpmd"},
++	{feature_safeplace_path,"/system_ext/bin/qcrosvm"},
++	{feature_safeplace_path,"/vendor/bin/avf_qcvm_manager"},
++	{feature_safeplace_path,"/vendor/bin/energy-awareness"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.boot-service.qti"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.thermal@2.0-service.qti-v2"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.thermal-service.qti"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.debugutils-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.limits@1.1-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.limits@1.2-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.hardware.perf2-hal-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.qti.MemHal-service"},
++	{feature_safeplace_path,"/vendor/bin/init.kernel.post_boot.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.kernel.post_boot-lahaina.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qcom.crashdata.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qti.dcvs.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qti.early_init.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qti.kernel.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qti.keymaster.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qti.qcv.sh"},
++	{feature_safeplace_path,"/vendor/bin/init.qti.write.sh"},
++	{feature_safeplace_path,"/vendor/bin/msm_irqbalance"},
++	{feature_safeplace_path,"/vendor/bin/poweropt-service"},
++	{feature_safeplace_path,"/vendor/bin/qcom-system-daemon"},
++	{feature_safeplace_path,"/vendor/bin/qms"},
++	{feature_safeplace_path,"/vendor/bin/ssr_setup"},
++	{feature_safeplace_path,"/vendor/bin/vendor_modprobe.sh"},
++	{feature_safeplace_path,"/vendor/bin/vmmgr"},
++	{feature_safeplace_path,"/vendor/bin/cp_diskserver"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.boot-service.exynos"},
++	{feature_safeplace_path,"/system/bin/hw/android.hardware.boot-service.mtk_recovery"},
++	{feature_safeplace_path,"/system/bin/oem-iptables-init.sh"},
++	{feature_safeplace_path,"/system_ext/bin/aee_aed"},
++	{feature_safeplace_path,"/system_ext/bin/aee_aed64"},
++	{feature_safeplace_path,"/system_ext/bin/aee_aed64_v2"},
++	{feature_safeplace_path,"/system_ext/bin/aee_v2"},
++	{feature_safeplace_path,"/system_ext/bin/mobile_log_d"},
++	{feature_safeplace_path,"/system_ext/bin/mtk_plpath_utils"},
++	{feature_safeplace_path,"/vendor/bin/aee_aedv"},
++	{feature_safeplace_path,"/vendor/bin/aee_aedv64"},
++	{feature_safeplace_path,"/vendor/bin/aee_aedv64_v2"},
++	{feature_safeplace_path,"/vendor/bin/aee_dumpstatev_v2"},
++	{feature_safeplace_path,"/vendor/bin/dcxosetcap"},
++	{feature_safeplace_path,"/vendor/bin/dmabuf_dump"},
++	{feature_safeplace_path,"/vendor/bin/eara_io_service"},
++	{feature_safeplace_path,"/vendor/bin/frs"},
++	{feature_safeplace_path,"/vendor/bin/hw/android.hardware.boot-service.mtk"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.mediatek.hardware.aee@V1-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.mediatek.hardware.mtkpower-service.mediatek"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.mediatek.hardware.nvram-service"},
++	{feature_safeplace_path,"/vendor/bin/meta_tst"},
++	{feature_safeplace_path,"/vendor/bin/mrdump_tool"},
++	{feature_safeplace_path,"/vendor/bin/nvram_daemon"},
++	{feature_safeplace_path,"/vendor/bin/thermal_core"},
++	{feature_safeplace_path,"/vendor/bin/thermal_manager"},
++	{feature_safeplace_path,"/vendor/bin/wifiver_info"},
++	{feature_safeplace_path,"/apex/com.android.adbd/bin/adbd"},
++	{feature_safeplace_path,"/apex/com.android.art/bin/art_boot"},
++	{feature_safeplace_path,"/apex/com.android.art/bin/artd"},
++	{feature_safeplace_path,"/apex/com.android.art/bin/dex2oat32"},
++	{feature_safeplace_path,"/apex/com.android.art/bin/dex2oat64"},
++	{feature_safeplace_path,"/apex/com.android.art/bin/odrefresh"},
++	{feature_safeplace_path,"/apex/com.android.compos/bin/compos_verify"},
++	{feature_safeplace_path,"/apex/com.android.compos/bin/composd"},
++	{feature_safeplace_path,"/apex/com.android.compos/bin/composd_cmd"},
++	{feature_safeplace_path,"/apex/com.android.configinfrastructure/bin/aflags_updatable"},
++	{feature_safeplace_path,"/apex/com.android.conscrypt/bin/boringssl_self_test32"},
++	{feature_safeplace_path,"/apex/com.android.conscrypt/bin/boringssl_self_test64"},
++	{feature_safeplace_path,"/apex/com.android.runtime/bin/crash_dump32"},
++	{feature_safeplace_path,"/apex/com.android.runtime/bin/crash_dump64"},
++	{feature_safeplace_path,"/apex/com.android.runtime/bin/linkerconfig"},
++	{feature_safeplace_path,"/apex/com.android.runtime/bin/spqr"},
++	{feature_safeplace_path,"/apex/com.android.sdkext/bin/derive_classpath"},
++	{feature_safeplace_path,"/apex/com.android.sdkext/bin/derive_sdk"},
++	{feature_safeplace_path,"/apex/com.android.sdkext@[*9].tmp/bin/derive_classpath"},
++	{feature_safeplace_path,"/apex/com.android.tethering/bin/netbpfload"},
++	{feature_safeplace_path,"/apex/com.android.uprobestats/bin/uprobestatsbpfload"},
++	{feature_safeplace_path,"/apex/com.android.virt/bin/crosvm"},
++	{feature_safeplace_path,"/apex/com.android.virt/bin/early_virtmgr"},
++	{feature_safeplace_path,"/apex/com.android.virt/bin/virtmgr"},
++	{feature_safeplace_path,"/apex/com.android.virt/bin/vmnic"},
++	{feature_safeplace_path,"/product/bin/dmabuf_dump"},
++	{feature_safeplace_path,"/system/bin/aflags"},
++	{feature_safeplace_path,"/system/bin/applypatch"},
++	{feature_safeplace_path,"/system/bin/appops"},
++	{feature_safeplace_path,"/system/bin/bootstrap/linkerconfig"},
++	{feature_safeplace_path,"/system/bin/boringssl_self_test32"},
++	{feature_safeplace_path,"/system/bin/boringssl_self_test64"},
++	{feature_safeplace_path,"/system/bin/btfloader"},
++	{feature_safeplace_path,"/system/bin/clean_scratch_files"},
++	{feature_safeplace_path,"/system/bin/content"},
++	{feature_safeplace_path,"/system/bin/cppreopts.sh"},
++	{feature_safeplace_path,"/system/bin/dmabuf_dump"},
++	{feature_safeplace_path,"/system/bin/extra_free_kbytes.sh"},
++	{feature_safeplace_path,"/system/bin/fsverity"},
++	{feature_safeplace_path,"/system/bin/fsverity_init"},
++	{feature_safeplace_path,"/system/bin/incident"},
++	{feature_safeplace_path,"/system/bin/kcmdlinectrl"},
++	{feature_safeplace_path,"/system/bin/librank"},
++	{feature_safeplace_path,"/system/bin/linkerconfig"},
++	{feature_safeplace_path,"/system/bin/locksettings"},
++	{feature_safeplace_path,"/system/bin/lpdump"},
++	{feature_safeplace_path,"/system/bin/misctrl"},
++	{feature_safeplace_path,"/system/bin/mtectrl"},
++	{feature_safeplace_path,"/system/bin/odsign"},
++	{feature_safeplace_path,"/system/bin/otapreopt"},
++	{feature_safeplace_path,"/system/bin/otapreopt_chroot"},
++	{feature_safeplace_path,"/system/bin/otapreopt_slot"},
++	{feature_safeplace_path,"/system/bin/perfetto"},
++	{feature_safeplace_path,"/system/bin/procrank"},
++	{feature_safeplace_path,"/system/bin/showmap"},
++	{feature_safeplace_path,"/system/bin/snapshotctl"},
++	{feature_safeplace_path,"/system/bin/svc"},
++	{feature_safeplace_path,"/system/bin/update_engine"},
++	{feature_safeplace_path,"/system/bin/update_verifier"},
++	{feature_safeplace_path,"/system/bin/vintf"},
++	{feature_safeplace_path,"/system/bin/wm"},
++	{feature_safeplace_path,"/system/xbin/librank"},
++	{feature_safeplace_path,"/system/xbin/procrank"},
++	{feature_safeplace_path,"/system/xbin/showmap"},
++	{feature_safeplace_path,"/vendor/bin/applypatch"},
++	{feature_safeplace_path,"/vendor/bin/boringssl_self_test32"},
++	{feature_safeplace_path,"/vendor/bin/boringssl_self_test64"},
++	{feature_safeplace_path,"/vendor/bin/system_dlkm_modprobe.sh"},
++	{feature_safeplace_path,"/system/bin/cplogserver"},
++	{feature_safeplace_path,"/system_ext/bin/modemlog_connmgr_service"},
++	{feature_safeplace_path,"/vendor/bin/hw/vendor.unisoc.hardware.power-service"},
++	{feature_safeplace_path,"/vendor/bin/modem_control"},
++	{feature_safeplace_path,"/vendor/bin/refnotify"},
++	{feature_safeplace_path,"/vendor/bin/sprdstorageproxyd"},
++	{feature_safeplace_path,"/vendor/bin/uniber"},
++	{feature_safeplace_path,"/postinstall/bin/checkpoint_gc"},
++	{feature_safeplace_path,"/postinstall/system/bin/otapreopt_script"},
++	{feature_safeplace_path,"/tmp/update_binary"},
++	{feature_safeplace_path,"/tmp/update-binary"},
++	{feature_safeplace_path,"/system/bin/bpfloader"},	/* DEFAULT */
++	{feature_safeplace_path,"/system/bin/install-recovery.sh"},	/* DEFAULT */
++	{feature_safeplace_path,"/system/bin/snapuserd"},	/* DEFAULT */
++	{feature_safeplace_path,"/vendor/bin/install-recovery.sh"},	/* DEFAULT */
++	{feature_immutable_path_write,"/system/"},	/* DEFAULT */
++	{feature_immutable_path_write,"/vendor/"},	/* DEFAULT */
++	{feature_immutable_path_open,"/system/bin/"},	/* DEFAULT */
++	{feature_immutable_path_open,"/vendor/bin/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.adbd/bin/adbd:/data/local/tmp/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.art/bin/odrefresh:/data/misc/apexdata/com.android.art/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.art/bin/odrefresh:/data/misc/odrefresh/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.compos/bin/compos_verify:/data/misc/apexdata/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.compos/bin/composd:/data/misc/apexdata/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.virt/bin/fd_server:/data/misc/apexdata/com.android.art/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.virt/bin/virtmgr:/data/apex/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.virt/bin/virtmgr:/data/app-staging/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.virt/bin/virtmgr:/data/misc/apexdata/"},	/* DEFAULT */
++	{feature_immutable_root,"/apex/com.android.virt/bin/virtmgr:/data/misc/virtualizationservice/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/apexd:/data/apex/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/apexd:/data/app-staging/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/apexd:/data/misc/apexrollback/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/apexd:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/apexd:/data/misc_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process32:/data/misc/apexdata/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process32:/data/resource-cache/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process32:/data/user/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process32:/data/user_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process64:/data/local/tmp/remote_access.dex"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process64:/data/log/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process64:/data/misc/apexdata/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process64:/data/resource-cache/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process64:/data/user/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/app_process64:/data/user_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/cmd:/data/local/tmp/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/anr/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/log/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/misc/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/system/dropbox/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/system/shutdown-checkpoints"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/system/users/service/data/eRR.p"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/tombstones/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/dumpstate:/data/user_de/0/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/fsdbg:/data/log/fsdbg/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/gatekeeperd:/data/misc/gatekeeper/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/gsid:/data/gsi/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/idmap2:/data/resource-cache/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/bootchart/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/property/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/sec/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/sec_maintenance/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/system_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/unencrypted/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/vendor/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/vendor_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/init:/data/vendor_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/app/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/app-staging/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/dalvik-cache/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/data/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/log/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/media/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/misc/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/misc_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/user/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/installd:/data/user_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/ip:/data/misc/net/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/ksmbd.tools:/data/misc/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/netd:/data/misc/net/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/odsign:/data/misc/apexdata/com.android.art/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/odsign:/data/misc/odsign/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/perfetto:/data/local/traces/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/profcollectctl:/data/misc/profcollectd/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/rdxd:/data/rdx_dump"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/secdiscard:/data/misc/vold/user_keys/ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/secdiscard:/data/misc/vold/user_keys/de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/secdiscard:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/secdiscard:/data/sec_backup_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/secdiscard:/data/sec_backup_sys_de/vold/user_keys/ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/secdiscard:/data/sec_backup_sys_de/vold/user_keys/de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/sh:/data/local/tmp/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/sh:/data/local/traces/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/sh:/data/log/traces/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/sh:/data/lost+found/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/storaged:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/anr"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/app/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/data/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/local/tmp/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/local/traces/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/log/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/media/0/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/misc/apexrollback/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/misc/vold/user_keys/ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/misc/vold/user_keys/de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/misc_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/property/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/sec/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/sec_backup_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/sec_backup_sys_de/vold/user_keys/ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/sec_backup_sys_de/vold/user_keys/de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/sec_maintenance/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/sec_pass/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/system/packages.list"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/user/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/user_de/0/com.android.cts.install.lib.testapp.A/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/user_de/0/com.android.cts.install.lib.testapp.B/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/user_de/0/com.google.android.gts.rollback"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/vendor_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/toybox:/data/vendor_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/uncrypt:/data/fota/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/update_engine:/data/fota/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/update_engine:/data/log/update_engine_log/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/update_engine:/data/misc/update_engine/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/update_engine:/data/misc/update_engine_log"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/update_engine:/data/ota_package/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/app/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/app-asec/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/data.new"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/data/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/incremental"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/log/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/media/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/misc/vold/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/misc_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec.new/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_ce.new/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_de.new"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_sys_de/vold/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_unencrypted/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_backup_v2/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_maintenance.new"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_maintenance/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/sec_pass/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/system/users/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/system_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/system_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/unencrypted/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/user/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/user_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/vendor_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold:/data/vendor_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold_prepare_subdirs:/data/misc/apexdata/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold_prepare_subdirs:/data/misc_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold_prepare_subdirs:/data/misc_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold_prepare_subdirs:/data/sec_maintenance/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold_prepare_subdirs:/data/vendor_ce/"},	/* DEFAULT */
++	{feature_immutable_root,"/system/bin/vold_prepare_subdirs:/data/vendor_de/"},	/* DEFAULT */
++	{feature_immutable_root,"/system_ext/bin/aee_aed64_v2:/data/aee_exp/"},	/* DEFAULT */
++	{feature_immutable_root,"/system_ext/bin/aee_aed64_v2:/data/dumpsys/prepackages"},	/* DEFAULT */
++	{feature_immutable_root,"/system_ext/bin/aee_aed64_v2:/data/system/packages.list"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/aee_aedv64_v2:/data/vendor/aee_exp/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/avf_qcvm_manager:/data/vendor/qtvm_dtbo/trustedvm.dtbo"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/hw/vendor.mediatek.hardware.mtkpower-service.mediatek:/data/vendor/powerhal/powerdlttable.data"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/hw/vendor.qti.hardware.perf2-hal-service:/data/vendor/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/hw/vendor.qti.hardware.perf-hal-service:/data/vendor/perfd/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/iod:/data/vendor/log/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/qguard:/data/vendor/qguard/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/qms:/data/vendor/qms_logs/main/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/sh:/data/vendor/modem_config/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/sh:/data/vendor/perfd/default_scaling_min_freq"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/sh:/data/vendor/sensors/diag_cfg"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/sh:/data/vendor/sensors/scripts"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/thermal_core:/data/vendor/thermal/"},	/* DEFAULT */
++	{feature_immutable_root,"/vendor/bin/toybox_vendor:/data/vendor/modem_config/ver_info.txt"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.android.app.moments:/data/sec_pass/acd0471b014f3427dd529fb1aef89d6e950ed2142f427c29ca0a50dc9bf91746/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.android.privateaccesstokens:/data/sec_pass/48c6f0f3cf9ac39b3c9f47b8a779a311818f9b427752adb4a85a20bf9d4393c9/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.android.scloud:/data/sec_pass/172db225d62455197e816713bfedeba13d9c963e7f1468a7ecea535f6998beec/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.android.smartsuggestions:/data/sec_pass/1b89aa98175dcb78d8c03fdda25f3b9682db9d114ff88c50bed8fdf954956bb9/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.android.smartsuggestions:/data/sec_pass/3b77744e68b154467252fed656476b729dd8a31f73a9bab91dc08f0912871804/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.sept.Security:/data/sec_pass/a270dccce591c56d26f6a54615251ba4f84804d965a80572308c608b4dcda5a0/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.samsung.sept.Security:/data/sec_pass/ae1c2f4d8c09e6f4a3b7c9f8cacc02c108a7be0fee20770d9ba8b1c0244e46e0/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.sec.android.easyMover:/data/sec_pass/172db225d62455197e816713bfedeba13d9c963e7f1468a7ecea535f6998beec/"},	/* DEFAULT */
++	{feature_immutable_root_v2,"/com.sec.android.gallery3d:/data/sec_pass/172db225d62455197e816713bfedeba13d9c963e7f1468a7ecea535f6998beec/"},	/* DEFAULT */
++	{feature_immutable_src_exception,"/init"},
++	{feature_immutable_src_exception,"/system/bin/app_process32"},
++	{feature_immutable_src_exception,"/system/bin/app_process64"},
++	{feature_immutable_src_exception,"/system/bin/crash_dump32"},
++	{feature_immutable_src_exception,"/system/bin/crash_dump64"},
++	{feature_immutable_src_exception,"/system/bin/icd"},
++	{feature_immutable_src_exception,"/system/bin/init"},
++	{feature_immutable_src_exception,"/system/bin/iof"},
++	{feature_immutable_src_exception,"/system/bin/lshal"},
++	{feature_immutable_src_exception,"/system/bin/mediaextractor"},
++	{feature_immutable_src_exception,"/system/bin/sh"},
++	{feature_immutable_src_exception,"/system/bin/surfaceflinger"},
++	{feature_immutable_src_exception,"/vendor/bin/hw/android.hardware.biometrics.face@2.0-service"},
++	{feature_immutable_src_exception,"/vendor/bin/hw/android.hardware.media.omx@1.0-service"},
++	{feature_immutable_src_exception,"/vendor/bin/hw/vendor.samsung.hardware.camera.provider-service_64"},
++	{feature_immutable_src_exception,"/vendor/bin/icd_vendor"},
++	{feature_immutable_src_exception,"/vendor/bin/iof_vendor"},
++	{feature_immutable_src_exception,"/vendor/bin/sh"},
++	{feature_immutable_src_exception,"/vendor/bin/snap_utility_32"},
++	{feature_immutable_src_exception,"/vendor/bin/snap_utility_64"},
++	{feature_immutable_src_exception,"/apex/com.android.runtime/bin/crash_dump32"},	/* DEFAULT */
++	{feature_immutable_src_exception,"/apex/com.android.runtime/bin/crash_dump64"},	/* DEFAULT */
++	{feature_immutable_src_exception,"/data/local/tests/unrestricted/CtsBionicTestCases/arm/CtsBionicTestCases"},	/* DEFAULT */
++	{feature_immutable_src_exception,"/data/local/tests/unrestricted/CtsBionicTestCases/arm64/CtsBionicTestCases"},	/* DEFAULT */
++	{feature_immutable_src_exception,"/data/local/tmp/CtsSimpleperfTestCases"},	/* DEFAULT */
++	{feature_immutable_tgt_exception,"/system/bin/app_process32"},
++	{feature_immutable_tgt_exception,"/system/bin/app_process64"},
++	{feature_integrity_check,"/vendor/bin/hw/android.hardware.gatekeeper@1.0-service"},
++	{feature_integrity_check,"/vendor/bin/hw/android.hardware.keymaster@4.0-service"},
++	{feature_integrity_check,"/vendor/bin/hw/android.hardware.security.keymint-service"},
++	{feature_integrity_check,"/vendor/bin/hw/vendor.samsung.hardware.security.wsm-service"},
++	{feature_integrity_check,"/vendor/bin/hw/vendor.samsung.hardware.tlc.kg@1.0-service"},
++	{feature_integrity_check,"/vendor/bin/hw/vendor.samsung.hardware.tlc.kg@1.1-service"},
++	{feature_integrity_check,"/vendor/bin/vaultkeeperd"},
++	{feature_integrity_check,"/vendor/bin/vendor.samsung.hardware.security.wsm@1.0-service"},
+ 	/* Rules will be added here */
+ 	/* Never modify the above line. Rules will be added for buildtime */
+ #endif /* __NEVER_DEFINED__ */
+diff -urN a/security/samsung/defex_lsm/feature_trusted_map/dtm_engine_defaultpolicy.h b/security/samsung/defex_lsm/feature_trusted_map/dtm_engine_defaultpolicy.h
+--- a/security/samsung/defex_lsm/feature_trusted_map/dtm_engine_defaultpolicy.h	1970-01-01 09:00:00.000000000 +0900
++++ b/security/samsung/defex_lsm/feature_trusted_map/dtm_engine_defaultpolicy.h	2026-03-04 19:38:42.739597523 +0900
+@@ -0,0 +1,57 @@
++static unsigned char dtm_engine_defaultpolicy[] = {
++80,80,84,114,101,101,45,1,1,0,0,2,76,0,0,0,50,2,0,0,0,
++7,0,11,0,15,0,25,0,42,0,49,0,52,0,55,0,58,0,67,0,84,
++0,90,0,93,0,119,0,134,0,137,0,139,0,151,0,164,0,175,0,177,0,
++183,0,192,0,201,0,214,0,228,0,242,0,249,1,1,1,9,1,12,1,17,
++1,26,1,33,1,51,1,80,1,90,1,99,1,103,1,110,1,140,1,147,1,
++161,1,165,1,170,1,184,1,201,1,218,1,225,1,230,115,121,115,116,101,109,
++0,98,105,110,0,99,109,100,0,100,117,109,112,115,116,97,116,101,0,118,105,
++98,114,97,116,111,114,95,109,97,110,97,103,101,114,0,115,121,110,99,101,100,
++0,45,102,0,45,100,0,115,104,0,97,99,116,105,118,105,116,121,0,103,101,
++116,45,99,117,114,114,101,110,116,45,117,115,101,114,0,115,116,97,114,116,0,
++45,99,0,97,110,100,114,111,105,100,46,105,110,116,101,110,116,46,99,97,116,
++101,103,111,114,121,46,42,0,115,116,97,114,116,45,97,99,116,105,118,105,116,
++121,0,45,45,0,42,0,100,101,115,107,116,111,112,109,111,100,101,0,100,101,
++118,105,99,101,95,115,116,97,116,101,0,98,97,115,101,45,115,116,97,116,101,
++0,51,0,105,110,112,117,116,0,107,101,121,101,118,101,110,116,0,75,69,89,
++67,79,68,69,42,0,105,110,112,117,116,95,109,101,116,104,111,100,0,108,111,
++99,107,95,115,101,116,116,105,110,103,115,0,109,101,100,105,97,95,115,101,115,
++115,105,111,110,0,118,111,108,117,109,101,0,112,97,99,107,97,103,101,0,105,
++110,115,116,97,108,108,0,45,83,0,108,105,115,116,0,112,97,99,107,97,103,
++101,115,0,45,45,117,115,101,114,0,115,101,116,45,104,111,109,101,45,97,99,
++116,105,118,105,116,121,0,99,111,109,46,115,101,99,46,97,110,100,114,111,105,
++100,46,97,112,112,46,108,97,117,110,99,104,101,114,0,117,110,105,110,115,116,
++97,108,108,0,115,101,116,116,105,110,103,115,0,103,101,116,0,103,108,111,98,
++97,108,0,112,97,99,107,97,103,101,95,118,101,114,105,102,105,101,114,95,117,
++115,101,114,95,99,111,110,115,101,110,116,0,115,101,99,117,114,101,0,117,115,
++101,114,95,114,111,116,97,116,105,111,110,0,112,117,116,0,119,105,102,105,0,
++108,105,115,116,45,110,101,116,119,111,114,107,115,0,108,105,115,116,45,115,117,
++103,103,101,115,116,105,111,110,115,0,115,101,116,45,119,105,102,105,45,101,110,
++97,98,108,101,100,0,119,105,110,100,111,119,0,115,105,122,101,0,0,0,0,
++1,0,0,0,0,1,0,1,2,0,1,0,0,0,0,7,0,1,0,0,1,
++0,14,4,1,0,0,2,0,0,4,0,24,0,1,0,0,0,0,31,0,1,
++0,0,1,0,38,4,2,0,0,3,0,0,4,0,55,0,8,0,0,4,0,
++97,16,1,0,0,2,0,65,16,0,2,64,1,0,0,4,0,73,64,64,1,
++0,0,5,0,81,64,64,1,0,0,6,0,89,64,64,1,0,0,7,0,0,
++64,16,1,0,0,2,0,107,16,0,66,64,11,0,0,9,0,165,64,0,17,
++0,215,64,0,18,0,223,64,0,21,0,239,64,0,24,0,255,64,0,25,1,
++7,64,0,26,1,15,64,0,28,1,31,64,0,37,1,107,64,0,44,1,219,
++64,0,48,1,245,64,64,3,0,0,10,0,0,64,0,11,0,183,64,0,14,
++0,199,64,64,1,0,0,12,0,191,64,64,1,1,0,13,0,0,64,64,1,
++0,0,15,0,207,64,64,1,1,0,16,0,0,192,64,1,1,0,16,0,0,
++192,64,1,0,0,19,0,231,64,64,1,0,0,20,0,0,64,64,1,0,0,
++22,0,247,64,64,1,1,0,23,0,0,64,64,1,1,0,16,0,0,192,64,
++1,1,0,16,0,0,192,64,1,0,0,27,1,23,64,64,1,1,0,16,0,
++0,192,64,4,0,0,29,1,54,64,0,31,1,70,64,0,34,1,91,64,0,
++36,1,99,64,64,1,0,0,30,1,62,64,64,1,1,0,16,0,0,192,64,
++2,1,0,32,1,83,64,0,16,0,0,192,64,1,0,0,33,0,0,64,64,
++1,0,0,35,0,0,64,64,1,1,0,16,0,0,192,64,2,0,0,38,1,
++120,64,0,43,1,172,64,64,3,0,0,39,1,138,64,0,41,1,151,64,0,
++0,1,159,64,64,2,1,0,40,0,0,64,0,16,0,0,192,64,1,1,0,
++16,0,0,192,64,2,1,0,42,0,0,64,0,16,0,0,192,64,3,0,0,
++39,1,190,64,0,41,1,203,64,0,0,1,211,64,64,2,1,0,40,0,0,
++64,0,16,0,0,192,64,1,1,0,16,0,0,192,64,1,1,0,16,0,0,
++192,64,3,0,0,45,0,0,64,0,46,0,0,64,0,47,1,237,64,64,1,
++1,0,16,0,0,192,64,1,0,0,49,1,253,64,64,1,1,0,16,0,0,
++192,
++};
+diff -urN a/security/samsung/defex_lsm/kunit_tests/feature_trusted_map/dtm_engine_policytest.h b/security/samsung/defex_lsm/kunit_tests/feature_trusted_map/dtm_engine_policytest.h
+--- a/security/samsung/defex_lsm/kunit_tests/feature_trusted_map/dtm_engine_policytest.h	1970-01-01 09:00:00.000000000 +0900
++++ b/security/samsung/defex_lsm/kunit_tests/feature_trusted_map/dtm_engine_policytest.h	2026-03-04 19:38:42.770598319 +0900
+@@ -0,0 +1,102 @@
++static unsigned char dtm_engine_defaultpolicy_test[] = {
++80,80,84,114,101,101,45,1,1,0,0,2,102,0,0,0,66,2,0,0,0,
++7,0,11,0,18,0,25,0,27,0,30,0,34,0,40,0,43,0,52,0,55,
++0,57,0,66,0,68,0,85,0,94,0,103,0,108,0,113,0,116,0,123,0,
++126,0,129,0,139,0,150,0,154,0,158,0,165,0,179,0,184,0,190,0,196,
++0,204,0,210,0,215,0,223,0,228,0,234,0,240,0,247,0,252,1,4,1,
++8,1,21,1,27,1,31,1,43,1,47,1,52,1,70,1,75,1,92,1,97,
++1,100,1,111,1,119,1,125,1,128,1,138,1,162,1,170,1,177,1,185,1,
++195,1,205,1,224,115,121,115,116,101,109,0,98,105,110,0,116,111,121,98,111,
++120,0,110,111,98,111,100,121,0,42,0,115,104,0,108,111,103,0,45,45,97,
++110,121,0,45,116,0,65,114,116,95,97,112,101,120,0,45,112,0,105,0,97,
++114,116,95,97,112,101,120,0,102,0,105,110,115,116,97,108,108,95,114,101,99,
++111,118,101,114,121,0,108,97,115,116,95,97,114,103,0,114,101,99,111,118,101,
++114,121,0,103,114,101,112,0,104,101,97,100,0,114,109,0,47,116,109,112,47,
++42,0,109,118,0,45,105,0,47,118,97,114,47,116,109,112,42,0,47,118,97,
++114,47,115,104,97,114,101,0,114,109,50,0,114,109,51,0,118,101,110,100,111,
++114,0,116,111,121,98,111,120,95,118,101,110,100,111,114,0,66,79,79,84,0,
++97,108,112,104,97,0,98,114,97,118,111,0,99,104,97,114,108,105,101,0,100,
++101,108,116,97,0,101,99,104,111,0,102,111,120,116,114,111,116,0,103,111,108,
++102,0,104,111,116,101,108,0,105,110,100,105,97,0,106,117,108,105,101,116,0,
++107,105,108,111,0,116,111,121,98,111,120,50,0,65,66,67,0,47,68,69,70,
++47,71,72,73,47,74,75,76,0,109,47,110,47,111,0,65,98,99,0,100,101,
++102,47,103,104,105,47,106,107,108,0,97,98,99,0,105,110,105,116,0,47,118,
++101,110,100,111,114,47,98,105,110,47,105,110,105,116,42,0,97,112,101,120,0,
++99,111,109,46,97,110,100,114,111,105,100,46,97,100,98,100,0,97,100,98,100,
++0,45,99,0,115,118,99,32,112,111,119,101,114,42,0,116,101,115,116,46,115,
++104,0,97,108,108,111,119,0,105,102,0,117,110,99,104,97,110,103,101,100,0,
++47,100,97,116,97,47,108,111,99,97,108,47,116,109,112,47,116,101,115,116,46,
++115,104,0,115,121,92,115,116,101,109,0,116,111,121,66,79,88,0,115,121,115,
++92,116,101,109,0,32,120,58,32,121,39,37,122,92,0,32,98,108,97,110,107,
++32,92,110,0,32,39,110,101,115,116,101,100,32,113,117,111,116,101,39,32,34,
++32,0,0,0,0,1,0,0,0,0,1,0,1,2,0,3,0,0,60,0,15,
++0,0,0,90,0,27,4,202,0,1,0,0,1,0,22,4,1,0,0,61,0,
++0,4,0,32,0,1,0,0,62,0,39,0,1,0,0,1,0,46,4,1,0,
++0,5,0,0,4,0,56,16,1,0,0,6,0,66,16,0,2,64,1,0,0,
++63,0,74,64,64,1,0,0,64,0,82,64,64,1,0,0,65,0,0,64,0,
++1,0,0,1,0,97,4,14,0,0,30,0,0,4,0,198,0,31,0,0,4,
++0,248,0,32,0,0,4,1,42,0,33,0,0,4,1,92,0,34,0,0,4,
++1,142,0,35,0,0,4,1,192,0,36,0,0,4,1,242,0,37,0,0,4,
++2,36,0,38,0,0,4,2,86,0,39,0,0,4,2,136,0,40,0,0,4,
++2,186,0,5,0,0,4,2,236,0,2,0,0,4,3,131,0,41,0,0,4,
++4,160,0,1,0,0,0,0,205,0,1,0,0,1,0,212,4,1,0,0,5,
++0,0,4,0,222,16,1,0,0,6,0,232,16,0,2,64,1,0,0,8,0,
++240,64,64,1,0,0,9,0,0,64,0,1,0,0,0,0,255,0,1,0,0,
++1,1,6,4,1,0,0,5,0,0,4,1,16,16,1,0,0,6,1,26,16,
++0,2,64,1,0,0,8,1,34,64,64,1,0,0,9,0,0,64,0,1,0,
++0,0,1,49,0,1,0,0,1,1,56,4,1,0,0,5,0,0,4,1,66,
++16,1,0,0,6,1,76,16,0,2,64,1,0,0,8,1,84,64,64,1,0,
++0,9,0,0,64,0,1,0,0,0,1,99,0,1,0,0,1,1,106,4,1,
++0,0,5,0,0,4,1,116,16,1,0,0,6,1,126,16,0,2,64,1,0,
++0,8,1,134,64,64,1,0,0,9,0,0,64,0,1,0,0,0,1,149,0,
++1,0,0,1,1,156,4,1,0,0,5,0,0,4,1,166,16,1,0,0,6,
++1,176,16,0,2,64,1,0,0,8,1,184,64,64,1,0,0,9,0,0,64,
++0,1,0,0,0,1,199,0,1,0,0,1,1,206,4,1,0,0,5,0,0,
++4,1,216,16,1,0,0,6,1,226,16,0,2,64,1,0,0,8,1,234,64,
++64,1,0,0,9,0,0,64,0,1,0,0,0,1,249,0,1,0,0,1,2,
++0,4,1,0,0,5,0,0,4,2,10,16,1,0,0,6,2,20,16,0,2,
++64,1,0,0,8,2,28,64,64,1,0,0,9,0,0,64,0,1,0,0,0,
++2,43,0,1,0,0,1,2,50,4,1,0,0,5,0,0,4,2,60,16,1,
++0,0,6,2,70,16,0,2,64,1,0,0,8,2,78,64,64,1,0,0,9,
++0,0,64,0,1,0,0,0,2,93,0,1,0,0,1,2,100,4,1,0,0,
++5,0,0,4,2,110,16,1,0,0,6,2,120,16,0,2,64,1,0,0,8,
++2,128,64,64,1,0,0,9,0,0,64,0,1,0,0,0,2,143,0,1,0,
++0,1,2,150,4,1,0,0,5,0,0,4,2,160,16,1,0,0,6,2,170,
++16,0,2,64,1,0,0,8,2,178,64,64,1,0,0,9,0,0,64,0,1,
++0,0,0,2,193,0,1,0,0,1,2,200,4,1,0,0,5,0,0,4,2,
++210,16,1,0,0,6,2,220,16,0,2,64,1,0,0,8,2,228,64,64,1,
++0,0,9,0,0,64,0,2,0,0,50,2,247,0,0,3,41,0,1,0,0,
++51,2,254,0,1,0,0,1,3,5,4,1,0,0,52,0,0,4,3,15,16,
++1,0,0,5,3,25,16,0,64,64,1,0,0,53,3,33,64,64,1,1,0,
++54,0,0,64,0,1,0,0,1,3,48,4,1,0,0,5,0,0,4,3,58,
++16,2,0,0,5,3,75,16,0,2,0,55,3,107,16,0,2,64,1,0,0,
++59,3,83,64,64,1,0,0,56,3,91,64,64,1,0,0,57,3,99,64,64,
++1,0,0,58,0,0,64,64,1,0,0,56,3,115,64,64,1,0,0,57,3,
++123,64,64,1,0,0,58,0,0,64,0,1,0,0,0,3,138,0,1,0,0,
++1,3,145,4,2,0,0,3,0,0,4,3,162,0,5,0,0,4,3,172,16,
++1,1,0,4,0,0,16,0,2,16,7,0,0,17,3,224,16,0,10,0,18,
++3,232,16,0,10,0,6,3,240,16,0,2,0,21,4,86,16,0,2,0,19,
++4,120,16,0,2,0,25,4,128,16,0,2,0,26,4,144,16,0,2,64,1,
++1,0,4,0,0,192,64,1,1,0,4,0,0,192,64,2,0,0,7,3,253,
++64,0,8,4,5,64,64,1,1,0,4,0,0,192,64,5,0,0,9,4,33,
++64,0,12,4,49,64,0,14,4,70,64,0,15,0,0,64,0,16,4,78,64,
++64,1,0,0,10,4,41,64,64,1,0,0,11,0,0,64,64,1,0,0,10,
++4,57,64,64,2,0,0,13,0,0,64,0,11,0,0,64,64,1,1,0,4,
++0,0,192,64,1,1,0,4,0,0,192,64,3,2,0,22,4,104,64,0,20,
++0,0,64,0,23,4,112,64,64,1,1,0,20,0,0,64,64,1,0,0,24,
++0,0,64,64,1,1,0,20,0,0,64,64,1,0,0,22,4,136,64,64,1,
++1,0,20,0,0,64,64,1,1,0,23,4,152,64,64,1,0,0,24,0,0,
++64,0,1,0,0,0,4,167,0,1,0,0,1,4,174,4,1,0,0,5,0,
++0,4,4,184,16,1,1,0,4,4,194,16,0,16,64,1,1,0,4,0,0,
++192,0,1,0,0,1,4,209,4,2,0,0,5,0,0,4,4,226,0,28,0,
++0,4,5,85,0,2,0,0,0,4,237,0,27,5,16,0,1,0,0,1,4,
++244,4,1,0,0,48,0,0,4,4,254,16,1,0,0,5,5,8,16,0,2,
++64,1,1,0,49,0,0,64,0,1,0,0,1,5,23,4,1,0,0,5,0,
++0,4,5,33,16,1,0,0,5,5,43,16,0,2,64,3,0,0,42,5,61,
++64,0,45,5,77,64,0,47,0,0,64,64,1,0,0,43,5,69,64,64,1,
++0,0,44,0,0,64,64,1,0,0,46,0,0,64,0,2,0,0,0,5,96,
++0,27,5,123,0,1,0,0,1,5,103,4,1,0,0,3,0,0,4,5,113,
++16,1,1,0,4,0,0,16,0,2,0,1,0,0,1,5,130,4,1,0,0,
++5,0,0,4,5,140,16,1,0,0,6,5,150,16,0,2,64,1,0,0,8,
++5,158,64,64,1,0,0,29,5,166,64,64,1,1,0,4,0,0,192,
++};
+diff -urN a/workspace_status.json b/workspace_status.json
+--- a/workspace_status.json	1970-01-01 09:00:00.000000000 +0900
++++ b/workspace_status.json	2026-03-04 19:38:48.078734533 +0900
+@@ -0,0 +1 @@
++{"SCMVERSION":"-p595aaaa-abogkiS942USQU1AZAD","SOURCE_DATE_EPOCH":1772620728}
+\ No newline at end of file

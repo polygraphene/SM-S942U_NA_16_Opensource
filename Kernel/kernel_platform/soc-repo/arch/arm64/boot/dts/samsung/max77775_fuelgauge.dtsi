@@ -1,0 +1,192 @@
+&smd {
+	max77775_fuelgauge: max77775-fuelgauge {
+			    /* for 4500mAh battery */
+			    status = "okay";
+			    fuelgauge,fuel_alert_soc = <1>;
+			    fuelgauge,jig_gpio = <SEC_GPIO_REF(AP,tlmm,216) 0>; /* IFC_SENSE_INT_AP */
+			    fuelgauge,jig_low_active;
+			    fuelgauge,capacity_max = <1000>;
+			    fuelgauge,capacity_max_margin = <300>;
+			    fuelgauge,capacity_min = <0>;
+			    fuelgauge,capacity_calculation_type = <28>;
+			    fuelgauge,repeated_fuelalert;
+			    fuelgauge,using_temp_compensation;
+			    fuelgauge,low_temp_limit = <100>;
+			    fuelgauge,vempty_recover_time = <180>; /* 3 mins */
+			    fuelgauge,using_hw_vempty;
+			    fuelgauge,sw_v_empty_voltage = <3200>;
+			    fuelgauge,sw_v_empty_voltage_cisd = <3100>;
+			    fuelgauge,sw_v_empty_recover_voltage = <3480>;
+			    fuelgauge,fg_resistor = <2>;
+#if 1
+			    fuelgauge,bat_id_gpio = <
+#if 0
+					SEC_GPIO_REF(${bat_id_gpio_2}) 0 /* BAT_ID_GPIO 1 */
+#endif
+					SEC_GPIO_REF(AP,tlmm,185) 0 /* BAT_ID_GPIO 0 */
+					>;
+#endif
+#if 0
+			    fuelgauge,sub_bat_id_gpio = <
+#if 0
+					SEC_GPIO_REF(${sub_bat_id_gpio_2}) 0 /* SUB_BAT_ID_GPIO 1 */
+#endif
+					SEC_GPIO_REF(${sub_bat_id_gpio}) 0 /* SUB_BAT_ID_GPIO 0 */
+					>;
+#endif
+		    };
+};
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/battery/stable/miracle/fuelgauge/max77775/dts/m1q/max77775_fuelgauge.dtsi */
+&max77775_fuelgauge {
+	fuelgauge,capacity_calculation_type = <0x5C>;
+	fuelgauge,lost_soc_trig_soc = <1000>; /* 100.0% */
+	fuelgauge,lost_soc_trig_d_soc = <20>; /* 2% */
+	fuelgauge,lost_soc_trig_scale = <2>; /* 2x */
+	fuelgauge,lost_soc_guarantee_soc = <30>; /* 3.0% */
+	fuelgauge,lost_soc_min_vol = <3200>; /* 3200mV */
+	fuelgauge,fg_resistor = <5>; /* 2 milliohm */
+	fuelgauge,trigger_low_temp_wa = <150>;  /* < 15 degree trigger  */
+	fuelgauge,recv_low_temp_wa = <180>;  /* > 18 degree recover  */
+	fuelgauge,iavg_trigger_wa = <(-2500)>;  /* 2.5A iavg trigger for filtercfg change */
+	fuelgauge,iavg_release_wa = <(-2000)>;  /* 2A iavg recovery for filtercfg change */
+
+	battery_params {
+		/*
+		 * H/W ID: 5+
+		 * BAT_ID_1
+		 * 0: ATL, 1: SDI
+		 */
+
+		/* 1 : SDI battery data */
+		battery1,v_empty = <0xA562>; /* Empty: 3400mV, Recover: 4000mV */
+		battery1,v_empty_origin = <0x7D54>; /* Empty: 2500mV, Recover: 3360mV */
+		battery1,capacity = <0x035A>;
+				/* fullcapnom dPacc dQacc RCOMP0 TempCo */
+		battery1,fg_reset_wa_data = <0x035A 0x3200 0x00D6 0x04F0 0x1A02>;
+		battery1,low_temp_filtercfg = <0xC616>;
+		battery1,normal_temp_filtercfg = <0xC613>;
+
+		battery1,data_ver = <0x3>;
+
+		battery1,atRate = <0x1900>; //2100mA
+		battery1,config = <0x0210>; //0x0110 (FGCC disabled & Thermistor disable)
+		battery1,config2 = <0x0050>; //TAlrtEn as 1 & OCVQen enable
+		battery1,convgCfg = <0x7440>;
+		battery1,fullcaprep = <0x035A>;
+		battery1,fullsocthr = <0x5F00>; //95%
+		battery1,iavg_empty = <0X055E>;
+		battery1,learnCFG = <0x260E>;
+		battery1,misccfg = <0x3870>; //0x0870 (MixRate as 1.875000 mA)
+		battery1,smartChgCfg = <0x0010>;
+		battery1,taskPeriod = <0x2D00>;
+		battery1,cv_mixCap = <0x1356>; //CV_MixCap (2475mA) is 75% of FullCapNom (0x17FA ; 3300mAh)
+		battery1,cv_HalfTime = <0x0600>; //18 minutes --> 30*60/(0.1758125*4) = 1536 = 0x0600
+		battery1,tempNom = <0x1400>;
+		battery1,tempLim = <0x1E05>;
+
+		/* Address 0x80h starts here */
+		battery1,cell_character0 = <
+			0x9610 0xa9e0 0xb720 0xb860 0xb970 0xbb40 0xbdb0 0xbee0
+			0xc070 0xc330 0xc5a0 0xc8e0 0xd0b0 0xd360 0xd870 0xde00
+		>;
+		/* Address 0x90h starts here */
+		battery1,cell_character1 = <
+			0x0040 0x0100 0x1040 0x1440 0x0cf0 0x11e0 0x1300 0x1220
+			0x0bf0 0x07f0 0x06e0 0x06a0 0x06b0 0x06f0 0x0790 0x0790
+		>;
+		/* Address 0xA0h starts here */
+		battery1,cell_character2 = <
+			0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200
+			0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200
+		>;
+
+		battery1,selected_reg = <
+			0x02 0x7F80	/* default */
+			0x12 0x1800	/* QResidual00 */
+			0x1E 0x0217	/* ICHGTerm */
+			0x21 0x6200	/* default */
+			0x22 0x1080	/* QResidual10 */
+			0x2A 0x023E	/* RelaxCFG */
+			0x2C 0xE3E1	/* TGAIN */
+			0x2D 0x290E	/* TOFF */
+			0x2E 0x8400	/* CGAIN */
+			0x2F 0x0001	/* COFF */
+			0x32 0x0a00	/* QResidual20 */
+			0x33 0xFFFF	/* default */
+			0x37 0x05E0	/* default */
+			0x42 0x0880	/* QResidual30 */
+			0xB4 0x7F80	/* default */
+			0xB8 0x0000	/* default */
+			0xB9 0x006B	/* default */
+			0xBA 0x090C	/* default */
+			>;
+
+		/* 0 : ATL battery data */
+		battery0,v_empty = <0xA562>; /* Empty: 3400mV, Recover: 4000mV */
+		battery0,v_empty_origin = <0x7D54>; /* Empty: 2500mV, Recover: 3360mV */
+		battery0,capacity = <0x0357>;
+				/* fullcapnom dPacc dQacc RCOMP0 TempCo */
+		battery0,fg_reset_wa_data = <0x0357 0x3200 0x00D5 0x0550 0x1C02>;
+		battery0,low_temp_filtercfg = <0xC616>;
+		battery0,normal_temp_filtercfg = <0xC613>;
+
+		battery0,data_ver = <0x3>;
+
+		battery0,atRate = <0x1900>; //2100mA
+		battery0,config = <0x0210>; //0x0110 (FGCC disabled & Thermistor disable)
+		battery0,config2 = <0x0050>; //TAlrtEn as 1 & OCVQen enable
+		battery0,convgCfg = <0x7440>;
+		battery0,fullcaprep = <0x0357>;
+		battery0,fullsocthr = <0x5F00>; //95%
+		battery0,iavg_empty = <0X0558>;
+		battery0,learnCFG = <0x260E>;
+		battery0,misccfg = <0x3870>; //0x0870 (MixRate as 1.875000 mA)
+		battery0,smartChgCfg = <0x0010>;
+		battery0,taskPeriod = <0x2D00>;
+		battery0,cv_mixCap = <0x1356>; //CV_MixCap (2475mA) is 75% of FullCapNom (0x17FA ; 3300mAh)
+		battery0,cv_HalfTime = <0x0600>; //18 minutes --> 30*60/(0.1758125*4) = 1536 = 0x0600
+		battery0,tempNom = <0x1400>;
+		battery0,tempLim = <0x1E05>;
+
+		/* Address 0x80h starts here */
+		battery0,cell_character0 = <
+			0x9b20 0xa8b0 0xb770 0xb8d0 0xba60 0xbbf0 0xbd90 0xbf30
+			0xc200 0xc5b0 0xc850 0xcc70 0xd0d0 0xd680 0xdb10 0xdde0
+		>;
+		/* Address 0x90h starts here */
+		battery0,cell_character1 = <
+			0x0020 0x00f0 0x10b0 0x0f90 0x0de0 0x1390 0x1360 0x1020
+			0x0860 0x0740 0x07a0 0x06e0 0x0610 0x07c0 0x07d0 0x07d0
+		>;
+		/* Address 0xA0h starts here */
+		battery0,cell_character2 = <
+			0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200
+			0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200 0x0200
+		>;
+
+		battery0,selected_reg = <
+			0x02 0x7F80	/* default */
+			0x12 0x120A	/* QResidual00 */
+			0x1E 0x0216	/* ICHGTerm */
+			0x21 0x6200	/* default */
+			0x22 0x0984	/* QResidual10 */
+			0x2A 0x023E	/* RelaxCFG */
+			0x2C 0xE3E1	/* TGAIN */
+			0x2D 0x290E	/* TOFF */
+			0x2E 0x0400	/* CGAIN */
+			0x2F 0x0001	/* COFF */
+			0x32 0x0680	/* QResidual20 */
+			0x33 0xFFFF	/* default */
+			0x37 0x05E0	/* default */
+			0x42 0x0480	/* QResidual30 */
+			0xB4 0x7F80	/* default */
+			0xB8 0x0000	/* default */
+			0xB9 0x006B	/* default */
+			0xBA 0x090C	/* default */
+			>;
+	};
+};
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/battery/stable/miracle/fuelgauge/max77775/dts/m1q/max77775_fuelgauge.05.dtsi */
+/* From HWID05 refer to max77775_fuelgauge.dtsi file */

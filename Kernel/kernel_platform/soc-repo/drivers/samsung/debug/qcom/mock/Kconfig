@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_QC_MOCK
+	tristate "SEC Qualcomm Mock driver under QEMU based testing"
+	default n
+	help
+	  TODO: help is not ready.

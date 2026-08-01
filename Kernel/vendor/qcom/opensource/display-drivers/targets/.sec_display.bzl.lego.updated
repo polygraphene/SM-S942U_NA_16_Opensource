@@ -1,0 +1,22 @@
+#if defined(CONFIG_DISPLAY_SAMSUNG)
+def define_sec_display():
+    config_options = [
+        # Empty List
+    ]
+
+    return config_options
+
+def sec_display_config_srcs():
+    config_srcs = {
+        # Empty Dict
+    }
+
+    return config_srcs
+
+def sec_display_config_deps():
+    config_deps = {
+        # Empty Dict
+    }
+
+    return config_deps
+#endif

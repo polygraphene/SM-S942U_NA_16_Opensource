@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_FACTORY
+	bool "when it comes to sec factory mode"
+	default n
+	select SEC_PANIC_PCIE_ERR
+	help
+	  It will support a sec factory mode
+
+config SEC_FACTORY_INTERPOSER
+	bool "Samsung Factory interposer binary"
+	depends on SEC_FACTORY
+	default n
+	help
+	  Samsung Factory interposer binary
+
+config SAMSUNG_PRODUCT_SHIP
+	bool "set up for product shipping"
+	default n
+
+choice
+	bool "build variant - user / userdebug / eng"
+	default SEC_BUILD_VARIANT_USER
+
+config SEC_BUILD_VARIANT_USER
+	bool "user build"
+	help
+	  user configuration
+
+config SEC_BUILD_VARIANT_USERDEBUG
+	bool "userdebug build"
+	help
+	  userdebug configuration
+
+config SEC_BUILD_VARIANT_ENG
+	bool "eng build"
+	help
+	  eng configuration
+
+endchoice
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/blk_helper/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/class/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/key_notifier/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/of_kunit/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/param/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/reloc_gpio/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/qcom/Kconfig"

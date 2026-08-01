@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_QC_RBCMD
+	tristate "SEC Reboot Commands for Qualcomm Based Devices"
+	depends on SEC_REBOOT_CMD
+	help
+	  TODO: help is not ready.

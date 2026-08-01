@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_QC_SOC_ID
+	tristate "SEC SoC ID for Qualcomm SoC based models"
+	help
+	  TODO: help is not ready.
+
+config SEC_QC_SOC_ID_EN
+	bool "SEC SoC ID for Qualcomm SoC based models for Factory Mode"
+	depends on SEC_QC_SOC_ID
+	default y if SEC_FACTORY
+	default y if SEC_BUILD_VARIANT_USERDEBUG || SEC_BUILD_VARIANT_ENG
+	default n
+	help
+	  TODO: help is not ready.

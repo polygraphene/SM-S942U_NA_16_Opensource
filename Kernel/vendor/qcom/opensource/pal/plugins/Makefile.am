@@ -1,0 +1,1 @@
+SUBDIRS = PluginManager codecs vui_interface

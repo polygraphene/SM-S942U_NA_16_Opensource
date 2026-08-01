@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * COPYRIGHT(C) 2010-2025 Samsung Electronics Co., Ltd. All Right Reserved.
+ */
+
+#ifndef __DT_BINDINGS__SEC_LOG_BUF_H__
+#define __DT_BINDINGS__SEC_LOG_BUF_H__
+
+#define SEC_LOG_BUF_STRATEGY_KPROBE 0
+#define SEC_LOG_BUF_STRATEGY_CONSOLE 1
+#define SEC_LOG_BUF_STRATEGY_TP_CONSOLE 2
+#define SEC_LOG_BUF_STRATEGY_VH_LOGBUF 3
+#define SEC_LOG_BUF_NR_STRATEGIES (SEC_LOG_BUF_STRATEGY_VH_LOGBUF + 1)
+
+#endif /* __DT_BINDINGS__SEC_LOG_BUF_H__ */

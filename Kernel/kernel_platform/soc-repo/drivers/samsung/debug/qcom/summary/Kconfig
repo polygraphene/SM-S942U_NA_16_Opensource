@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_QC_SUMMARY
+	tristate "SEC Debug Summary for Qualcomm SoC based models"
+	help
+	  TODO: help is not ready.
+
+config SEC_QC_SUMMARY_BUILD_ROOT
+	string "Build root path for Linux Kernel"
+	default ""
+	depends on SEC_QC_SUMMARY
+	help
+	 TODO: help is not ready.

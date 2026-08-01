@@ -1,0 +1,139 @@
+&smd {
+	sec_ap_thermistor: sec_thermistor@0 {
+		compatible = "samsung,sec-thermistor";
+		status = "okay";
+		thermistor_name = "sec-ap-thermistor";
+		id = <0>;
+
+		io-channels = SEC_ADC(pmk8850_vadc,0x144);
+		io-channel-names = "ap_therm";
+		io-channel-ranges;
+	};
+};
+
+&pmk8850_vadc {
+	ap_therm: ap_therm {
+		reg = SEC_ADC_NUM(pmk8850_vadc,0x144);
+		label = "ap_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,pre-scaling = <1 1>;
+
+#if 1
+		/* Set calib type to ADC_SCALE_HW_CALIB_DEFAULT */
+		qcom,scale-fn-type = <5>;
+#else
+		qcom,decimation = <840>;
+		qcom,avg-samples = <8>;
+#endif
+	};
+};
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/sec_pm/sec_thermistor/dts/sec_thermistor_qc.m1q.dtsi */
+&pmh0101_gpios {
+	/* LRPST therm */
+	gpio2_adc {
+		pmh0101_gpio2_adc_default: pmh0101_gpio2_adc_default {
+			pins = "gpio2";
+			function = "normal";
+			bias-high-impedance;
+		};
+	};
+
+	/* PA_THM0 */
+	gpio3_adc {
+		pmh0101_gpio3_adc_default: pmh0101_gpio3_adc_default {
+			pins = "gpio3";
+			function = "normal";
+			bias-high-impedance;
+		};
+	};
+};
+
+&sec_ap_thermistor {
+	use_iio_processed;
+
+	adc_array = <133654 147469 173226 204173 240506 282547 332179 390441 456228
+		529541 613235 702054 804692 911418 1023010 1134602 1243663 1344160
+		1438300
+		1522902 1595371 1657266 1707028>;
+	temp_array = <900 850 800 750 700 650 600 550 500
+		450 400 350 300 250 200 150 100 50
+		0
+		(-50) (-100) (-150) (-200)>;
+};
+
+&sec_cf_thermistor {
+	use_iio_processed;
+
+	adc_array = <133415 148637 175108 205211 241933 284104 333996 392063 457006
+		531228 614792 706920 806963 913040 1024762 1136548 1245155 1346237
+		1439922
+		1524848 1597188 1658434 1708261>;
+	temp_array = <900 850 800 750 700 650 600 550 500
+		450 400 350 300 250 200 150 100 50
+		0
+		(-50) (-100) (-150) (-200)>;
+};
+
+&sec_wf_thermistor {
+	use_iio_processed;
+
+	adc_array = <133425 148767 175043 205990 242192 284299 334191 392192 458044
+		531747 615311 707244 807093 913429 1025281 1136613 1245350 1346561
+		1440441
+		1524978 1597123 1658434 1708455>;
+	temp_array = <900 850 800 750 700 650 600 550 500
+		450 400 350 300 250 200 150 100 50
+		0
+		(-50) (-100) (-150) (-200)>;
+};
+
+&sec_lp_thermistor {
+	use_iio_processed;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pmh0101_gpio2_adc_default>;
+
+	adc_array = <133641 148961 175692 205795 242517 284039 333866 391673 457006
+		531033 614662 705493 806120 911937 1023918 1135510 1244117 1345263
+		1438754
+		1523615 1596280 1657525 1707482>;
+	temp_array = <900 850 800 750 700 650 600 550 500
+		450 400 350 300 250 200 150 100 50
+		0
+		(-50) (-100) (-150) (-200)>;
+};
+
+&sec_pa_thermistor {
+	use_iio_processed;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pmh0101_gpio3_adc_default>;
+
+	adc_array = <132485 146950 173032 203135 239662 280990 330493 388235 453179
+		526557 610185 701275 800800 907201 1018728 1130579 1239316 1340592
+		1435250
+		1520307 1593036 1654930 1705666>;
+	temp_array = <900 850 800 750 700 650 600 550 500
+		450 400 350 300 250 200 150 100 50
+		0
+		(-50) (-100) (-150) (-200)>;
+};
+
+&ap_therm {
+	/delete-property/ qcom,ratiometric;
+};
+
+&cf_therm {
+	/delete-property/ qcom,ratiometric;
+};
+
+&wf_therm {
+	/delete-property/ qcom,ratiometric;
+};
+
+&lp_therm {
+	/delete-property/ qcom,ratiometric;
+};
+
+&pa_therm {
+	/delete-property/ qcom,ratiometric;
+};

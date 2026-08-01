@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+#
+
+menu "Samsung BSP and Debug Configuration"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/Kconfig"
+
+endmenu

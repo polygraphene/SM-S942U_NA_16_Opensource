@@ -1,0 +1,8 @@
+config REGULATOR_SN62864
+	tristate "TI SN62864 Power Regulator"
+	depends on I2C && OF
+	select REGMAP_I2C
+	help
+	  This driver supports SN62864 voltage regulator chips. These are
+	  high-frequency synchronous step-down converters with an I2C
+	  interface.

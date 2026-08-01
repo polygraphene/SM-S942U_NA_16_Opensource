@@ -1,0 +1,13 @@
+name: "ksmbd-tools"
+
+description: "ksmbd kernel server userspace utilities"
+
+third_party {
+  supplierName:  "Namjae Jeon <linkinjeon@kernel.org>"
+  homepage: "https://github.com/cifsd-team/ksmbd-tools"
+  version:  "3.5.3"
+  url {
+    type: ARCHIVE
+    value: "https://github.com/cifsd-team/ksmbd-tools/releases/download/3.5.3/ksmbd-tools-3.5.3.tar.gz"
+  }
+}

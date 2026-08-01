@@ -1,0 +1,42 @@
+
+&smd {
+	sec-direct-charger {
+		status = "okay";
+		compatible = "samsung,sec-direct-charger";
+
+		charger,battery_name = "battery";
+		charger,main_charger = "max77775-charger";
+		charger,direct_charger = "sm5461-charger";
+#if 0
+		charger,direct_charger_sub = "${direct_charger_name_sub}";
+#endif
+
+	#if 0
+		charger,direct_chargers =
+				"sm5461-charger",
+				"${direct_charger_name2}";
+	#endif
+
+		charger,dchg_min_current = <2000>;
+
+		charger,ta_alert_wa;
+	};
+};
+
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/battery/stable/miracle/common/sec_direct_charger/dts/m1q/sec_direct_charger.dtsi */
+&smd {
+	sec-direct-charger {
+		charger,end_soc = <100>;
+		charger,fpdo_dc_max_vbat = <3900>;
+		charger,dc_ibus_ucp_soc = <95>;
+	};
+
+	pass-through {
+		start_delay = <5000>; /* msec */
+		init_delay = <5000>; /* msec */
+		min_cap = <200>; /* 0.1 % */
+		fixed_sc_cap = <900>; /* 0.1 % */
+		max_icl = <3000>; /* mA */
+	};
+};

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_RELOC_GPIO
+	tristate "Samsung Legacy-Style Relocated GPIO Interface"
+	default m if SEC_CLASS=m
+	default y if SEC_CLASS=y
+	help
+	  TODO: help is not ready.
+
+config SEC_RELOC_GPIO_EN
+	bool "Samsung Legacy-Style Relocated GPIO Interface for Factory Mode"
+	depends on SEC_RELOC_GPIO
+	default y if SEC_FACTORY
+	default y if SEC_BUILD_VARIANT_USERDEBUG || SEC_BUILD_VARIANT_ENG
+	default n
+	help
+	  TODO: help is not ready.

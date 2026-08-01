@@ -1,0 +1,76 @@
+/*
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#if 0
+&tlmm {
+	snvm_i2c_sda_active: snvm_i2c_sda_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,80, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+
+	snvm_i2c_scl_active: snvm_i2c_scl_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,83, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+
+	snvm_i2c_sda_sleep: snvm_i2c_sda_sleep {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,80, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+
+	snvm_i2c_scl_sleep: snvm_i2c_scl_sleep {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,83, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+};
+#endif
+#if 1
+&pmh0110_i_gpios {
+	snvm_ls_en_gpio_default: snvm_ls_en_gpio_default {
+		GPIO_CONFIG_PUD_DRV(PM,pmh0110_i_gpios,11, FUNC_OUTPUT_LOW, PULL_DOWN, DRV_LV5);
+		power-source = <1>; /* 1.2V */
+	};
+};
+#endif
+
+&qupv3_se0_i2c {
+	qcom,clk-freq-out = <400000>;
+#if 1	
+	status = "disabled";
+#else
+	status = "okay";
+#endif
+#if 0
+	pinctrl-0 = <&snvm_i2c_sda_active &snvm_i2c_scl_active>;
+	pinctrl-1 = <&snvm_i2c_sda_sleep &snvm_i2c_scl_sleep>;
+#endif
+	k250a@23 {
+		compatible = "sec_k250a";
+		1p8_pvdd-supply = <&pmh0110_i_l4>;
+		reg = <0x23>;
+#if 1
+		k250a,ls-gpio = <SEC_GPIO_REF(PM,pmh0110_i_gpios,11) 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&snvm_ls_en_gpio_default>;
+#endif
+	};
+};
+
+#if 1
+&soc {
+	k250a_platform {
+		status = "ok";
+		compatible = "sec_k250a_platform";
+		1p8_pvdd-supply = <&pmh0110_i_l4>;
+#if 1
+		k250a,ls-gpio = <SEC_GPIO_REF(PM,pmh0110_i_gpios,11) 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&snvm_ls_en_gpio_default>;
+#endif
+	};
+};
+#endif

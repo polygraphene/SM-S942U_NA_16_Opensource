@@ -1,0 +1,244 @@
+&pmh0110_i_gpios {
+	cam_sensor_rst_front_active: cam_sensor_rst_front_active {
+		pins = "gpio5";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <2>;
+	};
+
+	cam_sensor_rst_front_suspend: cam_sensor_rst_front_suspend {
+		pins = "gpio5";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <2>;
+	};
+
+	cam_sensor_rst_wide_active: cam_sensor_rst_wide_active {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <2>;
+	};
+
+	cam_sensor_rst_wide_suspend: cam_sensor_rst_wide_suspend {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <2>;
+	};
+
+	cam_sensor_rst_tele_active: cam_sensor_rst_tele_active {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <2>;
+	};
+
+	cam_sensor_rst_tele_suspend: cam_sensor_rst_tele_suspend {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <2>;
+	};
+};
+
+&pmh0101_gpios {
+	cam_sensor_rst_uw_active: cam_sensor_rst_uw_active {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	cam_sensor_rst_uw_suspend: cam_sensor_rst_uw_suspend {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+
+	flash_led_torch_active: flash_led_torch_active {
+		pins = "gpio4";
+		function = "normal";
+		qcom,drive-strength = <2>;
+		power-source = <1>; /* 1.2 V */
+	};
+
+	flash_led_torch_suspend: flash_led_torch_suspend {
+		pins = "gpio4";
+		function = "normal";
+		qcom,drive-strength = <2>;
+		power-source = <1>; /* 1.2 V */
+	};
+
+	pmh0101_bidir_lvl_shifter3_active: pmh0101-bidir-lvl-shifter3-state {
+		pins = "gpio15", "gpio16";
+		function = "normal";
+		bias-high-impedance;
+	};
+
+	pmh0101_bidir_lvl_shifter4_active: pmh0101-bidir-lvl-shifter4-state {
+		pins = "gpio17", "gpio18";
+		function = "normal";
+		bias-high-impedance;
+	};
+};
+
+&pmk8850_gpios {
+	cam_sensor_mclk1_1p8_active: cam_sensor_mclk1_1p8_active {
+			pins = "gpio2";
+			function = "func2";
+			output-enable;
+			power-source = <0>; /* 1.8 V */
+	};
+
+	cam_sensor_mclk1_1p8_suspend: cam_sensor_mclk1_1p8_suspend {
+			pins = "gpio2";
+			function = "func2";
+			bias-high-impedance;
+	};
+};
+
+&cam_sensor_mclk5_active {
+	config {
+		drive-strength = <2>;
+	};
+};
+
+&cam_sensor_mclk5_suspend {
+	config {
+		drive-strength = <2>;
+		output-low;
+	};
+};
+
+&tlmm {
+	flash_led_active: flash_led_active {
+		mux {
+			pins = "gpio105";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio105";
+			bias-disable;
+			drive-strength = <2>;
+		};
+	};
+
+	flash_led_suspend: flash_led_suspend {
+		mux {
+			pins = "gpio105";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio105";
+			bias-disable;
+			drive-strength = <2>;
+			output-low;
+		};
+	};
+};
+
+&qupv3_se8_i2c_sda_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+		qcom,remote;
+	};
+};
+
+&qupv3_se8_i2c_scl_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+		qcom,remote;
+	};
+};
+
+&qupv3_se8_i2c_sleep {
+	config {
+		drive-strength = <6>;
+		qcom,remote;
+	};
+};
+
+&qupv3_se9_i2c_sda_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+		qcom,remote;
+	};
+};
+
+&qupv3_se9_i2c_scl_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+		qcom,remote;
+	};
+};
+
+&qupv3_se9_i2c_sleep {
+	config {
+		drive-strength = <6>;
+		qcom,remote;
+	};
+};
+
+&qupv3_se14_i2c_sda_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&qupv3_se14_i2c_scl_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&qupv3_se14_i2c_sleep {
+	config {
+		drive-strength = <6>;
+	};
+};
+
+&qupv3_se15_i2c_sda_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&qupv3_se15_i2c_scl_active {
+	config {
+		drive-strength = <6>;
+		bias-disable;
+	};
+};
+
+&qupv3_se15_i2c_sleep {
+	config {
+		drive-strength = <6>;
+	};
+};

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+menuconfig SEC_DEBUG
+	tristate "SEC TN Debugging Features"
+	help
+	  TODO: help is not ready.
+
+config SEC_FORCE_ERR
+	bool "SEC Generating force errors"
+	default y if SEC_FACTORY
+	default y if SEC_BUILD_VARIANT_USERDEBUG || SEC_BUILD_VARIANT_ENG
+	depends on SEC_DEBUG
+	help
+	  TODO: help is not ready.

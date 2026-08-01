@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/bsp/qcom/param/Kconfig"

@@ -1,0 +1,880 @@
+/* Copyright (c) 2025, Samsung Electronics Corporation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&mdss_mdp {
+	M1_S6E3FAE_AMS627LW01: M1_S6E3FAE_AMS627LW01 {
+		qcom,mdss-dsi-panel-name = "M1_S6E3FAE_AMS627LW01";
+		label = "M1_S6E3FAE_AMS627LW01";
+
+		qcom,mdss-dsi-bpp = <30>;
+
+		qcom,mdss-dsi-underflow-color = <0xFF>;
+		qcom,mdss-dsi-border-color = <0>;
+
+		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+
+		qcom,mdss-dsi-bl-min-level = <1>;
+		qcom,mdss-brightness-default-level = <2550>;
+		qcom,mdss-dsi-interleave-mode = <0>;
+		qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
+
+		qcom,mdss-dsi-te-pin-select = <1>;
+
+		qcom,dynamic-mode-switch-enabled;
+		qcom,dynamic-mode-switch-type = "dynamic-resolution-switch-immediate";
+
+		qcom,mdss-dsi-te-dcs-command = <1>;
+		qcom,mdss-dsi-wr-mem-start = <0x2C>;
+		qcom,mdss-dsi-wr-mem-continue = <0x3C>;
+
+		qcom,mdss-dsi-pixel-packing = "loose";
+
+		qcom,mdss-dsi-virtual-channel-id = <0>;
+		qcom,mdss-dsi-color-order = "rgb_swap_rgb";
+		qcom,mdss-dsi-lane-0-state;
+		qcom,mdss-dsi-lane-1-state;
+		qcom,mdss-dsi-lane-2-state;
+		qcom,mdss-dsi-lane-3-state;
+
+		/* 60 FPS - DSC (width 540) */
+		qcom,mdss-dsi-t-clk-post = <0x18>;
+		qcom,mdss-dsi-t-clk-pre = <0x19>;
+
+		qcom,mdss-dsi-mdp-trigger = "none";
+		qcom,mdss-dsi-dma-trigger = "trigger_sw";
+
+		qcom,mdss-pan-physical-width-dimension = <67>; /* 66.744mm, round-off */
+		qcom,mdss-pan-physical-height-dimension = <145>; /* 144.612mm, round-off */
+
+		qcom,mdss-dsi-panel-mode-gpio-state = "invalid";
+
+		/*qcom,mdss-dsi-lp11-init;*/
+		/*qcom,mdss-dsi-init-delay-us = <1000>;*/
+
+		qcom,mdss-dsi-rx-eot-ignore;
+		qcom,mdss-dsi-tx-eot-append;
+
+		/* HDR Setting */
+		qcom,mdss-dsi-panel-hdr-enabled;
+		qcom,mdss-dsi-panel-hdr-color-primaries = <15635 16450 34000 16000 13250 34500 7500 3000>;
+		qcom,mdss-dsi-panel-peak-brightness = <4500000>;
+		qcom,mdss-dsi-panel-average-brightness = <1200000>;
+		qcom,mdss-dsi-panel-blackness-level = <5>;
+
+		/* qsync */
+		/* qcom,qsync-enable; */
+		/* qcom,mdss-dsi-panel-vsync-delay; */
+
+		qcom,ulps-enabled;
+		/* qcom,suspend-ulps-enabled; */
+		qcom,esd-check-enabled;
+		qcom,mdss-dsi-panel-status-check-mode ="irq_check";
+		/*qcom,mdss-dsi-panel-status-read-length;*/
+		/*qcom,mdss-dsi-panel-status-value;*/
+		/*qcom,mdss-dsi-panel-status-irq-trigger1 = "rising";*/
+		samsung,esd-irq-trigger1 = "falling"; /* DISP_DET */
+		samsung,esd-irq-trigger2 = "falling"; /* FG_ERR */
+
+		/* *************************************************************
+		 * Below  parameters are samsung dependent thigs
+		 * *************************************************************
+		 */
+		samsung,panel-vendor = "SDC";
+		samsung,disp-model = "AMB616FM01";
+
+		samsung,print_cmd_log = "$PRINT_CMD_LOG";
+
+		samsung,support_gamma_mode2;
+		samsung,temperature_table_str = "$TEMP_TABLE";
+		samsung,support_factory_panel_swap;
+		samsung,support_lp_rx_err_recovery;
+		samsung,rsc_4_frame_idle;
+		samsung,support_mdnie = "$SUPPORT_MDNIE";
+
+		/* C2 LP mipi speed: AP->IC = 5.64~10Mbps, IC->AP = 7.65~8.04Mbps, typ. 8.04Mbps
+		 * IC->AP LP mipi speed is set by DDI setting, and esc clock has nothing to do with this.
+		 * So, select 12.8MHz (=6.4Mbps) for AP->IC mipi speed.
+		 */
+		samsung,esc-clk-128M;
+
+		samsung,support_gpara;
+		samsung,pointing_gpara;
+		samsung,two_byte_gpara;
+
+		samsung,support_dct;
+
+
+		/* *************************************************************
+		 *  SELF DISPLAY
+		 * *************************************************************
+		 */
+
+//		ss,self_display = <&self_display_dtsi>;
+
+		/* *************************************************************
+		 *  mAFPC
+		 * *************************************************************
+		 */
+		ss,mafpc = <&ss_mafpc_dtsi>;
+
+		/* *************************************************************
+		 *  Tx
+		 * *************************************************************
+		 */
+		samsung,level0_key_enable_tx_cmds_revA	= "W 0x9F 0xA5 0xA5";
+		samsung,level0_key_disable_tx_cmds_revA	= "W 0x9F 0x5A 0x5A";
+		samsung,level1_key_enable_tx_cmds_revA	= "W 0xF0 0x5A 0x5A";
+		samsung,level1_key_disable_tx_cmds_revA	= "W 0xF0 0xA5 0xA5";
+		samsung,level2_key_enable_tx_cmds_revA	= "W 0xFC 0x5A 0x5A";
+		samsung,level2_key_disable_tx_cmds_revA	= "W 0xFC 0xA5 0xA5";
+		samsung,flash_key_enable_tx_cmds_revA	= "W 0xF1 0x5A 0x5A";
+		samsung,flash_key_disable_tx_cmds_revA	= "W 0xF1 0xA5 0xA5";
+
+		samsung,sw_reset_tx_cmds_revA = "W 0x01";
+
+		/* *************************************************************
+		 *  Rx (Module Information READ)
+		 * *************************************************************
+		 */
+		samsung,manufacture_id0_rx_cmds_revA	= "
+			W 0xF0 0x5A 0x5A
+			R 0xDA 0x01
+			W 0xF0 0xA5 0xA5
+		";
+		samsung,manufacture_id1_rx_cmds_revA	= "
+			W 0xF0 0x5A 0x5A
+			R 0xDB 0x01
+			W 0xF0 0xA5 0xA5
+		";
+		samsung,manufacture_id2_rx_cmds_revA	= "
+			W 0xF0 0x5A 0x5A
+			R 0xDC 0x01
+			W 0xF0 0xA5 0xA5
+		";
+
+		samsung,module_info_rx_cmds_revA 	= "
+				W 0xF0 0x5A 0x5A
+				R 0xA1 0x0B
+				W 0xF0 0xA5 0xA5
+		";
+
+		/* A1 12th ~ 31th param */
+		samsung,octa_id_rx_cmds_revA		= "
+				W 0xF0 0x5A 0x5A
+				W 0xB0 0x00 0x0B 0xA1
+				R 0xA1 0x14
+				W 0xF0 0xA5 0xA5
+		";
+
+		samsung,ddi_id_rx_cmds_revA		= "
+				W 0xF0 0x5A 0x5A
+				R 0xD6 0x05
+				W 0xF0 0xA5 0xA5
+		";
+
+		samsung,ldi_debug0_rx_cmds_revA		= "R 0x0A 0x01";
+		samsung,ldi_debug1_rx_cmds_revA		= "R 0xED 0x01";
+		samsung,ldi_debug2_rx_cmds_revA		= "
+			W 0xFC 0x5A 0x5A
+			R 0xEE 0x01
+			W 0xFC 0xA5 0xA5
+		";
+		samsung,ldi_debug3_rx_cmds_revA		= "R 0x0E 0x01";
+		samsung,ldi_debug4_rx_cmds_revA		= "
+			W 0xF0 0x5A 0x5A
+			R 0x05 0x01
+			W 0xF0 0xA5 0xA5
+		";
+		samsung,ldi_debug5_rx_cmds_revA		= "R 0x0F 0x01";
+		samsung,ldi_debug6_rx_cmds_revA		= "
+			W 0xF0 0x5A 0x5A
+			R 0xE9 0x02
+			W 0xF0 0xA5 0xA5
+		";
+
+		/* 255 bytes, its ddi max size is 512, and sw limit is 0xff = 255... */
+		samsung,ldi_debug_logbuf_rx_cmds_revA	= "
+			W 0xF0 0x5A 0x5A
+			R 0x9C 0xFF
+			W 0xF0 0xA5 0xA5
+		";
+
+		samsung,mtp_read_sysfs_rx_cmds_revA	= "
+			W 0x9F 0xA5 0xA5
+			W 0xF0 0x5A 0x5A
+			W 0xFC 0x5A 0x5A
+
+			W 0xB0 0x00 0x00 0x00	// two gparam + pointing addr
+			R 0x00 0x01		// addr + len
+
+			W 0x9F 0x5A 0x5A
+			W 0xF0 0xA5 0xA5
+			W 0xFC 0xA5 0xA5
+		";
+
+		samsung,mtp_write_sysfs_tx_cmds_revA = "W 0x00 0x00 0x00 0x00";
+
+		samsung,copr_enable_tx_cmds_revA = "$copr_enable_tx_cmd";
+
+		samsung,copr_disable_tx_cmds_revA = "
+			W 0xF0 0x5A 0x5A
+			W 0xE1 0x00
+			W 0xF0 0xA5 0xA5
+		";
+
+		/* *************************************************************
+		 * Dynamic MIPI Clock
+		 * **************************************************************
+		 */
+		samsung,support_dynamic_mipi_clk;
+		samsung,support_dynamic_mipi_clk_osc;
+		samsung,support_adaptive_mipi_v2;
+		samsung,ffc_tx_cmds_revA = "
+			IF CLOCK_ID 0 THEN APPLY
+				$FFC_SET_0
+			END
+
+			IF CLOCK_ID 1 THEN APPLY
+				$FFC_SET_1
+			END
+
+			IF CLOCK_ID 2 THEN APPLY
+				$FFC_SET_2
+			END
+		";
+		samsung,osc_tx_cmds_revA = "$OSC_SETTING";
+		samsung,adaptive_mipi_v2_mipi_clocks = "$ADAPTIVE_MIPI_CLOCKS"; /* [kbps] */
+		samsung,adaptive_mipi_v2_osc_clocks = "$ADAPTIVE_OSC_CLOCKS"; /* [khz] */
+
+		samsung,adaptive_mipi_v2_clk_sel_table_10m = "$ADAPTIVE_MIPI_V2_CLK_SEL_TABLE_10M";
+		samsung,adaptive_mipi_v2_clk_sel_table_20m = "$ADAPTIVE_MIPI_V2_CLK_SEL_TABLE_20M ";
+		samsung,adaptive_mipi_v2_clk_sel_table_osc = "$ADAPTIVE_MIPI_V2_CLK_SEL_TABLE_OSC";
+
+		/* *************************************************************
+		 *  Dynamic HLPM Test for Factory
+		 * **************************************************************
+		 */
+		samsung,dynamic_hlpm_enable_tx_cmds_revA = "
+			W 0xF0 0x5A 0x5A
+			W 0x85 0x81 0x00 0x0F 0x0F 0x00 0x00 0x1F
+			W 0xF0 0xA5 0xA5
+		";
+
+		samsung,dynamic_hlpm_disable_tx_cmds_revA = "
+			W 0xF0 0x5A 0x5A
+			W 0x85 0x00
+			W 0xF0 0xA5 0xA5
+		";
+
+		/* *************************************************************
+		 * TEST MODE (lego-opcode)
+		 * *************************************************************
+		 */
+		/* GCT (DDI Gram Checksum Test) */
+		samsung,support_gct;
+
+		samsung,gct_lv_tx_cmds_revA = "$gct_lv_tx_cmd";
+		samsung,gct_hv_tx_cmds_revA = "$gct_hv_tx_cmd";
+		samsung,gct_pass_val = "$gct_check_sum";
+		samsung,gct_lv_tx_cmds_revA_skip_tot_lvl;
+		samsung,gct_hv_tx_cmds_revA_skip_tot_lvl;
+
+		samsung,ssr_tx_cmds_revA = "$ssr_tx_cmd";
+		samsung,ssr_pass_val = "$ssr_pass_value";
+		samsung,gct_ecc_rx_cmds_revA = "$gct_ecc_rx_cmd";
+		samsung,ecc_pass_val = "$ecc_pass_value";
+
+		/* Gray Spot Test : 120hz Normal mode */
+		samsung,gray_spot_test_on_tx_cmds_revA = "$gray_spot_on_tx_cmd";
+		samsung,gray_spot_test_off_tx_cmds_revA = "$gray_spot_off_tx_cmd";
+
+		samsung,vglhighdot_on_tx_cmds_revA = "$vglhighdot_on_tx_cmd";
+		samsung,vglhighdot_2_tx_cmds_revA = "$vglhighdot_2_tx_cmd";
+		samsung,vglhighdot_off_tx_cmds_revA = "$vglhighdot_off_tx_cmd";
+
+		/* Micro Crack Test : 120hz Normal mode */
+		samsung,micro_short_test_on_tx_cmds_revA = "$micro_crack_on_tx_cmd";
+		samsung,micro_short_test_off_tx_cmds_revA = "$micro_crack_off_tx_cmd";
+
+		/* CCD Test */
+		samsung,ccd_test_on_tx_cmds_revA = "$ccd_on_tx_cmd";
+		samsung,ccd_test_off_tx_cmds_revA = "$ccd_off_tx_cmd";
+		samsung,ccd_pass_val = <0x00>;	/* pass */
+		samsung,ccd_fail_val = <0x01>;	/* chip crack */
+
+		/* XTALK*/
+		samsung,xtalk_on_tx_cmds_revA = "$xtalk_on_tx_cmd";
+		samsung,xtalk_off_tx_cmds_revA = "$xtalk_off_tx_cmd";
+
+		/* Flash loading check */
+		samsung,flash_loading_check_revA = "$flash_test_tx_cmd";
+		samsung,flash_test_pass_val = "$flash_test_pass_value";
+		samsung,use_flash_done_recovery;
+
+		/* AOR 100% test */
+		samsung,brightdot_on_tx_cmds_revA = "$brightdot_on_tx_cmd";
+		samsung,brightdot_off_tx_cmds_revA = "$brightdot_off_tx_cmd";
+
+		/* MCD Test : 120hz Normal mode */
+		samsung,mcd_on_tx_cmds_revA = "$mcd_on_tx_cmd";
+		samsung,mcd_off_tx_cmds_revA = "$mcd_off_tx_cmd";
+
+		/* DSC CRC Test */
+		samsung,dsc_crc_test_tx_cmds_revA = "$dsc_crc_tx_cmd";
+		samsung,dsc_crc_pass_val = "$DSC_CRC_PASS_VALUES";
+		samsung,dsc_crc_test_tx_cmds_revA_skip_tot_lvl;
+
+		/* PANEL AGING Test */
+		samsung,panel_aging_test_on_tx_cmds_revA = "$PANEL_AGING_ON";
+		samsung,panel_aging_test_off_tx_cmds_revA = "$PANEL_AGING_OFF";
+
+		/* DIA */
+		samsung,ss_dia_tx_cmds_revA = "$DIA_SETTING";
+
+		/* *************************************************************
+		 *  HBM
+		 * **************************************************************
+		 */
+		samsung,ss_hbm_plus_level = "$HBM_PLUS_LEVEL";
+		samsung,enter_hbm_ce_lux = <50000>;
+		samsung,enter_hbm_ce_lux_table_str = "$HBM_CE_LUX_MAP";
+
+		/* *************************************************************
+		 * candela to index mappings
+		 *  <platform> <gm2_wrdisbv> <candela>
+		 * **************************************************************
+		 */
+		samsung,ss_candela_map_table_revA = "$NORMAL_CANDELA_MAP";
+		samsung,ss_hbm_candela_map_table_revA = "$HBM_CANDELA_MAP";
+		samsung,ss_hmt_candela_map_table_revA = "$HMD_CANDELA_MAP";
+		samsung,ss_aod_candela_map_table_revA = "$AOD_CANDELA_MAP";
+
+		/* *************************************************************
+		 *  HMT
+		 * **************************************************************
+		 */
+		samsung,support_hmt;
+
+
+		/* *************************************************************
+		 * ANALOG/GLUT offset
+		 * **************************************************************
+		 */
+
+		samsung,vrr_gm2_gamma_comp_tx_cmds_revA = "$ANALOG_OFFSET_1";
+		samsung,vrr_gm2_gamma_comp2_tx_cmds_revA = "$ANALOG_OFFSET_2";
+		samsung,vrr_gm2_gamma_comp3_tx_cmds_revA = "$ANALOG_OFFSET_3";
+
+		samsung,analog_offset_120hs_table_revA = "$ANALOG_OFFSET_120HS";
+
+		samsung,manual_aor_120hs_table_revA = "$MANUAL_AOR_TABLE_120HS";
+		samsung,manual_aor_96hs_table_revA = "$MANUAL_AOR_TABLE_96HS";
+
+		samsung,glut_offset_night_dim_table_revA = "$GLUT_OFFSET_NIGHT_DIM";
+
+		samsung,support_vrr_based_bl; /* VRR Variable Refresh Rate */
+		samsung,support_lfd; /* Low Frequency Driving mode for HOP display */
+		samsung,allow_level_key_once;
+
+		samsung,mdss_dsi_on_tx_cmds_revA = "$POWER_ON_PRE_SETTING";
+		samsung,mdss_dsi_on_tx_cmds_revA_lp;
+
+		/* send samsung,dsi_on_post_tx_cmds_revA instead of samsung,display_on_tx_cmds_revA */
+		samsung,dsi_on_post_tx_cmds_revA = "$POWER_ON_POST_SETTING";
+
+		samsung,mdss_dsi_off_tx_cmds_revA = "$POWER_OFF_SETTING";
+		samsung,ss_brightness_tx_cmds_revA = "$BRIGHTNESS_SETTING";
+
+		samsung,hmt_enable_tx_cmds_revA = "$HMD_ON_SETTING";
+		samsung,hmt_disable_tx_cmds_revA = "$HMD_OFF_SETTING";
+		samsung,ss_hmt_brightness_tx_cmds_revA ="$HMD_BRIGHTNESS_SETTING";
+
+		samsung,lpm_on_aor_tx_cmds_revA = "$HLPM_AOR_SETTING";
+		samsung,lpm_on_tx_cmds_revA = "$HLPM_ON_SETTING";
+		samsung,lpm_off_tx_cmds_revA = "$HLPM_OFF_SETTING";
+		samsung,ss_lpm_brightness_tx_cmds_revA ="$HLPM_BRIGHTNESS_SETTING";
+
+
+		/* *************************************************************
+		 *  DMS (Dynamic Mode Switch)
+		 * *************************************************************
+		*/
+		qcom,mdss-dsi-display-timings {
+			fhd120hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <12>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <120>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+
+			fhd80hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <13>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <80>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+
+			fhd60hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <14>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <60>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+
+			fhd48hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <15>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <48>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+
+			fhd30hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <16>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <30>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+
+			fhd24hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <17>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <24>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+
+			fhd10hs {
+				qcom,display-topology = <2 2 1>;
+				qcom,default-topology-index = <0>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2340>;
+
+				qcom,mdss-dsi-h-pulse-width = <28>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-front-porch = <28>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-pulse-width = <28>;
+				qcom,mdss-dsi-v-back-porch = <28>;
+				qcom,mdss-dsi-v-front-porch = <18>;
+
+				samsung,mdss-dsi-sot-hs-mode;
+
+				qcom,mdss-dsi-panel-framerate = <10>;
+				/* transfer time: 48Hz: 20032, 60Hz: 15866, 96Hz: 9616, 120Hz: 7533 */
+				qcom,mdss-mdp-transfer-time-us = <7533>;
+				qcom,mdss-dsi-panel-clockrate = <951000000>; /* 951 */
+				qcom,mdss-dsi-panel-phy-timings = [00 20 08 08 18 23 08 08 08 02 04 00 1B 0D];
+				qcom,mdss-dsi-t-clk-post = <0x1B>;
+				qcom,mdss-dsi-t-clk-pre = <0x0D>;
+
+				/* qcom,partial-update-enabled = "single_roi"; */
+				/* qcom,panel-roi-alignment=<540 60 540 60 540 60>; */
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x12>;
+				qcom,lm-split = <540 540>;
+				qcom,mdss-dsc-encoders = <2>;
+				qcom,mdss-dsc-slice-height = <60>;
+				qcom,mdss-dsc-slice-width = <540>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+		};
+	};
+};
+
+&pmh0101_l14 {
+	regulator-name = "panel_vci";
+	regulator-boot-on;
+};
+
+&pmh0101_l18 {
+	regulator-name = "panel_vdd3";
+	regulator-boot-on;
+};
+
+&fixed_regulator0 {
+	regulator-name = "panel_vddr";
+	regulator-boot-on;
+};
+
+#if 0
+&${panel_reg_elvss} {
+	regulator-name = "panel_elvss";
+};
+#endif
+
+#if 0
+/* For AVDD_ELVSS_ELVDD FastDischarging Control */
+&${panel_reg_aee_fd} {
+	regulator-name = "panel_aee_fd";
+};
+#endif
+
+&tlmm {
+	M1_S6E3FAE_AMS627LW01_te_active: M1_S6E3FAE_AMS627LW01_te_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,86, FUNC_MDP_VSYNC, PULL_DOWN, DRV_LV1);
+	};
+	M1_S6E3FAE_AMS627LW01_te_suspend: M1_S6E3FAE_AMS627LW01_te_suspend {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,86, FUNC_MDP_VSYNC, PULL_DOWN, DRV_LV1);
+	};
+};
+
+&tlmm {
+	M1_S6E3FAE_AMS627LW01_reset_active: M1_S6E3FAE_AMS627LW01_reset_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,98, FUNC_SIMPLE_GPIO, PULL_NONE, DRV_LV4);
+	};
+	M1_S6E3FAE_AMS627LW01_reset_suspend: M1_S6E3FAE_AMS627LW01_reset_suspend {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,98, FUNC_SIMPLE_GPIO, PULL_DOWN, DRV_LV1);
+	};
+};
+
+&tlmm {
+	M1_S6E3FAE_AMS627LW01_ubcon_active: M1_S6E3FAE_AMS627LW01_ubcon_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,148, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+	M1_S6E3FAE_AMS627LW01_ubcon_suspend: M1_S6E3FAE_AMS627LW01_ubcon_suspend {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,148, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+};
+
+#if 1
+&tlmm {
+	M1_S6E3FAE_AMS627LW01_esd_1_active: M1_S6E3FAE_AMS627LW01_esd_1_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,69, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+	M1_S6E3FAE_AMS627LW01_esd_1_suspend: M1_S6E3FAE_AMS627LW01_esd_1_suspend {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,69, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+};
+#endif
+
+#if 0
+&${panel_esd_2_parent} {
+	M1_S6E3FAE_AMS627LW01_esd_2_active: M1_S6E3FAE_AMS627LW01_esd_2_active {
+		GPIO_CONFIG_PUD_DRV(${panel_esd_2_gpio}, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+	M1_S6E3FAE_AMS627LW01_esd_2_suspend: M1_S6E3FAE_AMS627LW01_esd_2_suspend {
+		GPIO_CONFIG_PUD_DRV(${panel_esd_2_gpio}, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+};
+#endif
+
+&M1_S6E3FAE_AMS627LW01 {
+	qcom,display-type = "primary";
+	qcom,dsi-ctrl-num = <0>;
+	qcom,dsi-phy-num = <0>;
+
+	/delete-property/ qcom,panel-mode-gpio;
+
+	qcom,platform-te-gpio = <SEC_GPIO_REF(AP,tlmm,86) 0>;
+	samsung,ub-con-det = <SEC_GPIO_REF(AP,tlmm,148) 0>;
+
+	/* GPIO reservation for TVM */
+	qcom,platform-reset-gpio = <SEC_GPIO_REF(AP,tlmm,98) 0>;
+
+	samsung,delayed-display-on = <1>;
+
+#if 1
+	samsung,esd-irq-gpio1 = <SEC_GPIO_REF(AP,tlmm,69) 0>; /* DISP_DET */
+#endif
+
+#if 0
+	samsung,esd-irq-gpio2 = <SEC_GPIO_REF(${panel_esd_2_gpio}) 0>; /* ERR_FG */
+#endif
+
+
+	/* should be controlled apart from qcom,panel-supply-entry */
+	power_on_pre_lp11_seq {
+		vdd3 {
+			pwr,type = "pmic";
+			pwr,name = "panel_vdd3";
+			pwr,seq = <1 0>; /* on -> wait 0ms */
+			pwr,voltage = <1800000>;
+			pwr,load = <100000>;
+		};
+
+		vddr {
+			pwr,type = "pmic";
+			pwr,name = "panel_vddr";
+			pwr,seq = <1 0>; /* on -> wait 0ms */
+			pwr,voltage = <1400000>;
+			pwr,load = <100000>;
+		};
+
+		vci {
+			pwr,name = "panel_vci";
+			pwr,type = "pmic";
+			pwr,seq = <1 12>; /* on -> wait 12ms */
+			pwr,voltage = <3000000>;
+			pwr,load = <100000>;
+		};
+
+#if 0
+		aee_fd {
+			pwr,type = "pmic";
+			pwr,name = "panel_aee_fd";
+			pwr,seq = <1 0>; /* on -> wait 0ms */
+			pwr,voltage = <0>; /* mV */
+			pwr,load = <0>;
+		};
+#endif
+
+		reset {
+			pwr,type = "gpio";
+			pwr,name = "panel_reset";
+			pwr,seq = <0 10>, <1 10>; /* gpio low -> wait 10ms -> gpio high -> wait 10ms */
+			pwr,gpio = <SEC_GPIO_REF(AP,tlmm,98) 0>;
+		};
+
+#if 0
+		elvss {
+			pwr,type = "pmic";
+			pwr,name = "panel_elvss";
+			pwr,current = <0>; /* uA */
+		};
+#endif
+	};
+
+	power_off_post_lp11_seq {
+		reset {
+			pwr,type = "gpio";
+			pwr,name = "panel_reset";
+			pwr,seq = <0 10>; /* gpio low -> wait 1ms */
+			pwr,gpio = <SEC_GPIO_REF(AP,tlmm,98) 0>;
+		};
+
+#if 0
+		aee_fd {
+			pwr,type = "pmic";
+			pwr,name = "panel_aee_fd";
+			pwr,seq = <0 0>;
+			pwr,load = <100>;
+		};
+#endif
+
+		vci {
+			pwr,type = "pmic";
+			pwr,name = "panel_vci";
+			pwr,seq = <0 10>; /* off -> wait 10ms */
+			pwr,voltage = <3000000>;
+			pwr,load = <100>;
+		};
+
+		vddr {
+			pwr,type = "pmic";
+			pwr,name = "panel_vddr";
+			pwr,seq = <0 10>; /* off -> wait 1ms */
+			pwr,voltage = <1400000>;
+			pwr,load = <100>;
+		};
+
+		vdd3 {
+			pwr,type = "pmic";
+			pwr,name = "panel_vdd3";
+			pwr,seq = <0 0>; /* off -> wait 0ms */
+			pwr,voltage = <1800000>;
+			pwr,load = <100>;
+		};
+	};
+};
+
+&M1_S6E3FAE_AMS627LW01 {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+};
+

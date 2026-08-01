@@ -1,0 +1,14 @@
+#include "canoe-camera-sensor-m1q-r17.dtsi"
+
+&sensor_rear_wide {
+	cam_v_custom2-supply = <&s2mpb02_l10>;		/* VDD_TELECAM_IO_1P8 */
+
+	regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1", "cam_v_custom2", "cam_v_custom3";
+	rgltr-min-voltage = <925000 1800000 2200000 925000 1800000 3500000>;
+	rgltr-max-voltage = <925000 1800000 2200000 925000 1800000 3500000>;
+	rgltr-load-current = <5000 5000 5000 5000 5000 700000>;
+};
+
+&ois_rear_wide {
+	cam_vio-supply = <&s2mpb02_l10>;		/* VDD_TELECAM_IO_1P8 */
+};

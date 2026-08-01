@@ -1,0 +1,5 @@
+#include "canoe-camera-sensor-m2q-r17.dtsi"
+
+&ois_rear_wide {
+	cam_vio-supply = <&s2mpb02_l4>;		/* VDD_TELECAM_IO_1P2 */
+};

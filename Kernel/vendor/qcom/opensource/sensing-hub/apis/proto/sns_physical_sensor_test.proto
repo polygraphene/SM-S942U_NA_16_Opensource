@@ -1,0 +1,187 @@
+// @file sns_physical_sensor_test.proto
+//
+// @brief Defines Test API message types for Physical Sensors.
+//
+// @copyright 
+// Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+//
+// @details All physical Sensor drivers are required to use this API to support
+// self-test. SNS_PHYSICAL_SENSOR_TEST_TYPE_COM is a mandatory test type and must be
+// implemented in all physical Sensor drivers. Any new or device-specific
+// test type may be defined in the Sensor-specific API.
+//
+// ## Processing Stream Requests:
+// 1. The sns_physical_sensor_test_config message starts the specified test.
+//    a. If the associated physical sensor has existing client requests, the
+//       Sensor shall:
+//          1. Pause the existing client requests
+//          2. Execute the self-test request to completion
+//          3. Resume the client requests
+//    b. If a test is running when a new client request is received, the Sensor
+//       shall:
+//          1. Reject the client request
+//          2. Continues executing the self-test request to completion
+//
+// ## Publishing Stream Events:
+// 1. The Sensor publishes a sns_physical_sensor_test_event upon completion of
+//    a test.
+
+syntax = "proto2";
+import "nanopb.proto";
+
+
+// @brief Physical Sensor test Message IDs
+enum sns_physical_sensor_test_msgid
+{
+  option (nanopb_enumopt).long_names = false;
+
+  // @brief Test config request to a physical Sensor
+  // Message: sns_physical_sensor_test_config
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_CONFIG = 515;
+
+  // Test request for factory raw data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_RAW_DATA_REQ = 600;
+
+  // Test request for factory selftest data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SELF_TEST_REQ = 601;
+
+  // Test request for factory accel lpf test
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_LPF_REQ = 602;
+
+  // Test request for factory accel motor test
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_MOTOR_REQ = 603;
+
+  // Test request for factory get threshold
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_THD_REQ = 604;
+
+  // Test request for factory set threshold
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_THD_REQ = 605;
+
+  // Test request for factory set hidden hole data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_HH_DATA_REQ = 606;
+
+  // Test request for factory get register
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_REG_REQ = 607;
+
+  // Test request for factory set register
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_REG_REQ = 608;
+
+  // Test request for factory get dump registers
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_DUMP_REG_REQ = 609;
+
+  // Test request for factory get cal data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_CAL_DATA_REQ = 610;
+
+  // Test request for factory set cal data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_CAL_DATA_REQ = 611;
+
+  // Test request for factory get dhr
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_DHR_REQ = 612;
+
+  // Test request for factory enable
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_FACTORY_ENABLE_REQ = 613;
+
+  // Test request for factory disable
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_FACTORY_DISABLE_REQ = 614;
+
+  // Test request for user define arbitrary value
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_OPTION_DEFINE_REQ = 615;
+
+  // Test event for factory raw data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_RAW_DATA_EVENT = 700;
+
+  // Test event for factory selftest data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SELF_TEST_EVENT = 701;
+
+  // Test event for factory accel lpf data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_LPF_EVENT = 702;
+
+  // Test event for factory accel motor data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_MOTOR_EVENT = 703;
+
+  // Test event for factory get threshold
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_THD_EVENT = 704;
+
+  // Test event for factory set threshold
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_THD_EVENT = 705;
+
+  // Test event for factory set hidden hole data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_HH_DATA_EVENT = 706;
+
+  // Test event for factory get register
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_REG_EVENT = 707;
+
+  // Test event for factory set register
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_REG_EVENT = 708;
+
+  // Test event for factory get dump registers
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_DUMP_REG_EVENT = 709;
+
+  // Test event for factory get cal data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_CAL_DATA_EVENT = 710;
+
+  // Test event for factory set cal data
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_SET_CAL_DATA_EVENT = 711;
+
+  // Test event for factory get dhr
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_GET_DHR_EVENT = 712;
+
+  // Test event for factory enable
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_FACTORY_ENABLE_EVENT = 713;
+
+  // Test event for factory disable
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_FACTORY_DISABLE_EVENT = 714;
+
+  // Test event for user define arbitrary value
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_OPTION_DEFINE_EVENT = 715;
+
+  // @brief Test event message from a physical Sensor
+  // Message: sns_physical_sensor_test_event
+  SNS_PHYSICAL_SENSOR_TEST_MSGID_SNS_PHYSICAL_SENSOR_TEST_EVENT  = 1026;
+}
+
+// @brief Supported test types for physical sensors
+enum sns_physical_sensor_test_type
+{
+  option (nanopb_enumopt).long_names = false;
+
+  // @brief Software test.
+  SNS_PHYSICAL_SENSOR_TEST_TYPE_SW = 0;
+
+  // @brief Sensor Hardware test.
+  SNS_PHYSICAL_SENSOR_TEST_TYPE_HW = 1;
+
+  // @brief Factory test used for Sensor calibration.
+  SNS_PHYSICAL_SENSOR_TEST_TYPE_FACTORY = 2;
+
+  // @brief Communication bus test.
+  SNS_PHYSICAL_SENSOR_TEST_TYPE_COM = 3;
+
+  // factory for SS
+  SNS_PHYSICAL_SENSOR_TEST_TYPE_SS = 4;
+}
+
+// @brief Physical Sensor test configuration request
+message sns_physical_sensor_test_config
+{
+  // @brief Requested test type.
+  required sns_physical_sensor_test_type test_type = 1;
+  optional bytes data = 2;
+}
+
+// @brief Physical Sensor test event
+message sns_physical_sensor_test_event
+{
+  // @brief Result if the test execution was successful:
+  // true for success
+  // false for failure
+  required bool test_passed = 1 [default = true];
+
+  // @brief test_type which was completed
+  required sns_physical_sensor_test_type test_type = 2 [default = SNS_PHYSICAL_SENSOR_TEST_TYPE_COM];
+
+  // @brief Driver specific test data. This field may be used to pass additional
+  // information (such as failure codes, debug data, etc).
+  optional bytes test_data = 3;
+}

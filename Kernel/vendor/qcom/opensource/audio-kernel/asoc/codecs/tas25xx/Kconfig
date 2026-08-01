@@ -1,0 +1,40 @@
+
+menuconfig SND_SOC_TAS25XX
+    tristate "Texas Instruments TAS25XX SmartAmp(R)"
+    help
+      Enable the support for TAS driver.
+
+      This is the main config under which various
+      other configuration can be enabled based on
+      the below configurations.
+
+if SND_SOC_TAS25XX
+config TAS25XX_IRQ_BD
+    bool "For bigdata IRQ data"
+    depends on SND_SOC_TAS25XX
+    default n
+    help
+      Enable support for bigdata & calibration.
+
+      Enables the support for sysfs entries under
+      /sys/class/tas25xx_dev/ directory
+      for irq related big data
+
+config TAS25XX_MISC
+    bool "Misc Driver support"
+    default y
+    help
+      Enable misc driver support.
+
+      Enable the misc driver "TAS25XX" which is
+      interface to communicate to device via register
+      read and write
+
+config TAS25XX_KCTRL_RELOAD
+    bool "For reloading kcontrol"
+    depends on SND_SOC_TAS25XX
+    default y
+    help
+      Enable support for reloading kcontrol.
+
+endif # SND_SOC_TAS25XX

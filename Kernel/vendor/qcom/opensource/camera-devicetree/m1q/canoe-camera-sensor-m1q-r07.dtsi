@@ -1,0 +1,30 @@
+#include "canoe-camera-sensor-m1q-common.dtsi"
+
+/delete-node/ &ois_rear_tele;
+
+&qupv3_se9_i2c {
+	status = "ok";
+	qcom,clk-freq-out = <1000000>;		/* 1MHz */
+
+	ois_rear_tele: qcom,ois@74	{
+		status = "ok";
+
+		compatible = "qcom,cam-i2c-ois";
+		cell-index = <3>;
+		reg = <0x74>;
+
+		cam_vio-supply = <&s2mpb02_l4>;		/* VDD_TELECAM_IO_1P2 */
+		cam_vaf-supply = <&pmh0101_l9>;		/* VDD_TELECAM_OIS_3P3 */
+
+		regulator-names = "cam_vaf", "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <3300000 1200000>;
+		rgltr-max-voltage = <3300000 1200000>;
+		rgltr-load-current = <5000 5000>;
+
+		qcom,cam-power-seq-type = "cam_vaf", "cam_vio";
+		qcom,cam-power-seq-cfg-val = <1 1>;
+		qcom,cam-power-seq-delay = <1 14>;
+		gpio-no-mux = <0>;
+	};
+};

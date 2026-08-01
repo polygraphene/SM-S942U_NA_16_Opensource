@@ -1,0 +1,5 @@
+config SB_DT_MOD
+	tristate "support for sec battery dt mod"
+	default n
+	help
+	 Say Y here to enable support for dt mod

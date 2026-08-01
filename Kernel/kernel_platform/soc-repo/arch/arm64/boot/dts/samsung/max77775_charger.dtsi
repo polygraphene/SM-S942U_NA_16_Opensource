@@ -1,0 +1,26 @@
+&smd {
+	max77775_charger: max77775-charger {
+			charger,fac_vsys = <3800>;
+	};
+
+	battery {
+		battery,fgsrc_switch_name = "max77775-charger";
+		battery,otg_name = "max77775-otg";
+	};
+};
+
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/battery/stable/miracle/charger/max77775/dts/m1q/max77775_charger.dtsi */
+&max77775_charger {
+	charger,enable_sysovlo_irq;
+	charger,fac_vsys = <4400>;
+
+	charger,fsw = <2>; /* 1.5MHz */
+	charger,enable_noise_wa;
+	charger,ocpwarn;
+	charger,ocpwarn_current = <11000>; /* 11A */
+	charger,ocpwarnpol = <0>; /* active low */
+	charger,bar_type; /* only for bar type */
+	charger,ship_entry_db_time= <16>;
+	charger,disable_wcin_ovlo;
+};

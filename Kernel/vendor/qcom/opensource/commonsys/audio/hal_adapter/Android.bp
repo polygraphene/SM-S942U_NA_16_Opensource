@@ -1,0 +1,28 @@
+cc_library {
+    name: "libaudiohalvendorextn",
+    system_ext_specific: true,
+    srcs: ["HalAdapterVendorExtension.cpp"],
+
+    export_include_dirs: [
+        "include",
+    ],
+
+    header_libs: [
+        "libsystem_headers",
+    ],
+
+    shared_libs: [
+        "av-audio-types-aidl-ndk",
+        "libbinder_ndk",
+        "libbase",
+        "qti-audio-types-aidl-V1-ndk",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wthread-safety",
+        "-DBACKEND_NDK",
+    ],
+}

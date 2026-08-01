@@ -1,0 +1,81 @@
+#include "canoe-camera-sensor-m1q-r07.dtsi"
+
+&s2mpb02_l3 {
+	regulator-min-microvolt = <900000>;
+	regulator-max-microvolt = <900000>;
+};
+
+&s2mpb02_l15 {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
+};
+
+&sensor_rear_uw {
+	actuator-src = <&actuator_rear_uw>;
+
+	cam_vdig-supply = <&sn62864_buck>;		/* VDD_UWCAM_0P9 */
+	cam_vio-supply = <&s2mpb02_l7>;			/* VDD_UWCAM_IO_1P8 */
+	/delete-property/ cam_vana-supply;
+	cam_v_custom1-supply = <&s2mpb02_l3>;	/* VDD_UWCAM_PHY_0P9 */
+
+	regulator-names = "cam_vdig", "cam_vio", "cam_v_custom1", "cam_v_custom2", "cam_v_custom3", "cam_v_custom4";
+	rgltr-min-voltage = <900000 1800000 900000 100 100 3500000>;
+	rgltr-max-voltage = <900000 1800000 900000 100 100 3500000>;
+	rgltr-load-current = <5000 5000 5000 5000 5000 700000>;
+
+	pinctrl-0 = <&cam_sensor_mclk1_1p8_active
+				&cam_sensor_rst_uw_active
+				&uwcam_ldo_en_active
+				&pmh0101_bidir_lvl_shifter3_active
+				&pmh0101_bidir_lvl_shifter4_active>;
+	pinctrl-1 = <&cam_sensor_mclk1_1p8_suspend
+				&cam_sensor_rst_uw_suspend
+				&uwcam_ldo_en_suspend
+				&pmh0101_bidir_lvl_shifter3_active
+				&pmh0101_bidir_lvl_shifter4_active>;
+
+	gpios = <&pmh0101_gpios 6 0>, <&pmh0110_g_gpios 8 0>, <&tlmm 94 0>;
+	gpio-reset = <0>;
+	gpio-custom1 = <1>;
+	gpio-req-tbl-num = <0 1 2>;
+	gpio-req-tbl-flags = <0 0 1>;
+	gpio-req-tbl-label = "CAM_RESET2", "UWCAM_LDO_EN", "CAMIF_MCLK5";
+
+};
+
+&qupv3_hub_i2c0 {
+	status = "ok";
+	qcom,clk-freq-out = <1000000>; 		/* 1MHz */
+	qcom,pm-ctrl-client;
+
+	actuator_rear_uw: qcom,actuator2 {
+		status = "ok";
+
+		cell-index = <2>;
+		compatible = "qcom,cam-i2c-actuator";
+		slave-addr = <0x6A>;
+		reg = <0x6A>;
+		cam_vaf-supply = <&s2mpb02_l15>;		/* VDD_UWCAM_AF_3P3 */
+		cam_vio-supply = <&s2mpb02_l7>;			/* VDD_UWCAM_IO_1P8*/
+		cam_v_custom1-supply = <&LS1B_E0>;	/* PMH0101 GPIO 11 and 12 bi-directional level-shifter */
+		cam_v_custom2-supply = <&LS2B_E0>;	/* PMH0101 GPIO 13 and 14 bi-directional level-shifter */
+
+		regulator-names = "cam_vaf", "cam_vio", "cam_v_custom1", "cam_v_custom2";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <3300000 1800000 100 100>;
+		rgltr-max-voltage = <3300000 1800000 100 100>;
+		rgltr-load-current = <5000 5000 5000 5000>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&pmh0101_bidir_lvl_shifter1_active
+					&pmh0101_bidir_lvl_shifter2_active>;
+		pinctrl-1 = <&pmh0101_bidir_lvl_shifter1_active
+					&pmh0101_bidir_lvl_shifter2_active>;
+
+		qcom,cam-power-seq-type = "cam_vaf", "cam_vio", "cam_v_custom1", "cam_v_custom2";
+		qcom,cam-power-seq-cfg-val = <1 1 1 1>;
+		qcom,cam-power-seq-delay = <1 1 1 12>;
+	};
+};
+
+

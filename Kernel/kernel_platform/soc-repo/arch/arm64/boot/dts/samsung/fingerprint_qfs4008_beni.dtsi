@@ -1,0 +1,56 @@
+&tlmm {
+	btp_ipc_default: btp_ipc_default {
+		GPIO_CONFIG_PUD(AP,tlmm,99, FUNC_INPUT_WAKEUP, PULL_DOWN);
+	};
+};
+
+&tlmm {
+	btp_wuhb_default: btp_wuhb_default {
+		GPIO_CONFIG_PUD(AP,tlmm,87, FUNC_INPUT_WAKEUP, PULL_DOWN);
+	};
+};
+
+&pmh0101_l8 {
+	regulator-name = "VDD_BTP_1P8";
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
+&pmh0101_l2 {
+	regulator-name = "VDD_BTP_3P0";
+	regulator-min-microvolt = <3000000>;
+	regulator-max-microvolt = <3000000>;
+};
+
+&soc {
+	qcom,qfs4008 {
+		status = "ok";
+		compatible = "qcom,qfs4008";
+		qcom,ipc-gpio = <SEC_GPIO_REF(AP,tlmm,99) 0>;
+		qcom,wuhb-gpio = <SEC_GPIO_REF(AP,tlmm,87) 0>;
+		qcom,btp-regulator-1p8 = "VDD_BTP_1P8";
+		qcom,btp-regulator-3p0 = "VDD_BTP_3P0";
+		qcom,position = "30.81,0.00,7.50,8.25,14.80,14.80,13.00,13.00,5.00";
+		qcom,modelinfo = "S94X";
+		qcom,min_cpufreq_limit = <2169600>;
+		qcom,chipid = "QFS4008";
+		pinctrl-names = "default", "pins_poweron", "pins_poweroff";
+		pinctrl-0 = <&btp_ipc_default &btp_wuhb_default>;
+		pinctrl-1 = <&btp_ipc_default>;
+		pinctrl-2 = <&btp_ipc_default>;
+	};
+};
+
+#if defined(CONFIG_SEC_FACTORY) || !1
+&qupv3_se2_spi {
+	status = "ok";
+	qbtspi@0 {
+		status = "ok";
+		compatible = "qcom,qfsspi";
+		reg = <0>;
+		spi-max-frequency =  <35000000>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+};
+#endif

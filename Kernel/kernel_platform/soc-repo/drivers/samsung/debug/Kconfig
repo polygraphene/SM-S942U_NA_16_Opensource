@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/boot_stat/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/common/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/crashkey/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/crashkey_long/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/debug_region/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/log_buf/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/pmsg/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/rdx_bootdev/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/reboot_cmd/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/upload_cause/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/arm64/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/debug/riscv64/Kconfig"

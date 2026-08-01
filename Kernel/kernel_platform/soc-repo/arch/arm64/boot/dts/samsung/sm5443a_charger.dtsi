@@ -1,0 +1,19 @@
+&qupv3_se3_i2c {
+	status = "okay";
+
+	sm5443a_charger: sm5443a@63 {
+		compatible = "siliconmitus,sm5443a";
+		reg = <0x63>;
+
+		sm5443a,r_ttl = <490000>;
+		sm5443a,topoff = <380>;
+		sm5443a,en_vbatreg = <0>;
+		sm5443a,factory_vbus_check_delay = <500>;
+		sm5443a,vbus_ctrl_mode = <2>;
+	};
+};
+
+/* /home/dpi/qb5_8815/workspace/P4_1716/android/kernel_platform/kmodule/battery/stable/miracle/charger/sm5443a/dts/m1q/sm5443a_charger.dtsi */
+&sm5443a_charger {
+	sm5443a,topoff = <150>;
+};

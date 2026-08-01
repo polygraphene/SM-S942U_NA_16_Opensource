@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_BLK_HELPER
+	tristate "Samsung sec block-dev helper facilities"
+	help
+	  This driver is a collection of helper functions to read/write block devices.\

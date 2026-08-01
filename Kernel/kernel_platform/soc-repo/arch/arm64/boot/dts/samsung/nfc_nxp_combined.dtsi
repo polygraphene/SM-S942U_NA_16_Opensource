@@ -1,0 +1,353 @@
+/*
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#define ESE_qupv3_se4_spi
+
+#if defined(ESE_qupv3_se0_spi)
+#define ESE_QUP FUNC_QUP0
+#endif
+#if defined(ESE_qupv3_se1_spi)
+#define ESE_QUP FUNC_QUP1
+#endif
+#if defined(ESE_qupv3_se2_spi)
+#define ESE_QUP FUNC_QUP2
+#endif
+#if defined(ESE_qupv3_se3_spi)
+#define ESE_QUP FUNC_QUP3
+#endif
+#if defined(ESE_qupv3_se4_spi)
+#define ESE_QUP FUNC_QUP4
+#endif
+#if defined(ESE_qupv3_se5_spi)
+#define ESE_QUP FUNC_QUP5
+#endif
+#if defined(ESE_qupv3_se6_spi)
+#define ESE_QUP FUNC_QUP6
+#endif
+#if defined(ESE_qupv3_se7_spi)
+#define ESE_QUP FUNC_QUP7
+#endif
+#if defined(ESE_qupv3_se8_spi)
+#define ESE_QUP FUNC_QUP8
+#endif
+#if defined(ESE_qupv3_se9_spi)
+#define ESE_QUP FUNC_QUP9
+#endif
+#if defined(ESE_qupv3_se10_spi)
+#define ESE_QUP FUNC_QUP10
+#endif
+#if defined(ESE_qupv3_se11_spi)
+#define ESE_QUP FUNC_QUP11
+#endif
+#if defined(ESE_qupv3_se12_spi)
+#define ESE_QUP FUNC_QUP12
+#endif
+#if defined(ESE_qupv3_se13_spi)
+#define ESE_QUP FUNC_QUP13
+#endif
+#if defined(ESE_qupv3_se14_spi)
+#define ESE_QUP FUNC_QUP14
+#endif
+#if defined(ESE_qupv3_se15_spi)
+#define ESE_QUP FUNC_QUP15
+#endif
+#if defined(ESE_qupv3_se16_spi)
+#define ESE_QUP FUNC_QUP16
+#endif
+#if defined(ESE_qupv3_se17_spi)
+#define ESE_QUP FUNC_QUP17
+#endif
+#if defined(ESE_qupv3_se18_spi)
+#define ESE_QUP FUNC_QUP18
+#endif
+#if defined(ESE_qupv3_se19_spi)
+#define ESE_QUP FUNC_QUP19
+#endif
+
+#if !defined(ESE_QUP)
+#define ESE_QUP FUNC_INPUT
+#endif
+
+#define NFC_qupv3_se21_i2c
+
+#if defined(NFC_qupv3_se0_i2c)
+#define NFC_QUP FUNC_QUP0
+#endif
+#if defined(NFC_qupv3_se1_i2c)
+#define NFC_QUP FUNC_QUP1
+#endif
+#if defined(NFC_qupv3_se2_i2c)
+#define NFC_QUP FUNC_QUP2
+#endif
+#if defined(NFC_qupv3_se3_i2c)
+#define NFC_QUP FUNC_QUP3
+#endif
+#if defined(NFC_qupv3_se4_i2c)
+#define NFC_QUP FUNC_QUP4
+#endif
+#if defined(NFC_qupv3_se5_i2c)
+#define NFC_QUP FUNC_QUP5
+#endif
+#if defined(NFC_qupv3_se6_i2c)
+#define NFC_QUP FUNC_QUP6
+#endif
+#if defined(NFC_qupv3_se7_i2c)
+#define NFC_QUP FUNC_QUP7
+#endif
+#if defined(NFC_qupv3_se8_i2c)
+#define NFC_QUP FUNC_QUP8
+#endif
+#if defined(NFC_qupv3_se9_i2c)
+#define NFC_QUP FUNC_QUP9
+#endif
+#if defined(NFC_qupv3_se10_i2c)
+#define NFC_QUP FUNC_QUP10
+#endif
+#if defined(NFC_qupv3_se11_i2c)
+#define NFC_QUP FUNC_QUP11
+#endif
+#if defined(NFC_qupv3_se12_i2c)
+#define NFC_QUP FUNC_QUP12
+#endif
+#if defined(NFC_qupv3_se13_i2c)
+#define NFC_QUP FUNC_QUP13
+#endif
+#if defined(NFC_qupv3_se14_i2c)
+#define NFC_QUP FUNC_QUP14
+#endif
+#if defined(NFC_qupv3_se15_i2c)
+#define NFC_QUP FUNC_QUP15
+#endif
+#if defined(NFC_qupv3_se16_i2c)
+#define NFC_QUP FUNC_QUP16
+#endif
+#if defined(NFC_qupv3_se17_i2c)
+#define NFC_QUP FUNC_QUP17
+#endif
+#if defined(NFC_qupv3_se18_i2c)
+#define NFC_QUP FUNC_QUP18
+#endif
+#if defined(NFC_qupv3_se19_i2c)
+#define NFC_QUP FUNC_QUP19
+#endif
+
+#if !defined(NFC_QUP)
+#define NFC_QUP FUNC_INPUT
+#endif
+
+
+&tlmm {
+	nfc_i2c_sda_active: nfc_i2c_sda_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,32, NFC_QUP, PULL_NONE, DRV_LV1);
+	};
+
+	nfc_i2c_scl_active: nfc_i2c_scl_active {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,33, NFC_QUP, PULL_NONE, DRV_LV1);
+	};
+
+	nfc_i2c_sda_sleep: nfc_i2c_sda_sleep {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,32, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+
+	nfc_i2c_scl_sleep: nfc_i2c_scl_sleep {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,33, FUNC_INPUT, PULL_NONE, DRV_LV1);
+	};
+};
+
+&qupv3_se21_i2c {
+#if defined(CONFIG_SEC_FACTORY_INTERPOSER) && 0
+	status = "disabled";
+#else
+	status = "ok";
+#endif
+	qcom,clk-freq-out = <1000000>;
+	pinctrl-0 = <&nfc_i2c_sda_active &nfc_i2c_scl_active>;
+	pinctrl-1 = <&nfc_i2c_sda_sleep &nfc_i2c_scl_sleep>;
+	nfc: pn547@28 {
+#if defined(CONFIG_SEC_FACTORY_INTERPOSER) && 0
+		status = "disabled";
+#else
+		status = "ok";
+#endif
+		compatible = "pn547";
+		reg = <0x28>;
+		/* interrupt-parent = <SEC_GPIO_TYPE(AP,tlmm,95)>; */
+		/* interrupts = <SEC_GPIO_NUM(AP,tlmm,95) 0>; */
+		pn547,irq-gpio = <SEC_GPIO_REF(AP,tlmm,95) 0>;
+		pn547,ven-gpio = <SEC_GPIO_REF(AP,tlmm,34) 0>;
+		pn547,clk_req-gpio = <SEC_GPIO_REF(AP,tlmm,35) 0>;
+		pn547,ap_vendor = "qct";
+#if 0
+		pn547,late_pvdd_en;
+#endif
+#if 1
+		pn547,clk_req_wake;
+#endif
+#if 1
+		nfc_pvdd-supply = <&pmh0101_l11>;
+#endif
+		pn547,disable_clk_irq_during_wakeup;
+#if 1
+		pn547,pvdd_shutdown_off;
+#endif
+	};
+};
+
+&soc {
+	nfc_platform {
+#if defined(CONFIG_SEC_FACTORY_INTERPOSER) && 0
+		status = "disabled";
+#else
+		status = "ok";
+#endif
+		compatible = "nfc_platform";
+		pn547,ven-gpio = <SEC_GPIO_REF(AP,tlmm,34) 0>;
+#if 0
+		pn547,late_pvdd_en;
+#endif
+#if 1
+		nfc_pvdd-supply = <&pmh0101_l11>;
+#endif
+	};
+};
+
+#if 1
+&tlmm {
+	ese_spi_cs_pd_gpio: ese_spi_cs_pd_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,39, FUNC_OUTPUT_LOW, PULL_DOWN, DRV_LV3);
+	};
+
+	ese_spi_clk_pd_gpio: ese_spi_clk_pd_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,38, FUNC_OUTPUT_LOW, PULL_DOWN, DRV_LV3);
+	};
+
+	ese_spi_mosi_pd_gpio: ese_spi_mosi_pd_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,37, FUNC_OUTPUT_LOW, PULL_DOWN, DRV_LV3);
+	};
+
+	ese_spi_miso_pd_gpio: ese_spi_miso_pd_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,36, FUNC_OUTPUT_LOW, PULL_DOWN, DRV_LV3);
+	};
+
+
+	ese_spi_cs_pu_gpio: ese_spi_cs_pu_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,39, FUNC_OUTPUT_HIGH, PULL_UP, DRV_LV3);
+	};
+
+	ese_spi_clk_pu_gpio: ese_spi_clk_pu_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,38, FUNC_OUTPUT_HIGH, PULL_UP, DRV_LV3);
+	};
+
+	ese_spi_mosi_pu_gpio: ese_spi_mosi_pu_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,37, FUNC_OUTPUT_HIGH, PULL_UP, DRV_LV3);
+	};
+
+	ese_spi_miso_pu_gpio: ese_spi_miso_pu_gpio {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,36, FUNC_INPUT, PULL_UP, DRV_LV3);
+	};
+
+
+	ese_spi_cs_pu_func: ese_spi_cs_pu_func {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,39, ESE_QUP, PULL_UP, DRV_LV3);
+	};
+
+	ese_spi_clk_pu_func: ese_spi_clk_pu_func {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,38, ESE_QUP, PULL_UP, DRV_LV3);
+	};
+
+	ese_spi_mosi_pu_func: ese_spi_mosi_pu_func {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,37, ESE_QUP, PULL_UP, DRV_LV3);
+	};
+
+	ese_spi_miso_pu_func: ese_spi_miso_pu_func {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,36, ESE_QUP, PULL_UP, DRV_LV3);
+	};
+};
+
+#if 1
+&tlmm {
+	ese_coldreset_default: ese_coldreset_default {
+		GPIO_CONFIG_PUD_DRV(AP,tlmm,46, FUNC_OUTPUT_HIGH, PULL_NONE, DRV_LV3);
+	};
+};
+#endif
+
+#if 0
+&${ese_check_parent} {
+	ese_check_default: ese_check_default {
+		GPIO_CONFIG_PUD_DRV(${ese_check}, FUNC_INPUT, PULL_NONE, DRV_LV3);
+	};
+};
+#endif
+
+&soc {
+	ese_platform {
+#if defined(CONFIG_SEC_FACTORY_INTERPOSER) && 0
+		status = "disabled";
+#else
+		status = "ok";
+#endif
+		compatible = "p61_platform";
+	};
+};
+
+&qupv3_se4_spi {
+#if defined(CONFIG_SEC_FACTORY_INTERPOSER) && 0
+	status = "disabled";
+#else
+	status = "ok";
+#endif
+#if 1
+	sec,pinctrl_active;
+	sec,pinctrl_skip_sleep;
+	pinctrl-names = "default", "sleep", "active", "suspend", "shutdown";
+	pinctrl-0 = <&ese_spi_cs_pd_gpio &ese_spi_clk_pd_gpio &ese_spi_mosi_pd_gpio &ese_spi_miso_pd_gpio>;
+	pinctrl-1 = <&ese_spi_cs_pd_gpio &ese_spi_clk_pd_gpio &ese_spi_mosi_pd_gpio &ese_spi_miso_pd_gpio>;
+	pinctrl-2 = <&ese_spi_cs_pu_func &ese_spi_clk_pu_func &ese_spi_mosi_pu_func &ese_spi_miso_pu_func>;
+	pinctrl-3 = <&ese_spi_cs_pu_gpio &ese_spi_clk_pu_gpio &ese_spi_mosi_pu_gpio &ese_spi_miso_pu_gpio>;
+	pinctrl-4 = <&ese_spi_cs_pd_gpio &ese_spi_clk_pd_gpio &ese_spi_mosi_pd_gpio &ese_spi_miso_pd_gpio>;
+
+#else
+	pinctrl-1 = <&ese_spi_cs_pu_gpio &ese_spi_clk_pu_gpio &ese_spi_mosi_pu_gpio &ese_spi_miso_pu_gpio>;
+#endif
+	ese_spi@0 {
+#if defined(CONFIG_SEC_FACTORY_INTERPOSER) && 0
+		status = "disabled";
+#else
+		status = "ok";
+#endif
+		compatible = "p61";
+		reg = <0>;
+		spi-max-frequency = <20000000>;
+		p61,ap_vendor = "qualcomm";
+		nxp,nfcc = <&nfc>;
+#if 1
+		p61,gpio_coldreset_support;
+		p61,gpio-rst = <SEC_GPIO_REF(AP,tlmm,46) 0>;
+#endif
+#if 0
+		ese-det-gpio = <SEC_GPIO_REF(${ese_check}) 0>;
+#endif
+#if 1 || 0
+		pinctrl-names = "default";
+		pinctrl-0 = <
+#if 1
+			&ese_coldreset_default
+#endif
+#if 0
+			&ese_check_default
+#endif
+		>;
+#endif
+	};
+};
+#endif
+

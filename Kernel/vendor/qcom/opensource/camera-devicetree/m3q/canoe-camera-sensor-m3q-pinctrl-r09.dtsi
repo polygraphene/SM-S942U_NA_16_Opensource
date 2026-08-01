@@ -1,0 +1,24 @@
+#include "canoe-camera-sensor-m3q-pinctrl-r05.dtsi"
+
+/delete-node/ &frontcam_ldo_en_active;
+/delete-node/ &frontcam_ldo_en_suspend;
+
+&pmh0110_g_gpios {
+	uwcam_ldo_en_active: uwcam_ldo_en_active {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-disable;
+		power-source = <1>;
+	};
+
+	uwcam_ldo_en_suspend: uwcam_ldo_en_suspend {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <0>;
+		output-low;
+		bias-pull-down;
+		power-source = <1>;
+	};
+};

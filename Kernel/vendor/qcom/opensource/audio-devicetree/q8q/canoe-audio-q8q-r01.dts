@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "../canoe-audio-mtp.dtsi"
+#include "../canoe-sec-q8q-audio-pinctrl-common.dtsi"
+#include "../canoe-sec-q8q-audio-common.dtsi"
+ / {
+	model = "Samsung Q8Q PROJECT (board-id,01)";
+	compatible = "qcom,canoe-mtp", "qcom,canoe", "qcom,canoep-mtp", "qcom,canoep",
+			   "qcom,mtp";
+	compatible = "qcom,canoe-qrd", "qcom,canoe", "qcom,canoep-cdp", "qcom,canoep",
+			   "qcom,qrd";
+	qcom,msm-id = <660 0x10000>, <660 0x20000>, <661 0x10000>, <661 0x20000>,
+		      <0x1000294 0x10000>, <0x1000294 0x20000>,
+		      <0x1000295 0x10000>, <0x1000295 0x20000>;
+	qcom,board-id = <8 1>, <8 2>, <8 3>, <8 4>, <8 5>;
+};
+
+&s2mpb02_sub_l11 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	regulator-always-on;
+	regulator-boot-on;
+};
+
+&tfa98xx_bottom {
+		vddad-supply = <&s2mpb02_sub_l11>;
+};
+
+&tfa98xx_top {
+		vddad-supply = <&s2mpb02_sub_l11>;
+};

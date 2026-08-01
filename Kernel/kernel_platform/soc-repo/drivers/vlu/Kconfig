@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (c) 2024 Samsung Electronics Co., Ltd All Rights Reserved
+menuconfig VLU
+	tristate "VLU: Virtual Logical Unit Manager"
+	default m
+	depends on SEC_UFS_FEATURE
+	help
+	  Enable Virtual Logical Unit (VLU) driver.
+	  This implements host-side support for UFS devices that support VLU
+	  and provides an interface for user-space or kernel applications.
+
+	  To compile this driver as a module, choose M here.
+
+config VLU_FS_MOCK_TEST
+	bool "Run VLU Manager with a mocking file"
+	default n
+	depends on VLU
+	help
+	  This provides a mocking operation of Virtual LU aware file system.
+	  Because the mocking works with the fallocate and ftruncate, it must
+	  be given a regular file fd instead of the fd of the file system root
+	  dir as an argument of VLU_IOC_INIT ioctl command.
+
+	  To compile this feature, choose Y here.
+
+config VLU_DEVICE_MOCK_TEST
+	bool "Run VLU Manager with mocking device"
+	depends on !SAMSUNG_PRODUCT_SHIP
+	depends on VLU
+	default n
+	help
+	  This provides a mocking operation of Virtual LU device following its
+	  UFS SPEC.
+
+	  To compile this feature, choose Y here.
+
+config VLU_FAULT_INJECTION
+	bool "VLU fault injection facility"
+	depends on !SAMSUNG_PRODUCT_SHIP
+	depends on VLU && SYSFS
+	default y
+	help
+	  Test VLU to inject faults such as sanity check failure, and so on.
+
+	  To compile this feature in ship mode, remove SAMSUNG_PRODUCT_SHIP
+	  from configuration dependency.
+
+config VLU_ERROR_RECORD
+	bool "Collect error information and show it through sysfs"
+	depends on VLU && SYSFS
+	default y
+	help
+	  Collect error information including last errno and error count by
+	  /sys/class/vlu/error_records.
+
+	  To compile this feature, choose Y here.

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_CRASHKEY
+	tristate "SEC Force key crash driver"
+	depends on SEC_KEY_NOTIFIER
+	help
+	  TODO: help is not ready.

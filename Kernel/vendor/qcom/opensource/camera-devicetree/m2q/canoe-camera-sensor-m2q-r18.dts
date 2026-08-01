@@ -1,0 +1,26 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,gcc-canoe.h>
+#include <dt-bindings/clock/qcom,camcc-canoe.h>
+#include <dt-bindings/clock/qcom,cambistmclkcc-canoe.h>
+#include <dt-bindings/interconnect/qcom,canoe.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/clock/qcom,rpmh.h>
+
+#include "canoe-camera-sensor-m2q-r17.dtsi"
+#include "canoe-camera-sensor-m2q-pinctrl-r17.dtsi"
+
+/ {
+	model = "Samsung M2Q PROJECT (board-id,18,c)";
+	compatible = "qcom,canoe", "qcom,canoep", "qcom,canoe-mtp",
+		"qcom,canoep-mtp", "qcom,mtp";
+	qcom,msm-id = <660 0x10000>, <660 0x20000>, <661 0x10000>,
+		<661 0x20000>, <0x1000294 0x10000>, <0x1000294 0x20000>,
+		<0x1000295 0x10000>, <0x1000295 0x20000>,<0x10294 0x10000>,
+		<0x10294 0x20000>, <0x10295 0x10000>, <0x10295 0x20000>,
+		<0x1010294 0x10000>, <0x1010294 0x20000>, <0x1010295 0x10000>,
+		<0x1010295 0x20000>;
+	qcom,board-id = <8 18>;
+};

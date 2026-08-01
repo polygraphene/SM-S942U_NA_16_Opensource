@@ -1,0 +1,114 @@
+#include "canoe-camera-sensor-m1q-r09.dtsi"
+
+/* VDD_WIDECAM_PHY_NC_0P875 */
+&s2mpb02_l2 {
+	regulator-min-microvolt = <875000>;
+	regulator-max-microvolt = <875000>;
+};
+
+/* VDD_WIDECAM_IO_NC_1P8 */
+&s2mpb02_l8 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
+/* VDD_WIDECAM_A1P8_NC */
+&s2mpb02_l10 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
+/* VDD_WIDECAM_A2P8_A2P2 */
+&s2mpb02_l18 {
+	regulator-min-microvolt = <2200000>;
+	regulator-max-microvolt = <2800000>;
+};
+
+/* VDD_WIDECAM_0P82_0P875 */
+&s2mpb02_b1 {
+	regulator-min-microvolt = <825000>;
+	regulator-max-microvolt = <875000>;
+};
+
+&cam_res_mgr {
+	gpios-shared = <603 802 790 606>;  				 /* gpio_91(base 512) pmh0110_i_gpio_5(base 718) pmh0110_g_gpio_7(base 784) gpio_94(base 512) */
+	gpios-shared-pinctrl = <603 802 790 606>;
+	shared-pctrl-gpio-names = "cam_sensor_mclk2", "cam_sensor_rst_front", "vtcam_ldo_en", "flicker_mclk5";
+
+	pinctrl-names = "cam_sensor_mclk2_active", "cam_sensor_mclk2_suspend", "cam_sensor_rst_front_active", "cam_sensor_rst_front_suspend", "vtcam_ldo_en_active", "vtcam_ldo_en_suspend", "flicker_mclk5_active", "flicker_mclk5_suspend";
+	pinctrl-4 = <&vtcam_ldo_en_active>;
+	pinctrl-5 = <&vtcam_ldo_en_suspend>;
+	pinctrl-6 = <&cam_sensor_mclk5_active>;
+	pinctrl-7 = <&cam_sensor_mclk5_suspend>;
+};
+
+&sensor_rear_wide {
+	cam_v_custom2-supply = <&s2mpb02_l8>;	/* VDD_WIDECAM_IO_NC_1P8 */
+	cam_v_custom4-supply = <&s2mpb02_l2>;	/* VDD_WIDECAM_PHY_NC_0P875 */
+
+	regulator-names = "cam_vdig", "cam_vio", "cam_vana", "cam_v_custom1", "cam_v_custom3", "cam_v_custom2", "cam_v_custom4";
+	rgltr-cntrl-support;
+	rgltr-min-voltage = <825000 1200000 2200000 1800000 3500000 1800000 875000>;
+	rgltr-max-voltage = <875000 1200000 2800000 1800000 3500000 1800000 875000>;
+	rgltr-load-current = <200000 200000 5000 5000 700000 5000 5000>;
+};
+
+&eeprom_front {
+	/delete-property/ cam_vio-supply;
+	/delete-property/ regulator-names;
+	/delete-property/ rgltr-cntrl-support;
+	/delete-property/ rgltr-min-voltage;
+	/delete-property/ rgltr-max-voltage;
+	/delete-property/ rgltr-load-current;
+
+	gpios = <&pmh0110_g_gpios 7 0>;
+	gpio-custom1 = <0>;
+	gpio-req-tbl-num = <0>;
+	gpio-req-tbl-flags = <0>;
+	gpio-req-tbl-label = "VTCAM_LDO_EN";
+};
+
+&sensor_front {
+	/delete-property/ cam_vio-supply;
+
+	regulator-names = "cam_vdig", "cam_vana", "cam_v_custom1";
+	rgltr-min-voltage = <820000 2800000 3500000>;
+	rgltr-max-voltage = <820000 2800000 3500000>;
+	rgltr-load-current = <200000 5000 700000>;
+
+	gpios = <&tlmm 91 0>, <&pmh0110_i_gpios 5 0>, <&pmh0110_g_gpios 7 0>;
+	gpio-custom1 = <2>;
+	gpio-req-tbl-num = <0 1 2>;
+	gpio-req-tbl-flags = <1 0 0>;
+	gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET0", "VTCAM_LDO_EN";
+};
+
+&sensor_front_full {
+	/delete-property/ cam_vio-supply;
+
+	regulator-names = "cam_vdig", "cam_vana", "cam_v_custom1";
+	rgltr-min-voltage = <820000 2800000 3500000>;
+	rgltr-max-voltage = <820000 2800000 3500000>;
+	rgltr-load-current = <200000 5000 700000>;
+
+	gpios = <&tlmm 91 0>, <&pmh0110_i_gpios 5 0>, <&pmh0110_g_gpios 7 0>;
+	gpio-custom1 = <2>;
+	gpio-req-tbl-num = <0 1 2>;
+	gpio-req-tbl-flags = <1 0 0>;
+	gpio-req-tbl-label = "CAMIF_MCLK2", "CAM_RESET0", "VTCAM_LDO_EN";
+};
+
+&actuator_front {
+	/delete-property/ cam_vio-supply;
+
+	regulator-names = "cam_vaf";
+	rgltr-min-voltage = <2800000>;
+	rgltr-max-voltage = <2800000>;
+	rgltr-load-current = <10000>;
+
+	gpios = <&pmh0110_g_gpios 7 0>;
+	gpio-custom1 = <0>;
+	gpio-req-tbl-num = <0>;
+	gpio-req-tbl-flags = <0>;
+	gpio-req-tbl-label = "VTCAM_LDO_EN";
+};

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0
+# COPYRIGHT(C) 2025 Samsung Electronics Co., Ltd. All Right Reserved.
+
+config SEC_CLASS
+	tristate "Samsung sec class/sysfs Feature"
+	select DRV_SAMSUNG
+	help
+	  Samsung sysfs name 'sec' directory create
+
+# legacy compatibility
+config DRV_SAMSUNG
+	bool

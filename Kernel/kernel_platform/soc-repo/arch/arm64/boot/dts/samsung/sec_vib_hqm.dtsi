@@ -1,0 +1,7 @@
+
+&smd {
+	vib_hqm: vibrator_hqm {
+		status = "okay";
+		compatible = "sec_vib_hqm";
+	};
+};

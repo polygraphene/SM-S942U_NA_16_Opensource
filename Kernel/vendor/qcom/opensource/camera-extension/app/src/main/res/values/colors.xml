@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+    <resources>
+        <color name="purple_200">#FFBB86FC</color>
+        <color name="purple_500">#FF6200EE</color>
+        <color name="purple_700">#FF3700B3</color>
+        <color name="teal_200">#FF03DAC5</color>
+        <color name="teal_700">#FF018786</color>
+        <color name="black">#FF000000</color>
+        <color name="white">#FFFFFFFF</color>
+        <color name="holo_blue_light">#ff33b5e5</color>
+        <color name="face_detect_start">#80ffffff</color>
+        <color name="face_detect_success">#8050d060</color>
+        <color name="face_detect_fail">#80d05060</color>
+        <color name="mode_bg_transparent">#4d191919</color>
+    </resources>

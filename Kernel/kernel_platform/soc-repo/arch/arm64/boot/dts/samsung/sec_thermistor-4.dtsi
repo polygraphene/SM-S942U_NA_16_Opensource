@@ -1,0 +1,30 @@
+&smd {
+	sec_pa_thermistor: sec_thermistor@4 {
+		compatible = "samsung,sec-thermistor";
+		status = "okay";
+		thermistor_name = "sec-pa-thermistor";
+		id = <4>;
+
+		io-channels = SEC_ADC(pmk8850_vadc,0x149);
+		io-channel-names = "pa_therm";
+		io-channel-ranges;
+	};
+};
+
+&pmk8850_vadc {
+	pa_therm: pa_therm {
+		reg = SEC_ADC_NUM(pmk8850_vadc,0x149);
+		label = "pa_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,pre-scaling = <1 1>;
+
+#if 1
+		/* Set calib type to ADC_SCALE_HW_CALIB_DEFAULT */
+		qcom,scale-fn-type = <5>;
+#else
+		qcom,decimation = <840>;
+		qcom,avg-samples = <8>;
+#endif
+	};
+};

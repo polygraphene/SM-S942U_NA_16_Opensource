@@ -1,0 +1,21 @@
+&sw_i2c1 {
+	status = "ok";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	regulator@41 {
+		compatible = "ti,sn62864";
+		reg = <0x41>;
+		gpios = <SEC_GPIO_REF(AP,tlmm,100) 0>;
+
+		regulators {
+			sn62864_buck: SW {
+				regulator-name = "sn62864";
+				regulator-min-microvolt = <900000>;
+				regulator-max-microvolt = <900000>;
+				regulator-initial-mode = <0>;
+				regulator-allowed-modes = <0 1>;
+			};
+		};
+	};
+};

@@ -1,0 +1,190 @@
+&qupv3_se22_i2c {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+	s2mpb02_pmic: s2mpb02_pmic@59 {
+		compatible = "s2mpb02,s2mpb02mfd";
+		reg = <0x59>;
+		s2mpb02,wakeup;
+#define MFD_CELL
+#if defined(MFD_CELL_sub)
+		s2mpb02,mfd-cell = "s2mpb02-sub-reg";
+#endif
+#undef MFD_CELL
+#if 1
+		depends-on-supply = <&qupv3_se22_i2c>;
+#endif
+		regulators {
+			s2mpb02_l1: s2mpb02-ldo1 {
+				regulator-name = "s2mpb02-l1";
+				regulator-min-microvolt = <900000>;
+				regulator-max-microvolt = <900000>;
+				
+				 
+			};
+
+			s2mpb02_l2: s2mpb02-ldo2 {
+				regulator-name = "s2mpb02-l2";
+				regulator-min-microvolt = <1000000>;
+				regulator-max-microvolt = <1000000>;
+				
+				 
+			};
+
+			s2mpb02_l3: s2mpb02-ldo3 {
+				regulator-name = "s2mpb02-l3";
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				
+				 
+			};
+
+			s2mpb02_l4: s2mpb02-ldo4 {
+				regulator-name = "s2mpb02-l4";
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				
+				 
+			};
+
+			s2mpb02_l5: s2mpb02-ldo5 {
+				regulator-name = "s2mpb02-l5";
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <1200000>;
+				
+				 
+			};
+
+			s2mpb02_l6: s2mpb02-ldo6 {
+				regulator-name = "s2mpb02-l6";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				
+				 
+			};
+
+			s2mpb02_l7: s2mpb02-ldo7 {
+				regulator-name = "s2mpb02-l7";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				
+				 
+			};
+
+			s2mpb02_l8: s2mpb02-ldo8 {
+				regulator-name = "s2mpb02-l8";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				
+				 
+			};
+
+			s2mpb02_l9: s2mpb02-ldo9 {
+				regulator-name = "s2mpb02-l9";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				
+				 
+			};
+
+			s2mpb02_l10: s2mpb02-ldo10 {
+				regulator-name = "s2mpb02-l10";
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				
+				 
+			};
+
+			s2mpb02_l11: s2mpb02-ldo11 {
+				regulator-name = "s2mpb02-l11";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+				
+				 
+			};
+
+			s2mpb02_l12: s2mpb02-ldo12 {
+				regulator-name = "s2mpb02-l12";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-always-on;regulator-boot-on;
+				 
+			};
+
+			s2mpb02_l13: s2mpb02-ldo13 {
+				regulator-name = "s2mpb02-l13";
+				regulator-min-microvolt = <2900000>;
+				regulator-max-microvolt = <2900000>;
+				
+				 
+			};
+
+			s2mpb02_l14: s2mpb02-ldo14 {
+				regulator-name = "s2mpb02-l14";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+				
+				 
+			};
+
+			s2mpb02_l15: s2mpb02-ldo15 {
+				regulator-name = "s2mpb02-l15";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+				
+				 
+			};
+
+			s2mpb02_l16: s2mpb02-ldo16 {
+				regulator-name = "s2mpb02-l16";
+				regulator-min-microvolt = <2800000>;
+				regulator-max-microvolt = <2800000>;
+				
+				 
+			};
+
+			s2mpb02_l17: s2mpb02-ldo17 {
+				regulator-name = "s2mpb02-l17";
+				regulator-min-microvolt = <2950000>;
+				regulator-max-microvolt = <2950000>;
+				
+				 
+			};
+
+			s2mpb02_l18: s2mpb02-ldo18 {
+				regulator-name = "s2mpb02-l18";
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				
+				 
+			};
+
+			s2mpb02_b1: s2mpb02-buck1 {
+				regulator-name = "s2mpb02-b1";
+				regulator-min-microvolt = <1600000>;
+				regulator-max-microvolt = <1600000>;
+				
+				 
+				regulator-allowed-modes = <1>, <2>;
+			};
+
+			s2mpb02_b2: s2mpb02-buck2 {
+				regulator-name = "s2mpb02-b2";
+				regulator-min-microvolt = <800000>;
+				regulator-max-microvolt = <800000>;
+				
+				 
+				regulator-allowed-modes = <1>, <2>;
+			};
+
+			s2mpb02_bb: s2mpb02-bb {
+				regulator-name = "s2mpb02-bb";
+				regulator-min-microvolt = <3500000>;
+				regulator-max-microvolt = <3500000>;
+				regulator-always-on;
+				 
+				regulator-allowed-modes = <1>, <2>;
+			};
+		};
+	};
+};

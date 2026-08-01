@@ -1,0 +1,349 @@
+#if 1
+&tlmm {
+	detect_conn_setting: detect_conn_setting {
+		detect_conn_ap_slot_0: detect_conn_ap_slot_0 {
+#if 1
+#if 1
+		GPIO_CONFIG_PUD(AP,tlmm,117, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(AP,tlmm,117, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_1: detect_conn_ap_slot_1 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_1}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_1}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_2: detect_conn_ap_slot_2 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_2}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_2}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_3: detect_conn_ap_slot_3 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_3}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_3}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_4: detect_conn_ap_slot_4 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_4}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_4}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_5: detect_conn_ap_slot_5 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_5}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_5}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_6: detect_conn_ap_slot_6 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_6}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_6}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+		detect_conn_ap_slot_7: detect_conn_ap_slot_7 {
+#if 0
+#if 1
+		GPIO_CONFIG_PUD(${det_gpio_num_7}, FUNC_INPUT, PULL_NONE);
+#else
+		GPIO_CONFIG_PUD(${det_gpio_num_7}, FUNC_INPUT, PULL_NONE);
+#endif
+#endif
+		};
+	};
+};
+#endif /*use_dynamic_ap_gpio_detect*/
+
+#if 0 && 0
+&${det_pm_gpio_num_parent} {
+	detect_conn_pm_setting: detect_conn_pm_setting {
+#if 0 && 0 && 0
+		pins = SEC_GPIO(${det_pm_gpio_num_0}),
+		       SEC_GPIO(${det_pm_gpio_num_1}),
+		       SEC_GPIO(${det_pm_gpio_num_2});
+#elif 0 && 0
+		pins = SEC_GPIO(${det_pm_gpio_num_0}),
+		       SEC_GPIO(${det_pm_gpio_num_1});
+#elif 0
+		pins = SEC_GPIO(${det_pm_gpio_num_0});
+#endif
+		function = "normal";
+		power-source = <2>;
+#if 0
+        PIN_0;
+#else
+#if defined(CONFIG_SEC_Q6Q_PROJECT)
+		bias-pull-up; /*PULL UP*/
+#else
+		bias-disable; /*NO PULL*/
+#endif
+#endif
+		input-enable;
+	};
+};
+#endif /*use_dynamic_pm_gpio_detect & use_det_pm_gpio_slot_0*/
+
+#if 0 && 0
+&${det_pm_2_gpio_num_parent} {
+	detect_conn_pm_2_setting: detect_conn_pm_2_setting {
+#if 0 && 0
+		pins = SEC_GPIO(${det_pm_2_gpio_num_0}),
+		       SEC_GPIO(${det_pm_2_gpio_num_1});
+#elif 0
+		pins = SEC_GPIO(${det_pm_2_gpio_num_0});
+#endif
+		function = "normal";
+		power-source = <2>;
+#if 0
+        PIN_0;
+#else
+		bias-disable; /*NO PULL*/
+#endif
+		input-enable;
+	};
+};
+#endif /*use_dynamic_pm_gpio_detect & use_det_pm_2_gpio_slot_0*/
+
+#if 0
+&${det_exp_gpio_num_parent} {
+	detect_conn_exp_setting: detect_conn_exp_setting {
+#if 0 && 0 && 0
+		pins = SEC_GPIO(${det_exp_gpio_num_0}),
+		       SEC_GPIO(${det_exp_gpio_num_1}),
+		       SEC_GPIO(${det_exp_gpio_num_2});
+#elif 0 && 0
+		pins = SEC_GPIO(${det_exp_gpio_num_0}),
+		       SEC_GPIO(${det_exp_gpio_num_1});
+#elif 0 && 0
+		pins = SEC_GPIO(${det_exp_gpio_num_1}),
+		       SEC_GPIO(${det_exp_gpio_num_2});
+#elif 0 && 0
+		pins = SEC_GPIO(${det_exp_gpio_num_0}),
+		       SEC_GPIO(${det_exp_gpio_num_2});
+#elif 0
+		pins = SEC_GPIO(${det_exp_gpio_num_0});
+#elif 0
+		pins = SEC_GPIO(${det_exp_gpio_num_1});
+#elif 0
+		pins = SEC_GPIO(${det_exp_gpio_num_2});
+#endif
+		function = "normal";
+		power-source = <1>;
+		bias-disable; /*NO PULL*/
+		input-enable;
+	};
+};
+#endif /*use_det_exp_gpio_detect*/
+
+&smd {
+	sec_abc_detect_conn {
+		compatible = "samsung,sec_abc_detect_conn";
+		status = "okay";
+
+#if 1
+		sec,det-conn-gpios = <
+#if 1
+					SEC_GPIO_REF(AP,tlmm,117) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_1}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_2}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_3}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_4}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_5}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_6}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_gpio_num_7}) 0
+#endif
+					>;
+#if 1 || 0
+		sec,det-conn-name =
+#endif
+#if 1
+					"SUB_CONNECT"
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 1 || 0
+;
+#endif
+#endif /*use_dynamic_ap_gpio_detect*/
+
+#if 0
+		sec,det-pm-conn-gpios = <
+#if 0
+					SEC_GPIO_REF(${det_pm_gpio_num_0}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_pm_gpio_num_1}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_pm_gpio_num_2}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_pm_2_gpio_num_0}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_pm_2_gpio_num_1}) 0
+#endif
+					>;
+#if 0 || 0
+		sec,det-pm-conn-name =
+#endif
+
+#if 0
+					""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0
+					,""
+#endif
+#if 0 || 0
+;
+#endif
+#endif /*use_dynamic_pm_gpio_detect*/
+
+#if 0
+		sec,det-exp-conn-gpios = <
+#if 0
+					SEC_GPIO_REF(${det_exp_gpio_num_0}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_exp_gpio_num_1}) 0
+#endif
+#if 0
+					SEC_GPIO_REF(${det_exp_gpio_num_2}) 0
+#endif
+					>;
+#if 0 || 0 || 0
+		sec,det-exp-conn-name =
+#endif
+#if 0 && 0 && 0
+					"", "", "";
+#elif 0 && 0
+					"", "";
+#elif 0 && 0
+					"", "";
+#elif 0 && 0
+					"", "";
+#elif 0
+					"";
+#elif 0
+					"";
+#elif 0
+					"";
+#endif
+#endif /*use_det_exp_gpio_detect*/
+
+
+#if 1 && 0 && 0 && 0
+		pinctrl-names = "det_ap_connect","det_exp_connect","det_pm_connect","det_pm_2_connect";
+		pinctrl-0 = <&detect_conn_ap_slot_0 &detect_conn_ap_slot_1 &detect_conn_ap_slot_2 &detect_conn_ap_slot_3 &detect_conn_ap_slot_4 &detect_conn_ap_slot_5 &detect_conn_ap_slot_6 &detect_conn_ap_slot_7>;
+		pinctrl-1 = <&detect_conn_exp_setting>;
+		pinctrl-2 = <&detect_conn_pm_setting>;
+		pinctrl-3 = <&detect_conn_pm_2_setting>;
+#elif 1 && 0 && 0
+		pinctrl-names = "det_ap_connect","det_exp_connect","det_pm_connect";
+		pinctrl-0 = <&detect_conn_ap_slot_0 &detect_conn_ap_slot_1 &detect_conn_ap_slot_2 &detect_conn_ap_slot_3 &detect_conn_ap_slot_4 &detect_conn_ap_slot_5 &detect_conn_ap_slot_6 &detect_conn_ap_slot_7>;
+		pinctrl-1 = <&detect_conn_exp_setting>;
+		pinctrl-2 = <&detect_conn_pm_setting>;
+#elif 1 && 0 && 0
+		pinctrl-names = "det_ap_connect","det_pm_connect","det_pm_2_connect";
+		pinctrl-0 = <&detect_conn_ap_slot_0 &detect_conn_ap_slot_1 &detect_conn_ap_slot_2 &detect_conn_ap_slot_3 &detect_conn_ap_slot_4 &detect_conn_ap_slot_5 &detect_conn_ap_slot_6 &detect_conn_ap_slot_7>;
+		pinctrl-1 = <&detect_conn_pm_setting>;
+		pinctrl-2 = <&detect_conn_pm_2_setting>;
+#elif 1 && 0
+		pinctrl-names = "det_ap_connect","det_pm_connect";
+		pinctrl-0 = <&detect_conn_ap_slot_0 &detect_conn_ap_slot_1 &detect_conn_ap_slot_2 &detect_conn_ap_slot_3 &detect_conn_ap_slot_4 &detect_conn_ap_slot_5 &detect_conn_ap_slot_6 &detect_conn_ap_slot_7>;
+		pinctrl-1 = <&detect_conn_pm_setting>;
+#elif 1 && 0
+		pinctrl-names = "det_ap_connect","det_exp_connect";
+		pinctrl-0 = <&detect_conn_ap_slot_0 &detect_conn_ap_slot_1 &detect_conn_ap_slot_2 &detect_conn_ap_slot_3 &detect_conn_ap_slot_4 &detect_conn_ap_slot_5 &detect_conn_ap_slot_6 &detect_conn_ap_slot_7>;
+		pinctrl-1 = <&detect_conn_exp_setting>;
+#elif 0 && 0 && 0
+		pinctrl-names = "det_exp_connect","det_pm_connect","det_pm_2_connect";
+		pinctrl-0 = <&detect_conn_exp_setting>;
+		pinctrl-1 = <&detect_conn_pm_setting>;
+		pinctrl-2 = <&detect_conn_pm_2_setting>;
+#elif 0 && 0
+		pinctrl-names = "det_exp_connect","det_pm_connect";
+		pinctrl-0 = <&detect_conn_exp_setting>;
+		pinctrl-1 = <&detect_conn_pm_setting>;
+#elif 1
+		pinctrl-names = "det_ap_connect";
+		pinctrl-0 = <&detect_conn_ap_slot_0 &detect_conn_ap_slot_1 &detect_conn_ap_slot_2 &detect_conn_ap_slot_3 &detect_conn_ap_slot_4 &detect_conn_ap_slot_5 &detect_conn_ap_slot_6 &detect_conn_ap_slot_7>;
+#elif 0 && 0
+		pinctrl-names = "det_pm_connect","det_pm_2_connect";
+		pinctrl-0 = <&detect_conn_pm_setting>;
+		pinctrl-1 = <&detect_conn_pm_2_setting>;
+#elif 0
+		pinctrl-names = "det_pm_connect";
+		pinctrl-0 = <&detect_conn_pm_setting>;
+#elif 0
+		pinctrl-names = "det_exp_connect";
+		pinctrl-0 = <&detect_conn_exp_setting>;
+#endif
+	};
+};
+

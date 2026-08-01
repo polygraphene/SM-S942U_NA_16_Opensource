@@ -1,0 +1,214 @@
+# SPDX-License-Identifier: GPL-2.0
+
+menu "Qualcomm SoC Repostiory Configuration"
+
+source "$(KCONFIG_EXT_PREFIX)arch/arm64/gunyah/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)arch/arm64/Kconfig.platforms"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/base/regmap/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/block/zram/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/bus/mhi/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/char/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/clk/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/cpufreq/Kconfig.arm"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/cpuidle/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/devfreq/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/dma-buf/heaps/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/dma/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/edac/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/firmware/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/gpu/drm/bridge/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/gpu/drm/msm/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/hwmon/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/hwtracing/coresight/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/hwtracing/stm/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/i2c/busses/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/i3c/master/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/iio/adc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/input/misc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/interconnect/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/iommu/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/irqchip/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/leds/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/mailbox/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/mfd/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/eom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/eom/pcie/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/mmc/host/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/net/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/pci/controller/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/perf/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/phy/qualcomm/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/pinctrl/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/power/reset/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/power/supply/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/powercap/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/regulator/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/remoteproc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/rpmsg/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/soc/qcom/dcvs/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/soc/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/soc/qcom/mem_buf/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/soc/qcom/memshare/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/spi/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/spmi/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/thermal/qcom/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/tty/hvc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/tty/serial/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/ufs/host/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/uio/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/dwc3/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/gadget/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/video/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/virt/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/virtio/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)init/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)kernel/sched/walt/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)kernel/trace/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)net/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)sound/usb/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/block/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)Kconfig.qtvm"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/block/zram/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)samsung/Kconfig.bsp1"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/power/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/ipc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/sensors/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/adsp_factory/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)mm/sec_mm/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)block/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/vlu/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/md/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/rtc/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/sec_panel_notifier_v2/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/regulator/pmic_class/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/regulator/dio8018/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/input/sec_input/synaptics_s3916t/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/notify/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/core/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/charger/max77775_charger/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/input/misc/hall/akm/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/staging/android/switch/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/input/sec_input/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/sdp/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/misc/drb/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/vibrator/common/vib_info/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/vibrator/common/inputff/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/typec/manager/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/knox/ngksm/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/sti/common/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/knox/kg/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/kperfmon/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/module/dt_mod/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/knox/hdm/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/firmware/cirrus/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/muic/common/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/knox/kzt/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/net/delayed_sack/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/fingerprint/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/common/vbus_notifier/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/vibrator/common/hqm/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/typec/common/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/sti/abc/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/optics/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/mfd/maxim/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/regulator/s2mpb02/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/charger/sm5461_charger/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/charger/sm5443a_charger/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/fuelgauge/max77775_fuelgauge/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/input/sec_input/stm_fst3ca60y_spi/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/samsung/pm/sec_thermistor/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/usb/typec/maxim/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/nfc/snvm/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/nfc/nxp_combined/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/fingerprint/qfs4008/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/common/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/secdp/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/input/misc/hall/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/vibrator/cs/cs40l26/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/vibrator/cs/cs40l26/a2h/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/mfd/slsi/s2mpb02/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/battery/wireless/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/regulator/sn62864/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+source "$(KCONFIG_EXT_PREFIX)drivers/input/misc/hall/haechitech/Kconfig" # ADDED BY LEGO AUTOMATICALLY: DO NOT SUBMIT
+endmenu
